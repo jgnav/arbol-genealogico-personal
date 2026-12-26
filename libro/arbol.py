@@ -38,8 +38,8 @@ def arbol(web):
     o+=card(7,5,1,'dat','Madre de la abuela María',[('dat','Juana Amor Martos')],nota='La de la tienda, nacida hacia 1914')
     o+=card(7,6,1,'dat','Padre del abuelo Federico',[('dat','Federico Navarro Coromina')],nota='Farmacéutico, nacido en 1908')
     o+=card(7,7,1,'dat','Madre del abuelo Federico',[('dat','Una hija de David Estevan')],nota='Falta saber cuál de las cuatro')
-    o+=card(7,8,1,'ok','Padre de la abuela María Jesús',[('ok','Nicolás López Vivancos')],nota='Jornalero, nacido hacia 1903')
-    o+=card(7,9,1,'ok','Madre de la abuela María Jesús',[('ok','Una Martínez')],nota='Quizá Basilisa, por un recuerdo de la familia')
+    o+=card(7,8,1,'ok','Padre de la abuela María Jesús',[('ok','Nicolás López Vivancos')],nota='Mecánico, nacido hacia 1903')
+    o+=card(7,9,1,'ok','Madre de la abuela María Jesús',[('ok','Basilisa Martínez')],nota='Una de sus hijas llevó su nombre')
     for f in range(2,10): o+=link(8,f,1,' recto '+('ok' if f in (3,8,9) else 'dat'))
     o+=gen(9,'Tatarabuelos')
     o+=card(9,2,1,'dat','',[('dat','Antonio Gutiérrez Escribano y Dulcenombre Blanca Anguita')],nota='Vivían en la calle José García')
@@ -49,5 +49,5 @@ def arbol(web):
     o+=card(9,6,1,'dat','',[('dat','Joaquín Navarro Saavedra y Victoria Coromina López')],nota='Probado: padres del farmacéutico')
     o+=card(9,7,1,'dat','',[('dat','David Estevan Gómez y María Echeverría Roncal')],nota='Dos hermanos del abuelo se llamaron David')
     o+=card(9,8,1,'gap','',[('gap','Un López y una Vivancos; faltan los nombres')])
-    o+=card(9,9,1,'gap','',[('gap','Un Martínez y su mujer; faltan los nombres')])
+    o+=card(9,9,1,'gap','',[('gap','Un Martínez, que desapareció, y su mujer')],nota='Faltan los nombres')
     return o+'</section>\n'
