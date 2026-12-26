@@ -1,0 +1,10 @@
+# Solo se suben la web (docs/) y el texto con el que se monta (libro/).
+# Todo lo demás, notas de trabajo incluidas, se queda en este ordenador.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/libro/
+__pycache__/
+*.bak
+_*
