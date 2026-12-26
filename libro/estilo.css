@@ -270,6 +270,8 @@ tbody th{font-weight:650}
   .line .dot{left:0}
   .line .when{text-align:left}
   .fechas li{grid-template-columns:5.4em minmax(0,1fr)}
+  .ancho.rec>a{display:block;overflow-x:auto;border:1px solid var(--hair)}
+  .ancho.rec>a img{width:600px;border:0}
 }
 @page{size:A4 portrait;margin:14mm 13mm}
 @page arbol{size:A4 landscape;margin:9mm}
