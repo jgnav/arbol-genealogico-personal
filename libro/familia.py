@@ -197,7 +197,7 @@ juanromualdo_et | casado en 1822
 fermina_po | casada en 1822
 andres_p | escribano de 1795 a 1833
 matias_o | citado de 1778 a 1790
-andres_pz | 1800 – entre 1851 y 1856
+andres_pz | 1800 – entre 1855 y 1856
 sarah_m | hacia 1804 – 1884
 antonio_pm | nacido hacia 1774
 micaela_zm | nacida en 1768
