@@ -143,6 +143,86 @@ for _l in LISTA.strip().split('\n'):
     P[_c[0]]=dict(zip(('id','corto','pila','sexo','hijo','g','his','era'),_c))
 for _p in P.values():
     if _p['hijo'] and _p['hijo'] not in P: raise SystemExit('familia.py, no existe '+_p['hijo'])
+# Las fechas que se saben de cada uno. Salen en los títulos y en los trozos de árbol.
+FECHAS='''
+rafael_gb | hacia 1907 – después de 1955
+soledad_bg | hacia 1912 – después de 1955
+antonio_ge | hacia 1881 – después de 1955
+dulce_ba | hacia 1882 – después de 1946
+gutierrez0 | casados hacia 1875
+juan_bt | vivo en 1890
+serafin_bv | vivo en 1887
+diego_bg | nacido en 1793
+antoniojose_ba | 1771–1846
+isabel_gp | 1773–1810
+diegoa_b | nacido hacia 1743-1750
+antonio_b | nacido hacia 1710-1722
+juana_ra | casada en 1742
+diego_b | nacido hacia 1680-1695
+fsimon_b | nacido hacia 1650-1670
+fmartin_b | nacido hacia 1620-1645
+francisco_mb | hacia 1910 – después de 1955
+juana_am | hacia 1914 – después de 1955
+segunda_bc | hacia 1867 – después de 1946
+pedro_bg | hacia 1838 – después de 1887
+pedro_bm | regidor en 1839, vivo en 1868
+julian_b | en el Ayuntamiento hacia 1800
+francisco_b | viudo en 1751
+carmen_mv | hacia 1880 – después de 1946
+jose_ad | vivo en 1902
+bonoso | citado de 1800 a 1824
+federico_nc | hacia 1908 – después de 1993
+joaquin_ns | hacia 1879 – 1935
+victoria_cl | viva en 1936, muerta antes de 1944
+joaquin_serna | 1840–1930
+juana_sm | muerta en 1910
+alejo_sr | citado de 1847 a 1884
+federico_cp | hacia 1840 – 1894
+aquilina_ll | muerta en 1889
+antonia_p | viva en 1899
+david_eg | hacia 1871 – 1936
+maria_er | hacia 1887 – después de 1950
+inocencio_er | hacia 1826 – 1898
+leonarda_gg | muerta en 1914
+gaspar_ep | muerto en 1908
+pilar_rb | muerta en 1900
+manuel_ep | 1826–1887
+gabriela_pm | muerta en 1888
+juanromualdo_et | casado en 1822
+fermina_po | casada en 1822
+andres_p | escribano de 1795 a 1833
+matias_o | citado de 1778 a 1790
+andres_pz | 1800 – entre 1851 y 1856
+sarah_m | hacia 1804 – 1884
+antonio_pm | nacido hacia 1774
+micaela_zm | nacida en 1768
+juanbautista_pl | casado en 1770
+juana_ml | casada en 1770
+pedro_zg | nacido en 1723
+mignacia_mb | nacida en 1731
+miguel_z | nacido en 1678
+maria_g | nacida en 1683
+ignacio_z | casado en 1664
+ana_u | nacida en 1643
+maria_ab | nacida en 1615
+martin_oa | con hijos desde 1610
+martin_g | casado en 1682
+catalina_sb | nacida en 1652
+martin_s | casado en 1647
+margarita_b | casada en 1647
+francisco_m | casado en 1730
+lucia_bg | nacida en 1708
+francisco_by | nacido en 1684
+mariana_g | casada en 1705
+pedro_b | con hijos en 1675 y 1684
+fermin_rr | muerto en 1902
+dolores_be | hacia 1826 – 1910
+riezu0 | hacia 1800 – 1884
+nicolas_lv | hacia 1903 – después de 1955
+'''
+for _l in FECHAS.strip().split('\n'):
+    _k,_f=[x.strip() for x in _l.split('|')]; P[_k]['fechas']=_f
+for _p in P.values(): _p.setdefault('fechas','')
 ABUELOS=('juan_gb','maria_ma','federico_ne','mariajesus_lm')
 PEOR={'ok':0,'dat':1,'sup':2}
 NUM='cero una dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce'.split()

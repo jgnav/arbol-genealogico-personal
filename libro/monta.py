@@ -219,12 +219,13 @@ def corta(ks,nom,de_quien):
     """El parentesco en una palabra. El primero de cada árbol dice además de quién: «Abuelo del abuelo Federico»."""
     k=ks[0]; n=F.nivel(k)
     if n==0: return ''
-    t=F.pal(n,'p' if re.match(r'(Un|Una) .* y ',nom) else F.P[k]['sexo']) if n<=4 else f'{F.NUM[n]} generaciones antes'
+    t=F.pal(n,'p' if len(ks)>1 else F.P[k]['sexo']) if n<=4 else f'{F.NUM[n]} generaciones antes'
     if de_quien: t+=' '+F.de(F.P[F.abuelo(k)]['corto']); de_quien.clear()
     return t
 def ramaje(lineas):
-    """Cada persona, una línea «- ok*clave Nombre | fechas | × cónyuge | texto». El sangrado de dos espacios dice de quién es
-    hijo; * o ~ marcan la línea directa (con ~ cuando esa persona ya tiene su sitio en otro árbol)."""
+    """Cada persona, una línea «- ok*clave Nombre | fechas | × Pareja ; fechas ; boda | texto». El sangrado de dos espacios dice
+    de quién es hijo; * o ~ marcan la línea directa (con ~ cuando esa persona ya tiene su sitio en otro árbol). La pareja se
+    pinta igual que la persona; si hubo más de una, van seguidas, cada una con su ×."""
     raiz={'h':[]}; pila=[(-1,raiz)]
     for l in lineas:
         if not l.strip(): continue
@@ -238,13 +239,22 @@ def ramaje(lineas):
         c=[y.strip() for y in ' '.join(x['t']).split('|')]; nom=c.pop(0); f=''; k=''; pa=corta(x['ks'],limpia(nom),primero) if x['ks'] and F.abuelo(x['ks'][0]) else ''
         q=limpia(c[0]) if c else ''
         if q and len(q)<76 and not q.startswith('×') and re.match(r'^(\?|†|\d|[a-záéíóúñ]|[A-ZÁÉÍÓÚ][\wáéíóúñ ]{2,22}, (hacia )?\d)',q): f=f' <span class="fe">{c.pop(0)}</span>'
-        if c and c[0].startswith('×'): k=f'<p class="con">{c.pop(0)}</p>'
+        boda=''
+        if c and c[0].startswith('×'):
+            suyas=[F.P[y] for y in x['ks'][1:]]
+            for y in re.split(r'(?:^|\s)× ',c.pop(0))[1:]:
+                n,fe,bo=([z.strip() for z in y.split(';')]+['',''])[:3]; p=next((z for z in suyas if may(z['corto'].split(',')[0])==n.split(',')[0]),None)
+                if p: suyas.remove(p); fe=fe or ('' if bo and p['fechas'].startswith('casad') else p['fechas']); n=f'<a href="#{p["his"]}">{n}</a>' if p['his'] else n
+                k+=f'<p class="nm"><i>y</i> <b>{n}</b>'+(f' <span class="fe">{fe}</span>' if fe else '')+'</p>'; boda=bo or boda
+            if suyas: raise SystemExit(f'{nom}: no veo a su pareja, {suyas[0]["corto"]}')
+        if boda: c[:1]=[boda+'. '+(c[0] if c else '')]
         t=''.join(f'<p>{y}</p>' for y in c if y)
         h=re.search(r' ?<a href="(#[^"]+)">Su historia</a>\.?',t)
         if h: t=t.replace(h[0],'').replace('<p></p>',''); nom=f'<a href="{h[1]}">{nom}</a>'
         d=(' dir' if x['ks'] else '')+(' baja' if x['h'] else ''); u=f' u-{x["h"][0]["e"]}' if len(x['h'])==1 else ''
         i=f' id="a-{x["ks"][0]}"' if x['ancla'] else ''; pa=f'<p class="pa">{may(pa)}</p>' if pa else ''
         h=('<ul class="uno">' if len(x['h'])==1 else '<ul>')+''.join(map(pinta,x['h']))+'</ul>' if x['h'] else ''
+        f,k=[y.replace('† ','†\u00a0') for y in (f,k)]
         return f'<li class="{x["e"]}{d}{u}"{i}><div class="yo">{ico(x["e"])}<div>{pa}<p class="nm"><span class="vh">{ICO[x["e"]]}: </span><b>{nom}</b>{f}</p>{k}{t}</div></div>{h}</li>'
     return '<ul class="ramaje">'+''.join(map(pinta,raiz['h']))+'</ul>'
 def arbolito(m):

@@ -200,7 +200,7 @@ b,strong{font-weight:700}
 .ramaje .nm a{color:inherit;text-decoration-color:var(--line)}
 .ramaje .nm a:hover{color:var(--enlace)}
 .ramaje .dir>.yo .nm b{font:700 1.08rem/1.3 var(--serif)}
-.ramaje .fe,.ramaje .con{color:var(--muted)}
+.ramaje .fe,.ramaje .nm i{color:var(--muted);font-style:normal}
 .ramaje .pa{color:var(--muted);font-size:13px;line-height:1.35}
 .ramaje .fe{margin-left:.35em;font-variant-numeric:tabular-nums}
 .ramaje .dir>.yo>div{border-left:3px solid var(--ok);margin-left:-2px;padding-left:9px}
