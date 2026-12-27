@@ -189,7 +189,7 @@ david_eg | 1871–1936
 maria_er | hacia 1887 – enero de 1960
 inocencio_er | hacia 1826 – 1898
 leonarda_gg | muerta en 1914
-gaspar_ep | muerto en 1908
+gaspar_ep | hacia 1867 – 1908
 pilar_rb | muerta en 1900
 manuel_ep | 1826–1887
 gabriela_pm | muerta en 1888
