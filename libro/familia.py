@@ -176,7 +176,7 @@ joaquin_ns | hacia 1879 – 1935
 victoria_cl | viva en 1936, muerta antes de 1944
 joaquin_serna | 1840–1930
 juana_sm | muerta en 1910
-alejo_sr | citado de 1847 a 1884
+alejo_sr | citado desde 1835, muerto hacia 1885
 federico_cp | hacia 1840 – 1894
 aquilina_ll | muerta en 1889
 antonia_p | viva en 1899
