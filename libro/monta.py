@@ -29,22 +29,22 @@ TIPOS=AQUI+'imagenes.json'
 SON_REC=set(json.load(open(TIPOS,encoding='utf-8'))) if os.path.exists(TIPOS) else set()
 def ES_REC(p): return '/recortes/' in p or re.sub(r'-\d+\.\w+$','',os.path.basename(p)) in SON_REC and WEB in p
 CACHE=RAIZ+'material/cache/'; os.makedirs(CACHE,exist_ok=True)
-def imagen(k,ancho,calidad=74):
+def imagen(k,ancho,calidad=74,foto=False):
     """Deja la imagen reducida en docs/img/ y devuelve su dirección y su tamaño."""
     p=busca(k)
     if ES_REC(p): SON_REC.add(k)
-    c=CACHE+hashlib.sha1(open(p,'rb').read()+f'{ancho}/{calidad}/{ES_REC(p)}'.encode()).hexdigest()
+    c=CACHE+hashlib.sha1(open(p,'rb').read()+f'{ancho}/{calidad}/{ES_REC(p) and not foto}'.encode()).hexdigest()
     if not os.path.exists(c):
         if p.startswith(WEB): b=open(p,'rb').read(); z=Image.open(p).size; t='png' if p.endswith('.png') else 'jpeg'
-        else: t,z,b=codifica(p,ancho,calidad)
+        else: t,z,b=codifica(p,ancho,calidad,foto)
         open(c+'.t','wb').write(f'{t} {z[0]} {z[1]}\n'.encode()+b); os.replace(c+'.t',c)
     cab,_,b=open(c,'rb').read().partition(b'\n'); t,w,h=cab.decode().split(); z=(int(w),int(h))
     usadas.append((k,z,len(b)))
     n=f'img/{k}-{w}.'+{'jpeg':'jpg','png':'png'}[t]; d=WEB+n
     if not os.path.exists(d) or open(d,'rb').read()!=b: open(d,'wb').write(b)
     puestas.add(n); return n,z
-def codifica(p,ancho,calidad):
-    im=Image.open(p); rec=ES_REC(p)
+def codifica(p,ancho,calidad,foto=False):
+    im=Image.open(p); rec=ES_REC(p) and not foto   # un retrato sacado del periódico se guarda como foto
     if im.mode in ('RGBA','P','LA'):
         im=im.convert('RGBA'); f=Image.new('RGB',im.size,(255,255,255)); f.paste(im,mask=im.split()[-1]); im=f
     if im.size[0]>ancho: im=im.resize((ancho,round(im.size[1]*ancho/im.size[0])),Image.LANCZOS)
@@ -75,9 +75,9 @@ def fig(k,cl,alt,pie,cred=''):
 def rec(k,pie,cl='',orden=''):
     """Recorte de un documento: el periódico, la fecha y el enlace salen de su ficha. Los acabados en _c están acortados."""
     b=k.removesuffix('_c'); fuente,url=FICHAS[b]; per,_,fecha=fuente.partition(', '); vistos[b]=vistos.get(b,0)+1
-    src,(a,b)=imagen(k,1100 if 'ancho' in cl else 620)
+    src,(a,b)=imagen(k,1100 if 'ancho' in cl else 620,foto='retrato' in cl)
     u=html.escape(url); alt=html.escape(f'Recorte de {fuente}. '+limpia(pie))
-    lz=f' style="max-width:{round(a*1.1)}px"' if a<620 and 'ancho' not in cl else ''
+    lz=f' style="max-width:{round(a*1.1)}px"' if a<620 and 'ancho' not in cl and 'media' not in cl else ''
     fecha=fecha.replace(', p. ',',\u00a0p.\u00a0'); f=f'<a class="fuente" href="{u}"><i>{per}</i>, {fecha}</a>'
     orden=f' style="order:{orden}"' if orden else ''
     return f'<figure class="fig rec {cl}"{orden}><figcaption>{pie} {f}</figcaption><a href="{u}" tabindex="-1" aria-hidden="true">{img(src,a,b,alt,lz)}</a></figure>'
@@ -121,6 +121,7 @@ def tam(k): return Image.open(busca(k)).size
 def alto_fig(k,pie,ancho,cl='',es_rec=True):
     a,b=tam(k); w=ancho
     if es_rec: b=b*min(a,620)/a; a=min(a,620); w=min(ancho,a*1.1) if a<620 else ancho
+    if 'media' in cl: w=min(w,300)
     h=w*2/3 if 'bajo' in cl else (w-14)*b/a+14
     return h+math.ceil(len(limpia(pie))*7.1/ancho)*20.3+(26 if es_rec else 8)+28
 def alto_txt(t):
@@ -139,7 +140,7 @@ def columnas(L):
 def reparte(T,resto,final):
     """T: los trozos de un apartado. resto: lo que asoman por abajo las imágenes del apartado anterior.
     Prueba todas las maneras: al lado del texto, uno debajo de su párrafo o varios en fila, y se queda con la más recogida."""
-    R=[i for i,x in enumerate(T) if x['c']=='rec']; mejor=None
+    R=[i for i,x in enumerate(T) if x['c']=='rec' and not x['fija']]; mejor=None
     for n in range(min(len(R),8)+1):
         for S in itertools.combinations(R,n):
             y=0; fy=resto; lejos=0; debajo=0
@@ -164,7 +165,7 @@ def coloca(t,resto=0):
             p=[y.strip() for y in x[2:-2].split('|')]; c,_,k=p[0].partition(' ')
             if c=='tag': d['alto']=alto_txt(x)
             elif c=='tiras' or re.search(r'\|(ancho\]\]|lamina[ |@])',x): d['c']='ancho'
-            elif c=='rec': d|={'c':'rec','lado':alto_fig(k,p[1],LADO),'fila':alto_fig(k,p[1],FILA),'dentro':alto_fig(k,p[1],DENTRO)}
+            elif c=='rec': cl=p[2] if len(p)>2 else ''; d|={'c':'rec','fija':'fija' in cl,'lado':alto_fig(k,p[1],LADO,cl),'fila':alto_fig(k,p[1],FILA),'dentro':alto_fig(k,p[1],DENTRO)}
             elif x.count('[[fig ')==2: d|={'c':'fig','lado':250+90,'h':f'<div class="fig par">{x}</div>'}
             else: d|={'c':'fig','lado':alto_fig(k,p[3]+' '+(p[4] if len(p)>4 else ''),LADO,p[1],False)}
         elif x[0]=='@' or x.startswith('<div'): d['c']='ancho'
@@ -334,5 +335,5 @@ if __name__=='__main__':
     for f in os.listdir(WEB+'img'):
         if 'img/'+f not in puestas: os.remove(WEB+'img/'+f)
     json.dump(sorted(x for x in SON_REC if any(k==x for k,_,_ in usadas)),open(TIPOS,'w',encoding='utf-8'),ensure_ascii=False,indent=0)
-    doble=[k for k,n in vistos.items() if n>1]+[k for k in vistos if k in enlazados]
-    print(f'docs/index.html, {len(d.encode())//1000} KB, y {len(puestas)} imágenes, {sum(os.path.getsize(WEB+i) for i in puestas)/1e6:.1f} MB; {len(vistos)} recortes a la vista y {len(enlazados)} enlazados; repetidos: {doble}')
+    doble=[k for k,n in vistos.items() if n>1]; sin=[k for k in vistos if k not in enlazados]
+    print(f'docs/index.html, {len(d.encode())//1000} KB, y {len(puestas)} imágenes, {sum(os.path.getsize(WEB+i) for i in puestas)/1e6:.1f} MB; {len(vistos)} recortes a la vista y {len(enlazados)} enlazados en el texto; repetidos: {doble}; a la vista sin enlace en el texto: {sin}')

@@ -1,250 +1,998 @@
 {
-"abaceria1902": ["Boletín Oficial de la Provincia de Jaén, 1 de julio de 1909, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000967669&page=2&lang=es&view=bop"],
-"abogado1900": ["La Crónica Meridional, 17 de junio de 1900, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000101193&page=2&lang=es&view=prensa"],
-"actor1902": ["La Crónica Meridional, 14 de marzo de 1902, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000104163&page=3&lang=es&view=prensa"],
-"adoptivo1971": ["El Noticiero (Cartagena), 9 de diciembre de 1971, p. 6", "https://archivo.cartagena.es/pandora/pages/El%20Noticiero/1971/197112/19711209/El%20Noticiero%2019711209-006.pdf"],
-"aguas1877": ["La Crónica Meridional, 19 de agosto de 1877, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000066002&page=3&lang=es&view=prensa"],
-"albacete1904": ["El Radical, 20 de enero de 1904, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000306767&page=2&lang=es&view=prensa"],
-"alejo1876": ["La Crónica Meridional, 10 de octubre de 1876, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000064745&page=2&lang=es&view=prensa"],
-"alejo1914": ["Boletín Of. de Ventas Bienes Nacionales, 19 de febrero de 1914, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000058943&page=2&lang=es&view=prensa"],
-"alejo1917": ["Boletín Of. de Ventas Bienes Nacionales, 15 de diciembre de 1917, p. 4", "https://app.dipalme.org/pandora/viewer.vm?id=0000059294&page=4&lang=es&view=prensa"],
-"amor1882": ["Boletín Oficial de la Provincia de Jaén, 20 de septiembre de 1882", "https://bophistorico.dipujaen.es/viewer.vm?id=0000953600&page=239&lang=es&view=bop"],
-"anamaria1929": ["Diario de Almería, 28 de marzo de 1929, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000201232&page=3&lang=es&view=prensa"],
-"andres1846": ["Report on the quarantine laws, Nueva York, 1846, p. 291", "https://archive.org/details/b24907091"],
-"anselmo1891": ["La Crónica Meridional, 3 de octubre de 1891, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000087041&page=2&lang=es&view=prensa"],
-"anselmo1903": ["La Crónica Meridional, 5 de agosto de 1903, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000106494&page=2&lang=es&view=prensa"],
-"anselmo1904": ["La Crónica Meridional, 29 de julio de 1904, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000108169&page=2&lang=es&view=prensa"],
-"anselmo1910": ["El Radical, 8 de julio de 1910, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000317740&page=1&lang=es&view=prensa"],
-"antonio1932": ["Boletín Oficial de la Provincia de Jaén, 7 de septiembre de 1932, p. 31", "https://bophistorico.dipujaen.es/viewer.vm?id=0000969963&page=31&lang=es&view=bop"],
-"antonio1968": ["Boletín Oficial de la Provincia de Jaén, 2 de enero de 1968, p. 4", "https://bophistorico.dipujaen.es/viewer.vm?id=0000934015&page=4&lang=es&view=bop"],
-"anuncio1909": ["La Independencia, 30 de noviembre de 1909, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000230311&page=2&lang=es&view=prensa"],
-"aquilina1889": ["La Crónica Meridional, 26 de abril de 1889, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000083383&page=3&lang=es&view=prensa"],
-"aquilina1915": ["La Crónica Meridional, 2 de noviembre de 1915, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000127125&page=2&lang=es&view=prensa"],
-"astiles1938": ["Boletín Oficial de la Provincia de Jaén, 22 de marzo de 1938, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000937790&page=2&lang=es&view=bop"],
-"ateneo1909": ["La Crónica Meridional, 7 de abril de 1909, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000116257&page=2&lang=es&view=prensa"],
-"ateneo1916": ["El Día, 26 de diciembre de 1916, p. 4", "https://app.dipalme.org/pandora/viewer.vm?id=0000199718&page=4&lang=es&view=prensa"],
-"atlas1787": ["Atlante español, tomo XIII, 1787, p. 224", "https://archive.org/details/atlanteespaolo13espi"],
-"ayuda1938": ["Ayuda, 30 de abril de 1938, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000054630&page=3&lang=es&view=prensa"],
-"banquete1929": ["Diario de Almería, 25 de junio de 1929, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000201597&page=1&lang=es&view=prensa"],
-"banquete1929b": ["La Independencia, 25 de junio de 1929, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000263484&page=1&lang=es&view=prensa"],
-"barricarte1908": ["La Independencia, 18 de agosto de 1908, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000228210&page=2&lang=es&view=prensa"],
-"barricarte1910": ["La Independencia, 16 de abril de 1910, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000230881&page=1&lang=es&view=prensa"],
-"bautizo1910": ["La Independencia, 10 de diciembre de 1910, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000231890&page=1&lang=es&view=prensa"],
-"beneficencia1838": ["Gaceta de Madrid, 10 de marzo de 1838, p. 2", "https://www.boe.es/datos/pdfs/BOE//1838/1201/A00001-00002.pdf"],
-"benita1913": ["Boletín Oficial de la Provincia de Jaén, 17 de julio de 1913, p. 4", "https://bophistorico.dipujaen.es/viewer.vm?id=0000970154&page=4&lang=es&view=bop"],
-"boda1867": ["Daily Evening Bulletin, Filadelfia, 6 de diciembre de 1867", "https://archive.org/details/per_daily-evening-bulletin_daily-evening-bulletin_1867-12-06_1"],
-"boda1907": ["La Crónica Meridional, 3 de enero de 1907, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000112289&page=3&lang=es&view=prensa"],
-"boda1909": ["La Independencia, 10 de diciembre de 1909, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000230356&page=1&lang=es&view=prensa"],
-"bodainocencia1925": ["La Crónica Meridional, 4 de diciembre de 1925, p. 5", "https://app.dipalme.org/pandora/viewer.vm?id=0000151346&page=5&lang=es&view=prensa"],
-"bodamolina1920": ["La Crónica Meridional, 6 de enero de 1920, p. 4", "https://app.dipalme.org/pandora/viewer.vm?id=0000135339&page=4&lang=es&view=prensa"],
-"california1849": ["The emigrant's guide, Nueva York, 1849", "https://archive.org/details/emigrantsguideto00dist"],
-"calle1943": ["Boletín Oficial del Estado, 31 de marzo de 1943", "https://www.boe.es/datos/pdfs/BOE//1943/090/C01234-01236.pdf"],
-"candidato1909": ["La Crónica Meridional, 10 de diciembre de 1909, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000117355&page=3&lang=es&view=prensa"],
-"canjayar1909": ["La Independencia, 26 de noviembre de 1909, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000230294&page=1&lang=es&view=prensa"],
-"carmen1936": ["La Voz, 17 de junio de 1936, p. 7", "https://app.dipalme.org/pandora/viewer.vm?id=0000343635&page=7&lang=es&view=prensa"],
-"carnaval1913": ["El Radical, 11 de febrero de 1913, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000321756&page=2&lang=es&view=prensa"],
-"carta1937": ["¡Adelante!, 18 de diciembre de 1937, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000052687&page=2&lang=es&view=prensa"],
-"cartero1941": ["Boletín Oficial del Estado, 27 de agosto de 1941", "https://www.boe.es/datos/pdfs/BOE//1941/239/C03252-03260.pdf"],
-"caza1904": ["Boletín Oficial de la Provincia de Jaén, 9 de agosto de 1904, p. 1", "https://bophistorico.dipujaen.es/viewer.vm?id=0000968273&page=1&lang=es&view=bop"],
-"caza1905": ["Boletín Oficial de la Provincia de Jaén, 17 de octubre de 1905, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000961932&page=2&lang=es&view=bop"],
-"caza1929": ["Boletín Oficial de la Provincia de Jaén, 29 de octubre de 1929, p. 6", "https://bophistorico.dipujaen.es/viewer.vm?id=0000960894&page=6&lang=es&view=bop"],
-"caza1929e": ["Boletín Oficial de la Provincia de Jaén, 23 de noviembre de 1929, p. 5", "https://bophistorico.dipujaen.es/viewer.vm?id=0000960875&page=5&lang=es&view=bop"],
-"censo1922": ["Boletín Oficial de la Provincia de Jaén, 22 de mayo de 1922, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000926259&page=2&lang=es&view=bop"],
-"comensales1912": ["La Independencia, 8 de diciembre de 1912, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000234968&page=1&lang=es&view=prensa"],
-"comestibles1911": ["Boletín Oficial de la Provincia de Jaén, 19 de diciembre de 1911, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000969014&page=3&lang=es&view=bop"],
-"comision1938": ["Emancipación, 27 de marzo de 1938, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000220098&page=3&lang=es&view=prensa"],
-"comunion1919": ["La Independencia, 19 de agosto de 1919, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000247721&page=1&lang=es&view=prensa"],
-"concejal1930": ["La Crónica Meridional, 16 de abril de 1930, p. 5", "https://app.dipalme.org/pandora/viewer.vm?id=0000164531&page=5&lang=es&view=prensa"],
-"concejales1920": ["Boletín Oficial de la Provincia de Jaén, 10 de octubre de 1925, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000925447&page=2&lang=es&view=bop"],
-"concierto1877": ["La Crónica Meridional, 22 de mayo de 1877, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000065625&page=3&lang=es&view=prensa"],
-"congregacion1923": ["Jóvenes, 1 de diciembre de 1947, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000274743&page=3&lang=es&view=prensa"],
-"conservador1913": ["La Independencia, 18 de marzo de 1913, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000235383&page=1&lang=es&view=prensa"],
-"coromina1894": ["La Crónica Meridional, 17 de agosto de 1894, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000091381&page=3&lang=es&view=prensa"],
-"depura1939": ["Boletín Oficial de la Provincia de Jaén, 10 de octubre de 1939, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000942044&page=3&lang=es&view=bop"],
-"desdelucar1910": ["El Radical, 1 de junio de 1910, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000317588&page=2&lang=es&view=prensa"],
-"deudores1921": ["Boletín Oficial de la Provincia de Jaén, 22 de enero de 1921, p. 34", "https://bophistorico.dipujaen.es/viewer.vm?id=0000944810&page=34&lang=es&view=bop"],
-"dimision1926": ["La Crónica Meridional, 2 de mayo de 1926, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000152580&page=2&lang=es&view=prensa"],
-"diputado1837": ["La Crónica Meridional, 1 de mayo de 1936, p. 5", "https://app.dipalme.org/pandora/viewer.vm?id=0000180040&page=5&lang=es&view=prensa"],
-"diputado1924": ["La Crónica Meridional, 22 de enero de 1924, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000146110&page=1&lang=es&view=prensa"],
-"donativo1938": ["¡Adelante!, 19 de abril de 1938, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000053129&page=2&lang=es&view=prensa"],
-"dote1898": ["Boletín Oficial de la Provincia de Jaén, 23 de julio de 1898, p. 8", "https://bophistorico.dipujaen.es/viewer.vm?id=0000954002&page=8&lang=es&view=bop"],
-"emigracion1910": ["La Independencia, 26 de marzo de 1910, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000230791&page=2&lang=es&view=prensa"],
-"emilia1931": ["La Independencia, 15 de abril de 1931, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000266288&page=2&lang=es&view=prensa"],
-"emilio1932": ["Gaceta de Madrid, 30 de marzo de 1932, p. 2240", "https://www.boe.es/datos/pdfs/BOE//1932/090/A02240-02243.pdf"],
-"emilio1936": ["Boletín Oficial de la Provincia de Jaén, 30 de junio de 1936, p. 1", "https://bophistorico.dipujaen.es/viewer.vm?id=0001458137&page=1&lang=es&view=bop"],
-"emilio1953": ["Boletín Oficial de la Provincia de Jaén, 5 de julio de 1954, p. 4", "https://bophistorico.dipujaen.es/viewer.vm?id=0000939711&page=4&lang=es&view=bop"],
-"encarnacion1905": ["El Regional, 27 de junio de 1905, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000333313&page=1&lang=es&view=prensa"],
-"enlace1904": ["El Regional, 4 de febrero de 1904, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000331340&page=1&lang=es&view=prensa"],
-"entierro1935": ["La Independencia, 17 de enero de 1935, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000271864&page=1&lang=es&view=prensa"],
-"entierro1935b": ["La Crónica Meridional, 17 de enero de 1935, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000177229&page=2&lang=es&view=prensa"],
-"entierrodavid1936": ["La Independencia, 12 de febrero de 1936, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000273523&page=1&lang=es&view=prensa"],
-"entierrojuana1910": ["La Independencia, 21 de mayo de 1910, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000231031&page=2&lang=es&view=prensa"],
-"entrega1937": ["¡Adelante!, 18 de diciembre de 1937, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000052687&page=2&lang=es&view=prensa"],
-"esquela1911": ["La Crónica Meridional, 18 de mayo de 1911, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000119565&page=3&lang=es&view=prensa"],
-"esquela1930": ["La Crónica Meridional, 1 de marzo de 1930, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000164156&page=2&lang=es&view=prensa"],
-"esquela1935": ["La Independencia, 16 de enero de 1935, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000271859&page=3&lang=es&view=prensa"],
-"esquela1936": ["La Crónica Meridional, 11 de febrero de 1936, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000179446&page=3&lang=es&view=prensa"],
-"esquela1936b": ["La Independencia, 14 de enero de 1936, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000273398&page=2&lang=es&view=prensa"],
-"f_amor1941": ["Boletín Oficial de la Provincia de Jaén, 15 de enero de 1942, p. 5", "https://bophistorico.dipujaen.es/viewer.vm?id=0000949761&page=5&lang=es&view=bop"],
-"f_amor1943": ["Boletín Oficial de la Provincia de Jaén, 21 de octubre de 1943, p. 4", "https://bophistorico.dipujaen.es/viewer.vm?id=0000944559&page=4&lang=es&view=bop"],
-"f_bonoso1943": ["Boletín Oficial de la Provincia de Jaén, 27 de mayo de 1943, p. 4", "https://bophistorico.dipujaen.es/viewer.vm?id=0000944620&page=4&lang=es&view=bop"],
-"f_brindis1913": ["La Crónica Meridional, 22 de abril de 1913, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000122659&page=1&lang=es&view=prensa"],
-"f_caza1960": ["Boletín Oficial de la Provincia de Jaén, 18 de mayo de 1960, p. 1", "https://bophistorico.dipujaen.es/viewer.vm?id=0000943429&page=1&lang=es&view=bop"],
-"f_caza1965": ["Boletín Oficial de la Provincia de Jaén, 10 de noviembre de 1965, p. 1", "https://bophistorico.dipujaen.es/viewer.vm?id=0000945393&page=1&lang=es&view=bop"],
-"f_emilio1939": ["Boletín Oficial de la Provincia de Jaén, 9 de enero de 1940, p. 6", "https://bophistorico.dipujaen.es/viewer.vm?id=0000951825&page=6&lang=es&view=bop"],
-"f_salina1983": ["Boletín Oficial de la Provincia de Jaén, 25 de marzo de 1983, p. 4", "https://bophistorico.dipujaen.es/viewer.vm?id=0000933116&page=4&lang=es&view=bop"],
-"f_vicepresidente1925": ["La Crónica Meridional, 30 de enero de 1925, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000148869&page=2&lang=es&view=prensa"],
-"farmacia1936": ["La Independencia, 28 de junio de 1936, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000274081&page=3&lang=es&view=prensa"],
-"federico1956": ["Rebotica, 1 de enero de 1956, p. 9", "https://app.dipalme.org/pandora/viewer.vm?id=0000324195&page=9&lang=es&view=prensa"],
-"federico_retrato": ["Rebotica, 1 de septiembre de 1997, p. 14", "https://app.dipalme.org/pandora/viewer.vm?id=0000326013&page=14&lang=es&view=prensa"],
-"fiscal1893": ["Boletín Oficial de la Provincia de Jaén, 17 de junio de 1893, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000946862&page=3&lang=es&view=bop"],
-"francisco1893": ["Boletín Oficial de la Provincia de Jaén, 2 de mayo de 1893, p. 6", "https://bophistorico.dipujaen.es/viewer.vm?id=0000944580&page=6&lang=es&view=bop"],
-"gallinas1949": ["Boletín Oficial de la Provincia de Jaén, 16 de mayo de 1949, p. 7", "https://bophistorico.dipujaen.es/viewer.vm?id=0000935551&page=7&lang=es&view=bop"],
-"gaspar1908": ["La Crónica Meridional, 4 de agosto de 1908, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000115062&page=2&lang=es&view=prensa"],
-"gaspar1912": ["La Crónica Meridional, 1 de agosto de 1912, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000121448&page=3&lang=es&view=prensa"],
-"gay1877": ["Boletín Oficial de la Provincia de Jaén, 29 de septiembre de 1877, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000963219&page=3&lang=es&view=bop"],
-"general1906": ["Gaceta de Madrid, 17 de octubre de 1906, p. 224", "https://www.boe.es/datos/pdfs/BOE//1906/290/A00223-00224.pdf"],
-"general1915": ["La Crónica Meridional, 19 de agosto de 1915, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000126750&page=2&lang=es&view=prensa"],
-"granados1932": ["La Independencia, 21 de septiembre de 1932, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000268305&page=1&lang=es&view=prensa"],
-"guia1856": ["New York City Directory, 1856, pp. 249 y 645", "https://archive.org/details/1856-new-york-city-city-directory"],
-"guillermo1929": ["El Mediterráneo, 24 de abril de 1929, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000276349&page=2&lang=es&view=prensa"],
-"herederos2024": ["Boletín Oficial de la Provincia de Jaén, 22 de noviembre de 2024, p. 75", "https://bophistorico.dipujaen.es/viewer.vm?id=0001713356&page=75&lang=es&view=bop"],
-"homenaje1929": ["La Crónica Meridional, 25 de junio de 1929, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000162101&page=2&lang=es&view=prensa"],
-"huelma1865": ["Boletín Oficial de la Provincia de Jaén, 3 de enero de 1866, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000948120&page=2&lang=es&view=bop"],
-"industrial1918": ["Boletín Oficial de la Provincia de Jaén, 31 de enero de 1918, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000962428&page=3&lang=es&view=bop"],
-"ingles1903": ["La Crónica Meridional, 3 de junio de 1903, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000106214&page=2&lang=es&view=prensa"],
-"inocencio1886": ["Gaceta de Madrid, 9 de diciembre de 1886, p. 757", "https://www.boe.es/datos/pdfs/BOE//1886/343/A00757-00758.pdf"],
-"inocencio1898": ["El Ferrocarril, 29 de octubre de 1898, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000222146&page=3&lang=es&view=prensa"],
-"instituto1860": ["Memoria. Inst. de Segunda Enseñanza, 16 de octubre de 1860, p. 18", "https://app.dipalme.org/pandora/viewer.vm?id=0000280904&page=18&lang=es&view=prensa"],
-"instrumentos1938": ["Boletín Oficial de la Provincia de Jaén, 25 de julio de 1938, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000938063&page=3&lang=es&view=bop"],
-"jaen1808": ["Gazeta Ministerial de Sevilla, 23 de julio de 1808", "https://boe.es/gazeta/dias/1808/07/23/pdfs/GMS-1808-16.pdf"],
-"jaen1843": ["Boletín Oficial de la Provincia de Jaén, 15 de abril de 1843, p. 43", "https://bophistorico.dipujaen.es/viewer.vm?id=0000933212&page=43&lang=es&view=bop"],
-"joaquina1925": ["La Independencia, 25 de noviembre de 1925, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000257821&page=2&lang=es&view=prensa"],
-"joaquinaboda1907": ["La Crónica Meridional, 3 de enero de 1907, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000112289&page=2&lang=es&view=prensa"],
-"juan1882": ["Boletín Oficial de la Provincia de Jaén, 20 de septiembre de 1882", "https://bophistorico.dipujaen.es/viewer.vm?id=0000953600&page=262&lang=es&view=bop"],
-"juan1915": ["La Independencia, 4 de diciembre de 1915, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000239828&page=3&lang=es&view=prensa"],
-"juana1910": ["El Radical, 21 de mayo de 1910, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000317541&page=1&lang=es&view=prensa"],
-"juanjose1926": ["Diario de Almería, 7 de agosto de 1926, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000196268&page=3&lang=es&view=prensa"],
-"jubilado1905": ["El Radical, 20 de marzo de 1905, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000308693&page=3&lang=es&view=prensa"],
-"judicatura1910": ["La Independencia, 1 de marzo de 1910, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000230686&page=1&lang=es&view=prensa"],
-"juezespecial1902": ["El Regional, 13 de diciembre de 1902, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000329417&page=1&lang=es&view=prensa"],
-"julia1963": ["Pax, 26 de mayo de 1963, p. 7", "https://app.dipalme.org/pandora/viewer.vm?id=0000289283&page=7&lang=es&view=prensa"],
-"leche1938": ["Emancipación, 10 de julio de 1938, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000220220&page=2&lang=es&view=prensa"],
-"leonarda1914": ["La Crónica Meridional, 23 de junio de 1914, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000124660&page=3&lang=es&view=prensa"],
-"levante1877": ["La Crónica Meridional, 6 de octubre de 1877, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000066199&page=3&lang=es&view=prensa"],
-"libertad1941": ["Boletín Oficial del Estado, 28 de octubre de 1941", "https://www.boe.es/datos/pdfs/BOE//1941/301/A08411-08411.pdf"],
-"linea1984": ["Boletín Oficial de la Provincia de Jaén, 24 de septiembre de 1984, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000943939&page=3&lang=es&view=bop"],
-"lira1901": ["El Regional, 28 de agosto de 1901, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000327912&page=3&lang=es&view=prensa"],
-"lubrin1923": ["La Crónica Meridional, 11 de septiembre de 1923, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000145037&page=2&lang=es&view=prensa"],
-"lucar1863": ["Gaceta de Madrid, 9 de abril de 1863", "https://www.boe.es/datos/pdfs/BOE//1863/099/A00001-00001.pdf"],
-"lucar1910": ["La Crónica Meridional, 22 de diciembre de 1910, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000118950&page=3&lang=es&view=prensa"],
-"madrid1881": ["La Crónica Meridional, 3 de junio de 1881, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000071607&page=2&lang=es&view=prensa"],
-"manuel1882": ["Boletín Oficial de la Provincia de Jaén, 20 de septiembre de 1882", "https://bophistorico.dipujaen.es/viewer.vm?id=0000953600&page=265&lang=es&view=bop"],
-"maquina1861": ["Scientific American, 8 de junio de 1861, portada", "https://commons.wikimedia.org/wiki/File:Scientific_American_-_Series_2_-_Volume_004_-_Issue_23.pdf"],
-"maura1913": ["La Crónica Meridional, 7 de enero de 1913, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000122182&page=1&lang=es&view=prensa"],
-"maurista1916": ["El Pueblo, 25 de febrero de 1916, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000303216&page=2&lang=es&view=prensa"],
-"merceria1907": ["Boletín Oficial de la Provincia de Jaén, 4 de mayo de 1911, p. 4", "https://bophistorico.dipujaen.es/viewer.vm?id=0000967941&page=4&lang=es&view=bop"],
-"meritos1903": ["Gaceta de Madrid, 24 de diciembre de 1903, p. 1060", "https://www.boe.es/datos/pdfs/BOE//1903/358/A01060-01061.pdf"],
-"mina1900": ["Boletín Oficial de la Provincia de Jaén, 27 de febrero de 1900, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000969533&page=2&lang=es&view=bop"],
-"mina1900b": ["Boletín Oficial de la Provincia de Jaén, 10 de abril de 1900, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000968316&page=2&lang=es&view=bop"],
-"mina1907": ["La Crónica Meridional, 19 de abril de 1907, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000112819&page=2&lang=es&view=prensa"],
-"mina1908": ["Gaceta Minera de Almería, 10 de enero de 1908, p. 14", "https://app.dipalme.org/pandora/viewer.vm?id=0000222764&page=14&lang=es&view=prensa"],
-"mina1908b": ["El Radical, 14 de marzo de 1908, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000314039&page=2&lang=es&view=prensa"],
-"minasoro1937": ["¡Adelante!, 10 de diciembre de 1937, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000052652&page=2&lang=es&view=prensa"],
-"miranda1812": ["El general Miranda, París, 1884, p. 376", "https://archive.org/details/elgeneralmiranda00roja/page/n435/mode/1up"],
-"mitin1914": ["La Independencia, 16 de febrero de 1914, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000236788&page=1&lang=es&view=prensa"],
-"molina1926": ["Diario de Almería, 17 de diciembre de 1926, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000196828&page=1&lang=es&view=prensa"],
-"moya1882": ["Boletín Oficial de la Provincia de Jaén, 20 de septiembre de 1882", "https://bophistorico.dipujaen.es/viewer.vm?id=0000953600&page=240&lang=es&view=bop"],
-"muertejuana1910": ["La Independencia, 20 de mayo de 1910, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000231026&page=2&lang=es&view=prensa"],
-"nace1906": ["El Radical, 10 de julio de 1906, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000311019&page=3&lang=es&view=prensa"],
-"nace1908": ["La Independencia, 31 de agosto de 1908, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000228281&page=1&lang=es&view=prensa"],
-"nacido1840": ["Gaceta de Madrid, 14 de mayo de 1903", "https://www.boe.es/datos/pdfs/BOE//1903/134/A00573-00574.pdf"],
-"obreros1928": ["Gaceta de Madrid, 24 de octubre de 1928", "https://www.boe.es/datos/pdfs/BOE//1928/298/A00515-00521.pdf"],
-"olivares1918": ["Boletín Oficial de la Provincia de Jaén, 20 de junio de 1918, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000962036&page=3&lang=es&view=bop"],
-"ossorio1914": ["La Independencia, 16 de febrero de 1914, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000236788&page=1&lang=es&view=prensa"],
-"pantalla1932": ["Heraldo de Almería, 16 de julio de 1932, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000225151&page=1&lang=es&view=prensa"],
-"patria1916": ["El Radical, 19 de diciembre de 1916, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000323094&page=1&lang=es&view=prensa"],
-"patriotismos1919": ["El Día, 7 de febrero de 1919, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000215312&page=1&lang=es&view=prensa"],
-"patrullo1842": ["Gaceta de Madrid, 1842, n.º 2705, p. 3", "https://www.boe.es/datos/pdfs/BOE//1842/2705/A00003-00004.pdf"],
-"patrullo1856": ["Gaceta de Madrid, 17 de mayo de 1856, p. 1", "https://www.boe.es/datos/pdfs/BOE//1856/1230/A00001-00001.pdf"],
-"patrullo1894": ["Gaceta de Madrid, 1 de junio de 1894, p. 684", "https://www.boe.es/datos/pdfs/BOE//1894/152/A00684-00684.pdf"],
-"pepejesus1917": ["El Radical, 10 de marzo de 1917, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000323450&page=2&lang=es&view=prensa"],
-"pericial1910": ["La Independencia, 22 de febrero de 1910, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000230656&page=2&lang=es&view=prensa"],
-"pericial1911": ["La Independencia, 10 de enero de 1911, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000232020&page=3&lang=es&view=prensa"],
-"peticion1916": ["La Independencia, 27 de marzo de 1916, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000240418&page=1&lang=es&view=prensa"],
-"pinto1938": ["Emancipación, 31 de marzo de 1938, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000220113&page=2&lang=es&view=prensa"],
-"pintor1926": ["Diario de Almería, 16 de octubre de 1926, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000196563&page=3&lang=es&view=prensa"],
-"piropo1929": ["Vox Populi, 3 de octubre de 1929, p. 6", "https://app.dipalme.org/pandora/viewer.vm?id=0000341935&page=6&lang=es&view=prensa"],
-"porcuna1934": ["Boletín Oficial de la Provincia de Jaén, 11 de septiembre de 1934, p. 11", "https://bophistorico.dipujaen.es/viewer.vm?id=0000934998&page=11&lang=es&view=bop"],
-"primitivo1946": ["Boletín Oficial de la Provincia de Jaén, 17 de junio de 1946, p. 1", "https://bophistorico.dipujaen.es/viewer.vm?id=0000943048&page=1&lang=es&view=bop"],
-"prometida1936": ["La Independencia, 14 de febrero de 1936, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000273533&page=2&lang=es&view=prensa"],
-"protectores1916": ["La Independencia, 31 de marzo de 1916, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000240438&page=1&lang=es&view=prensa"],
-"purchena1899": ["Gaceta de Madrid, 12 de mayo de 1899", "https://www.boe.es/datos/pdfs/BOE//1899/132/A00492-00496.pdf"],
-"radical1932": ["Heraldo de Almería, 23 de junio de 1932, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000225045&page=1&lang=es&view=prensa"],
-"radical_conf1932": ["Diario de Almería, 15 de mayo de 1932, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000205244&page=2&lang=es&view=prensa"],
-"rebotica1993": ["Rebotica, 1 de diciembre de 1993, p. 16", "https://app.dipalme.org/pandora/viewer.vm?id=0000325561&page=16&lang=es&view=prensa"],
-"refugiados1938": ["Emancipación, 2 de marzo de 1938, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000219988&page=2&lang=es&view=prensa"],
-"refugio1937": ["Boletín Oficial de la Provincia de Jaén, 19 de marzo de 1938, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000937788&page=3&lang=es&view=bop"],
-"registro1906": ["La Crónica Meridional, 13 de julio de 1906, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000111444&page=3&lang=es&view=prensa"],
-"retira1936": ["Boletín Oficial de la Provincia de Jaén, 17 de abril de 1937, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000942642&page=3&lang=es&view=bop"],
-"revolver1936": ["Boletín Oficial de la Provincia de Jaén, 8 de abril de 1937, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000942589&page=3&lang=es&view=bop"],
-"reyes1909": ["La Independencia, 6 de enero de 1909, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000228926&page=1&lang=es&view=prensa"],
-"reyes1915": ["La Independencia, 6 de enero de 1915, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000238278&page=1&lang=es&view=prensa"],
-"robo1903": ["La Crónica Meridional, 9 de octubre de 1903, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000106803&page=2&lang=es&view=prensa"],
-"robo1932": ["Boletín Oficial de la Provincia de Jaén, 28 de junio de 1932, p. 11", "https://bophistorico.dipujaen.es/viewer.vm?id=0000970388&page=11&lang=es&view=bop"],
-"salmeron1933": ["Diario de Almería, 21 de marzo de 1933, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000206249&page=1&lang=es&view=prensa"],
-"salmeron1933b": ["Diario de Almería, 21 de marzo de 1933, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000206249&page=1&lang=es&view=prensa"],
-"sarah1884": ["The New York Times, 2 de febrero de 1884, p. 5", "https://archive.org/details/sim_new-york-times_1884-02-02_33_10113"],
-"serafin1882": ["Boletín Oficial de la Provincia de Jaén, 20 de septiembre de 1882", "https://bophistorico.dipujaen.es/viewer.vm?id=0000953600&page=265&lang=es&view=bop"],
-"serrano1909": ["La Independencia, 26 de noviembre de 1909, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000230294&page=1&lang=es&view=prensa"],
-"silicosis1935": ["Diario de Almería, 18 de enero de 1935, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000208906&page=1&lang=es&view=prensa"],
-"suplente1917": ["Boletín Oficial de la Provincia de Jaén, 10 de noviembre de 1917, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000968366&page=2&lang=es&view=bop"],
-"tabaco1943": ["Boletín Oficial del Estado, 27 de junio de 1943", "https://www.boe.es/datos/pdfs/BOE//1943/178/A06228-06236.pdf"],
-"tablajero1908": ["Boletín Oficial de la Provincia de Jaén, 14 de marzo de 1908, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000968595&page=3&lang=es&view=bop"],
-"tahal1881": ["La Crónica Meridional, 4 de septiembre de 1881, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000071976&page=2&lang=es&view=prensa"],
-"talco1872": ["Gaceta de Madrid, 24 de julio de 1872", "https://www.boe.es/datos/pdfs/BOE//1872/206/A00234-00234.pdf"],
-"talco1877": ["Gaceta de Madrid, 29 de agosto de 1877", "https://www.boe.es/datos/pdfs/BOE//1877/241/A00597-00597.pdf"],
-"talco1885": ["La Crónica Meridional, 13 de diciembre de 1885, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000078432&page=2&lang=es&view=prensa"],
-"taller1980": ["Boletín Oficial de la Provincia de Jaén, 26 de noviembre de 1980, p. 1", "https://bophistorico.dipujaen.es/viewer.vm?id=0000939024&page=1&lang=es&view=bop"],
-"torrecillas1886": ["La Crónica Meridional, 12 de enero de 1886, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000078534&page=2&lang=es&view=prensa"],
-"tribunal1924": ["La Crónica Meridional, 5 de noviembre de 1924, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000148189&page=1&lang=es&view=prensa"],
-"underwood1937": ["Boletín Oficial de la Provincia de Jaén, 21 de marzo de 1938, p. 1", "https://bophistorico.dipujaen.es/viewer.vm?id=0000937789&page=1&lang=es&view=bop"],
-"velezrubio1901": ["La Crónica Meridional, 22 de mayo de 1901, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000102765&page=2&lang=es&view=prensa"],
-"vicente1932": ["Boletín Oficial de la Provincia de Jaén, 17 de marzo de 1932, p. 6", "https://bophistorico.dipujaen.es/viewer.vm?id=0000970150&page=6&lang=es&view=bop"],
-"vicente1934": ["Boletín Oficial de la Provincia de Jaén, 10 de marzo de 1934, p. 5", "https://bophistorico.dipujaen.es/viewer.vm?id=0000934993&page=5&lang=es&view=bop"],
-"vicente1936": ["Boletín Oficial de la Provincia de Jaén, 5 de marzo de 1936, p. 8", "https://bophistorico.dipujaen.es/viewer.vm?id=0001458030&page=8&lang=es&view=bop"],
-"victimas1885": ["Boletín Oficial de la Provincia de Jaén, 4 de abril de 1885, p. 2 y 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000953355&page=3&lang=es&view=bop"],
-"victoria1908": ["La Independencia, 9 de junio de 1908, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000227910&page=1&lang=es&view=prensa"],
-"victoria1910": ["La Independencia, 12 de abril de 1910, p. 1", "https://app.dipalme.org/pandora/viewer.vm?id=0000230861&page=1&lang=es&view=prensa"],
-"victoriareg1910": ["La Independencia, 14 de abril de 1910, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000230871&page=2&lang=es&view=prensa"],
-"vidajudicial1910": ["La Independencia, 10 de julio de 1910, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000231248&page=3&lang=es&view=prensa"],
-"viudaisidro1939": ["Boletín Oficial del Estado, 3 de octubre de 1939", "https://www.boe.es/datos/pdfs/BOE//1939/276/A05541-05548.pdf"],
-"vocal1906": ["Boletín Oficial de la Provincia de Jaén, 17 de abril de 1906, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000968818&page=3&lang=es&view=bop"],
-"vocales1871": ["Boletín Oficial de la Provincia de Jaén, 25 de abril de 1871, p. 4", "https://bophistorico.dipujaen.es/viewer.vm?id=0000952140&page=4&lang=es&view=bop"],
-"vocales1872": ["Boletín Oficial de la Provincia de Jaén, 29 de agosto de 1872, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000956554&page=3&lang=es&view=bop"],
-"vocales1905": ["Boletín Oficial de la Provincia de Jaén, 18 de abril de 1905, p. 4", "https://bophistorico.dipujaen.es/viewer.vm?id=0000961953&page=4&lang=es&view=bop"],
-"voluntarios1938": ["Boletín Oficial de la Provincia de Jaén, 3 de agosto de 1938, p. 3", "https://bophistorico.dipujaen.es/viewer.vm?id=0000937887&page=3&lang=es&view=bop"],
-"voto1888": ["Boletín Oficial de la Provincia de Jaén, 13 de octubre de 1888, p. 4", "https://bophistorico.dipujaen.es/viewer.vm?id=0000970788&page=4&lang=es&view=bop"],
-"vuelve1889": ["La Crónica Meridional, 20 de julio de 1889, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000083730&page=3&lang=es&view=prensa"],
-"yeso1911": ["Boletín Oficial de la Provincia de Jaén, 31 de enero de 1911, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000969813&page=2&lang=es&view=bop"],
-"yeso1912": ["Boletín Oficial de la Provincia de Jaén, 25 de mayo de 1912, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000969410&page=2&lang=es&view=bop"],
-"censo1955": ["Censo electoral de la provincia de Jaén, 1955, pp. 2087 y 2092", "https://archivo.dipujaen.es/viewer.vm?id=0001441845&page=2087&lang=es&view=ap"],
-"censo1946": ["Censo electoral de la provincia de Jaén, 1946, pp. 2252 y 2257", "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2252&lang=es&view=ap"],
-"censo1935_g": ["Censo electoral de la provincia de Jaén, 1935, pp. 2046 y 2048", "https://archivo.dipujaen.es/viewer.vm?id=0001441831&page=2046&lang=es&view=ap"],
-"censo1935_tdj": ["Censo electoral de la provincia de Jaén, 1935, pp. 850, 867, 876 y 889", "https://archivo.dipujaen.es/viewer.vm?id=0001441831&page=850&lang=es&view=ap"],
-"censo1946_tienda": ["Censo electoral de la provincia de Jaén, 1946, pp. 2264 y 2271", "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2264&lang=es&view=ap"],
-"censo1951_moya": ["Censo electoral de la provincia de Jaén, 1951, p. 1978", "https://archivo.dipujaen.es/viewer.vm?id=0001441841&page=1978&lang=es&view=ap"],
-"censo1946_martos": ["Censo electoral de la provincia de Jaén, 1946, pp. 2264 y 2271", "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2264&lang=es&view=ap"],
-"censo1955_benita": ["Censo electoral de la provincia de Jaén, 1955, pp. 2093 y 2098", "https://archivo.dipujaen.es/viewer.vm?id=0001441845&page=2093&lang=es&view=ap"],
-"censo1946_segunda": ["Censo electoral de la provincia de Jaén, 1946, pp. 2265 y 2271", "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2265&lang=es&view=ap"],
-"censo1946_bares": ["Censo electoral de la provincia de Jaén, 1946, p. 2252", "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2252&lang=es&view=ap"],
-"robo1928": ["Boletín Oficial de la Provincia de Jaén, 25 de agosto de 1928, p. 12", "https://bophistorico.dipujaen.es/viewer.vm?id=0000929568&page=12&lang=es&view=bop"],
-"rustica1927": ["Boletín Oficial de la Provincia de Jaén, 25 de junio de 1927, p. 2", "https://bophistorico.dipujaen.es/viewer.vm?id=0000924710&page=2&lang=es&view=bop"],
-"becerra1883": ["Boletín Oficial de la Provincia de Jaén, 8 de febrero de 1883, p. 60", "https://bophistorico.dipujaen.es/viewer.vm?id=0000944506&page=60&lang=es&view=bop"],
-"censo1933": ["Boletín Oficial de la Provincia de Almería, 14 de marzo de 1933, p. 4", "https://app.dipalme.org/pandora/viewer.vm?id=0000382287&view=global&lang=es&page=4"],
-"sobreseido1945": ["Boletín Oficial de la Provincia de Almería, 18 de enero de 1945, p. 4", "https://app.dipalme.org/pandora/viewer.vm?id=0000027501&view=global&lang=es&page=4"],
-"basilisa1940": ["Boletín Oficial de la Provincia de Almería, 14 de septiembre de 1943, p. 4", "https://app.dipalme.org/pandora/viewer.vm?id=0000027109&view=global&lang=es&page=4"],
-"vivancos1936": ["Boletín Oficial de la Provincia de Almería, 29 y 31 de enero de 1936, p. 3", "https://app.dipalme.org/pandora/viewer.vm?id=0000025788&view=global&lang=es&page=3"],
-"nijar1949": ["Boletín Oficial del Estado, 29 de junio de 1949", "https://www.boe.es/datos/pdfs/BOE//1949/180/C01451-01452.pdf"],
-"candidatos1979": ["Boletín Oficial de la Provincia de Almería, 20 de febrero de 1979, p. 2", "https://app.dipalme.org/pandora/viewer.vm?id=0000041367&view=global&lang=es&page=2"]
+ "abaceria1902": [
+  "Boletín Oficial de la Provincia de Jaén, 1 de julio de 1909, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000967669&page=2&lang=es&view=bop"
+ ],
+ "abogado1900": [
+  "La Crónica Meridional, 17 de junio de 1900, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000101193&page=2&lang=es&view=prensa"
+ ],
+ "actor1902": [
+  "La Crónica Meridional, 14 de marzo de 1902, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000104163&page=3&lang=es&view=prensa"
+ ],
+ "adoptivo1971": [
+  "El Noticiero (Cartagena), 9 de diciembre de 1971, p. 6",
+  "https://archivo.cartagena.es/pandora/pages/El%20Noticiero/1971/197112/19711209/El%20Noticiero%2019711209-006.pdf"
+ ],
+ "aguas1877": [
+  "La Crónica Meridional, 19 de agosto de 1877, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000066002&page=3&lang=es&view=prensa"
+ ],
+ "albacete1904": [
+  "El Radical, 20 de enero de 1904, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000306767&page=2&lang=es&view=prensa"
+ ],
+ "alejo1876": [
+  "La Crónica Meridional, 10 de octubre de 1876, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000064745&page=2&lang=es&view=prensa"
+ ],
+ "alejo1914": [
+  "Boletín Of. de Ventas Bienes Nacionales, 19 de febrero de 1914, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000058943&page=2&lang=es&view=prensa"
+ ],
+ "alejo1917": [
+  "Boletín Of. de Ventas Bienes Nacionales, 15 de diciembre de 1917, p. 4",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000059294&page=4&lang=es&view=prensa"
+ ],
+ "amor1882": [
+  "Boletín Oficial de la Provincia de Jaén, 20 de septiembre de 1882",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000953600&page=239&lang=es&view=bop"
+ ],
+ "anamaria1929": [
+  "Diario de Almería, 28 de marzo de 1929, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000201232&page=3&lang=es&view=prensa"
+ ],
+ "andres1846": [
+  "Report on the quarantine laws, Nueva York, 1846, p. 291",
+  "https://archive.org/details/b24907091"
+ ],
+ "anselmo1891": [
+  "La Crónica Meridional, 3 de octubre de 1891, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000087041&page=2&lang=es&view=prensa"
+ ],
+ "anselmo1903": [
+  "La Crónica Meridional, 5 de agosto de 1903, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000106494&page=2&lang=es&view=prensa"
+ ],
+ "anselmo1904": [
+  "La Crónica Meridional, 29 de julio de 1904, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000108169&page=2&lang=es&view=prensa"
+ ],
+ "anselmo1910": [
+  "El Radical, 8 de julio de 1910, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000317740&page=1&lang=es&view=prensa"
+ ],
+ "antonio1932": [
+  "Boletín Oficial de la Provincia de Jaén, 7 de septiembre de 1932, p. 31",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000969963&page=31&lang=es&view=bop"
+ ],
+ "antonio1968": [
+  "Boletín Oficial de la Provincia de Jaén, 2 de enero de 1968, p. 4",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000934015&page=4&lang=es&view=bop"
+ ],
+ "anuncio1909": [
+  "La Independencia, 30 de noviembre de 1909, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000230311&page=2&lang=es&view=prensa"
+ ],
+ "aquilina1889": [
+  "La Crónica Meridional, 26 de abril de 1889, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000083383&page=3&lang=es&view=prensa"
+ ],
+ "aquilina1915": [
+  "La Crónica Meridional, 2 de noviembre de 1915, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000127125&page=2&lang=es&view=prensa"
+ ],
+ "astiles1938": [
+  "Boletín Oficial de la Provincia de Jaén, 22 de marzo de 1938, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000937790&page=2&lang=es&view=bop"
+ ],
+ "ateneo1909": [
+  "La Crónica Meridional, 7 de abril de 1909, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000116257&page=2&lang=es&view=prensa"
+ ],
+ "ateneo1916": [
+  "El Día, 26 de diciembre de 1916, p. 4",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000199718&page=4&lang=es&view=prensa"
+ ],
+ "atlas1787": [
+  "Atlante español, tomo XIII, 1787, p. 224",
+  "https://archive.org/details/atlanteespaolo13espi"
+ ],
+ "ayuda1938": [
+  "Ayuda, 30 de abril de 1938, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000054630&page=3&lang=es&view=prensa"
+ ],
+ "banquete1929": [
+  "Diario de Almería, 25 de junio de 1929, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000201597&page=1&lang=es&view=prensa"
+ ],
+ "banquete1929b": [
+  "La Independencia, 25 de junio de 1929, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000263484&page=1&lang=es&view=prensa"
+ ],
+ "barricarte1908": [
+  "La Independencia, 18 de agosto de 1908, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000228210&page=2&lang=es&view=prensa"
+ ],
+ "barricarte1910": [
+  "La Independencia, 16 de abril de 1910, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000230881&page=1&lang=es&view=prensa"
+ ],
+ "bautizo1910": [
+  "La Independencia, 10 de diciembre de 1910, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000231890&page=1&lang=es&view=prensa"
+ ],
+ "beneficencia1838": [
+  "Gaceta de Madrid, 10 de marzo de 1838, p. 2",
+  "https://www.boe.es/datos/pdfs/BOE//1838/1201/A00001-00002.pdf"
+ ],
+ "benita1913": [
+  "Boletín Oficial de la Provincia de Jaén, 17 de julio de 1913, p. 4",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000970154&page=4&lang=es&view=bop"
+ ],
+ "boda1867": [
+  "Daily Evening Bulletin, Filadelfia, 6 de diciembre de 1867",
+  "https://archive.org/details/per_daily-evening-bulletin_daily-evening-bulletin_1867-12-06_1"
+ ],
+ "boda1907": [
+  "La Crónica Meridional, 3 de enero de 1907, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000112289&page=3&lang=es&view=prensa"
+ ],
+ "boda1909": [
+  "La Independencia, 10 de diciembre de 1909, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000230356&page=1&lang=es&view=prensa"
+ ],
+ "bodainocencia1925": [
+  "La Crónica Meridional, 4 de diciembre de 1925, p. 5",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000151346&page=5&lang=es&view=prensa"
+ ],
+ "bodamolina1920": [
+  "La Crónica Meridional, 6 de enero de 1920, p. 4",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000135339&page=4&lang=es&view=prensa"
+ ],
+ "california1849": [
+  "The emigrant's guide, Nueva York, 1849",
+  "https://archive.org/details/emigrantsguideto00dist"
+ ],
+ "calle1943": [
+  "Boletín Oficial del Estado, 31 de marzo de 1943",
+  "https://www.boe.es/datos/pdfs/BOE//1943/090/C01234-01236.pdf"
+ ],
+ "candidato1909": [
+  "La Crónica Meridional, 10 de diciembre de 1909, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000117355&page=3&lang=es&view=prensa"
+ ],
+ "canjayar1909": [
+  "La Independencia, 26 de noviembre de 1909, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000230294&page=1&lang=es&view=prensa"
+ ],
+ "carmen1936": [
+  "La Voz, 17 de junio de 1936, p. 7",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000343635&page=7&lang=es&view=prensa"
+ ],
+ "carnaval1913": [
+  "El Radical, 11 de febrero de 1913, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000321756&page=2&lang=es&view=prensa"
+ ],
+ "carta1937": [
+  "¡Adelante!, 18 de diciembre de 1937, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000052687&page=2&lang=es&view=prensa"
+ ],
+ "cartero1941": [
+  "Boletín Oficial del Estado, 27 de agosto de 1941",
+  "https://www.boe.es/datos/pdfs/BOE//1941/239/C03252-03260.pdf"
+ ],
+ "caza1904": [
+  "Boletín Oficial de la Provincia de Jaén, 9 de agosto de 1904, p. 1",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000968273&page=1&lang=es&view=bop"
+ ],
+ "caza1905": [
+  "Boletín Oficial de la Provincia de Jaén, 17 de octubre de 1905, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000961932&page=2&lang=es&view=bop"
+ ],
+ "caza1929": [
+  "Boletín Oficial de la Provincia de Jaén, 29 de octubre de 1929, p. 6",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000960894&page=6&lang=es&view=bop"
+ ],
+ "caza1929e": [
+  "Boletín Oficial de la Provincia de Jaén, 23 de noviembre de 1929, p. 5",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000960875&page=5&lang=es&view=bop"
+ ],
+ "censo1922": [
+  "Boletín Oficial de la Provincia de Jaén, 22 de mayo de 1922, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000926259&page=2&lang=es&view=bop"
+ ],
+ "comensales1912": [
+  "La Independencia, 8 de diciembre de 1912, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000234968&page=1&lang=es&view=prensa"
+ ],
+ "comestibles1911": [
+  "Boletín Oficial de la Provincia de Jaén, 19 de diciembre de 1911, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000969014&page=3&lang=es&view=bop"
+ ],
+ "comision1938": [
+  "Emancipación, 27 de marzo de 1938, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000220098&page=3&lang=es&view=prensa"
+ ],
+ "comunion1919": [
+  "La Independencia, 19 de agosto de 1919, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000247721&page=1&lang=es&view=prensa"
+ ],
+ "concejal1930": [
+  "La Crónica Meridional, 16 de abril de 1930, p. 5",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000164531&page=5&lang=es&view=prensa"
+ ],
+ "concejales1920": [
+  "Boletín Oficial de la Provincia de Jaén, 10 de octubre de 1925, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000925447&page=2&lang=es&view=bop"
+ ],
+ "concierto1877": [
+  "La Crónica Meridional, 22 de mayo de 1877, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000065625&page=3&lang=es&view=prensa"
+ ],
+ "congregacion1923": [
+  "Jóvenes, 1 de diciembre de 1947, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000274743&page=3&lang=es&view=prensa"
+ ],
+ "conservador1913": [
+  "La Independencia, 18 de marzo de 1913, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000235383&page=1&lang=es&view=prensa"
+ ],
+ "coromina1894": [
+  "La Crónica Meridional, 17 de agosto de 1894, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000091381&page=3&lang=es&view=prensa"
+ ],
+ "depura1939": [
+  "Boletín Oficial de la Provincia de Jaén, 10 de octubre de 1939, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000942044&page=3&lang=es&view=bop"
+ ],
+ "desdelucar1910": [
+  "El Radical, 1 de junio de 1910, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000317588&page=2&lang=es&view=prensa"
+ ],
+ "deudores1921": [
+  "Boletín Oficial de la Provincia de Jaén, 22 de enero de 1921, p. 34",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000944810&page=34&lang=es&view=bop"
+ ],
+ "dimision1926": [
+  "La Crónica Meridional, 2 de mayo de 1926, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000152580&page=2&lang=es&view=prensa"
+ ],
+ "diputado1837": [
+  "La Crónica Meridional, 1 de mayo de 1936, p. 5",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000180040&page=5&lang=es&view=prensa"
+ ],
+ "diputado1924": [
+  "La Crónica Meridional, 22 de enero de 1924, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000146110&page=1&lang=es&view=prensa"
+ ],
+ "donativo1938": [
+  "¡Adelante!, 19 de abril de 1938, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000053129&page=2&lang=es&view=prensa"
+ ],
+ "dote1898": [
+  "Boletín Oficial de la Provincia de Jaén, 23 de julio de 1898, p. 8",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000954002&page=8&lang=es&view=bop"
+ ],
+ "emigracion1910": [
+  "La Independencia, 26 de marzo de 1910, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000230791&page=2&lang=es&view=prensa"
+ ],
+ "emilia1931": [
+  "La Independencia, 15 de abril de 1931, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000266288&page=2&lang=es&view=prensa"
+ ],
+ "emilio1932": [
+  "Gaceta de Madrid, 30 de marzo de 1932, p. 2240",
+  "https://www.boe.es/datos/pdfs/BOE//1932/090/A02240-02243.pdf"
+ ],
+ "emilio1936": [
+  "Boletín Oficial de la Provincia de Jaén, 30 de junio de 1936, p. 1",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0001458137&page=1&lang=es&view=bop"
+ ],
+ "emilio1953": [
+  "Boletín Oficial de la Provincia de Jaén, 5 de julio de 1954, p. 4",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000939711&page=4&lang=es&view=bop"
+ ],
+ "encarnacion1905": [
+  "El Regional, 27 de junio de 1905, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000333313&page=1&lang=es&view=prensa"
+ ],
+ "enlace1904": [
+  "El Regional, 4 de febrero de 1904, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000331340&page=1&lang=es&view=prensa"
+ ],
+ "entierro1935": [
+  "La Independencia, 17 de enero de 1935, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000271864&page=1&lang=es&view=prensa"
+ ],
+ "entierro1935b": [
+  "La Crónica Meridional, 17 de enero de 1935, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000177229&page=2&lang=es&view=prensa"
+ ],
+ "entierrodavid1936": [
+  "La Independencia, 12 de febrero de 1936, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000273523&page=1&lang=es&view=prensa"
+ ],
+ "entierrojuana1910": [
+  "La Independencia, 21 de mayo de 1910, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000231031&page=2&lang=es&view=prensa"
+ ],
+ "entrega1937": [
+  "¡Adelante!, 18 de diciembre de 1937, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000052687&page=2&lang=es&view=prensa"
+ ],
+ "esquela1911": [
+  "La Crónica Meridional, 18 de mayo de 1911, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000119565&page=3&lang=es&view=prensa"
+ ],
+ "esquela1930": [
+  "La Crónica Meridional, 1 de marzo de 1930, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000164156&page=2&lang=es&view=prensa"
+ ],
+ "esquela1935": [
+  "La Independencia, 16 de enero de 1935, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000271859&page=3&lang=es&view=prensa"
+ ],
+ "esquela1936": [
+  "La Crónica Meridional, 11 de febrero de 1936, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000179446&page=3&lang=es&view=prensa"
+ ],
+ "esquela1936b": [
+  "La Independencia, 14 de enero de 1936, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000273398&page=2&lang=es&view=prensa"
+ ],
+ "f_amor1941": [
+  "Boletín Oficial de la Provincia de Jaén, 15 de enero de 1942, p. 5",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000949761&page=5&lang=es&view=bop"
+ ],
+ "f_amor1943": [
+  "Boletín Oficial de la Provincia de Jaén, 21 de octubre de 1943, p. 4",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000944559&page=4&lang=es&view=bop"
+ ],
+ "f_bonoso1943": [
+  "Boletín Oficial de la Provincia de Jaén, 27 de mayo de 1943, p. 4",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000944620&page=4&lang=es&view=bop"
+ ],
+ "f_brindis1913": [
+  "La Crónica Meridional, 22 de abril de 1913, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000122659&page=1&lang=es&view=prensa"
+ ],
+ "f_caza1960": [
+  "Boletín Oficial de la Provincia de Jaén, 18 de mayo de 1960, p. 1",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000943429&page=1&lang=es&view=bop"
+ ],
+ "f_caza1965": [
+  "Boletín Oficial de la Provincia de Jaén, 10 de noviembre de 1965, p. 1",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000945393&page=1&lang=es&view=bop"
+ ],
+ "f_emilio1939": [
+  "Boletín Oficial de la Provincia de Jaén, 9 de enero de 1940, p. 6",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000951825&page=6&lang=es&view=bop"
+ ],
+ "f_salina1983": [
+  "Boletín Oficial de la Provincia de Jaén, 25 de marzo de 1983, p. 4",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000933116&page=4&lang=es&view=bop"
+ ],
+ "f_vicepresidente1925": [
+  "La Crónica Meridional, 30 de enero de 1925, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000148869&page=2&lang=es&view=prensa"
+ ],
+ "farmacia1936": [
+  "La Independencia, 28 de junio de 1936, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000274081&page=3&lang=es&view=prensa"
+ ],
+ "federico1956": [
+  "Rebotica, 1 de enero de 1956, p. 9",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000324195&page=9&lang=es&view=prensa"
+ ],
+ "federico_retrato": [
+  "Rebotica, 1 de septiembre de 1997, p. 14",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000326013&page=14&lang=es&view=prensa"
+ ],
+ "fiscal1893": [
+  "Boletín Oficial de la Provincia de Jaén, 17 de junio de 1893, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000946862&page=3&lang=es&view=bop"
+ ],
+ "francisco1893": [
+  "Boletín Oficial de la Provincia de Jaén, 2 de mayo de 1893, p. 6",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000944580&page=6&lang=es&view=bop"
+ ],
+ "gallinas1949": [
+  "Boletín Oficial de la Provincia de Jaén, 16 de mayo de 1949, p. 7",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000935551&page=7&lang=es&view=bop"
+ ],
+ "gaspar1908": [
+  "La Crónica Meridional, 4 de agosto de 1908, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000115062&page=2&lang=es&view=prensa"
+ ],
+ "gaspar1912": [
+  "La Crónica Meridional, 1 de agosto de 1912, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000121448&page=3&lang=es&view=prensa"
+ ],
+ "gay1877": [
+  "Boletín Oficial de la Provincia de Jaén, 29 de septiembre de 1877, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000963219&page=3&lang=es&view=bop"
+ ],
+ "general1906": [
+  "Gaceta de Madrid, 17 de octubre de 1906, p. 224",
+  "https://www.boe.es/datos/pdfs/BOE//1906/290/A00223-00224.pdf"
+ ],
+ "general1915": [
+  "La Crónica Meridional, 19 de agosto de 1915, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000126750&page=2&lang=es&view=prensa"
+ ],
+ "granados1932": [
+  "La Independencia, 21 de septiembre de 1932, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000268305&page=1&lang=es&view=prensa"
+ ],
+ "guia1856": [
+  "New York City Directory, 1856, pp. 249 y 645",
+  "https://archive.org/details/1856-new-york-city-city-directory"
+ ],
+ "guillermo1929": [
+  "El Mediterráneo, 24 de abril de 1929, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000276349&page=2&lang=es&view=prensa"
+ ],
+ "herederos2024": [
+  "Boletín Oficial de la Provincia de Jaén, 22 de noviembre de 2024, p. 75",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0001713356&page=75&lang=es&view=bop"
+ ],
+ "homenaje1929": [
+  "La Crónica Meridional, 25 de junio de 1929, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000162101&page=2&lang=es&view=prensa"
+ ],
+ "huelma1865": [
+  "Boletín Oficial de la Provincia de Jaén, 3 de enero de 1866, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000948120&page=2&lang=es&view=bop"
+ ],
+ "industrial1918": [
+  "Boletín Oficial de la Provincia de Jaén, 31 de enero de 1918, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000962428&page=3&lang=es&view=bop"
+ ],
+ "ingles1903": [
+  "La Crónica Meridional, 3 de junio de 1903, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000106214&page=2&lang=es&view=prensa"
+ ],
+ "inocencio1886": [
+  "Gaceta de Madrid, 9 de diciembre de 1886, p. 757",
+  "https://www.boe.es/datos/pdfs/BOE//1886/343/A00757-00758.pdf"
+ ],
+ "inocencio1898": [
+  "El Ferrocarril, 29 de octubre de 1898, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000222146&page=3&lang=es&view=prensa"
+ ],
+ "instituto1860": [
+  "Memoria. Inst. de Segunda Enseñanza, 16 de octubre de 1860, p. 18",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000280904&page=18&lang=es&view=prensa"
+ ],
+ "instrumentos1938": [
+  "Boletín Oficial de la Provincia de Jaén, 25 de julio de 1938, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000938063&page=3&lang=es&view=bop"
+ ],
+ "jaen1808": [
+  "Gazeta Ministerial de Sevilla, 23 de julio de 1808",
+  "https://boe.es/gazeta/dias/1808/07/23/pdfs/GMS-1808-16.pdf"
+ ],
+ "jaen1843": [
+  "Boletín Oficial de la Provincia de Jaén, 15 de abril de 1843, p. 43",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000933212&page=43&lang=es&view=bop"
+ ],
+ "joaquina1925": [
+  "La Independencia, 25 de noviembre de 1925, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000257821&page=2&lang=es&view=prensa"
+ ],
+ "joaquinaboda1907": [
+  "La Crónica Meridional, 3 de enero de 1907, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000112289&page=2&lang=es&view=prensa"
+ ],
+ "juan1882": [
+  "Boletín Oficial de la Provincia de Jaén, 20 de septiembre de 1882",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000953600&page=262&lang=es&view=bop"
+ ],
+ "juan1915": [
+  "La Independencia, 4 de diciembre de 1915, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000239828&page=3&lang=es&view=prensa"
+ ],
+ "juana1910": [
+  "El Radical, 21 de mayo de 1910, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000317541&page=1&lang=es&view=prensa"
+ ],
+ "juanjose1926": [
+  "Diario de Almería, 7 de agosto de 1926, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000196268&page=3&lang=es&view=prensa"
+ ],
+ "jubilado1905": [
+  "El Radical, 20 de marzo de 1905, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000308693&page=3&lang=es&view=prensa"
+ ],
+ "judicatura1910": [
+  "La Independencia, 1 de marzo de 1910, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000230686&page=1&lang=es&view=prensa"
+ ],
+ "juezespecial1902": [
+  "El Regional, 13 de diciembre de 1902, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000329417&page=1&lang=es&view=prensa"
+ ],
+ "julia1963": [
+  "Pax, 26 de mayo de 1963, p. 7",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000289283&page=7&lang=es&view=prensa"
+ ],
+ "leche1938": [
+  "Emancipación, 10 de julio de 1938, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000220220&page=2&lang=es&view=prensa"
+ ],
+ "leonarda1914": [
+  "La Crónica Meridional, 23 de junio de 1914, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000124660&page=3&lang=es&view=prensa"
+ ],
+ "levante1877": [
+  "La Crónica Meridional, 6 de octubre de 1877, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000066199&page=3&lang=es&view=prensa"
+ ],
+ "libertad1941": [
+  "Boletín Oficial del Estado, 28 de octubre de 1941",
+  "https://www.boe.es/datos/pdfs/BOE//1941/301/A08411-08411.pdf"
+ ],
+ "linea1984": [
+  "Boletín Oficial de la Provincia de Jaén, 24 de septiembre de 1984, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000943939&page=3&lang=es&view=bop"
+ ],
+ "lira1901": [
+  "El Regional, 28 de agosto de 1901, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000327912&page=3&lang=es&view=prensa"
+ ],
+ "lubrin1923": [
+  "La Crónica Meridional, 11 de septiembre de 1923, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000145037&page=2&lang=es&view=prensa"
+ ],
+ "lucar1863": [
+  "Gaceta de Madrid, 9 de abril de 1863",
+  "https://www.boe.es/datos/pdfs/BOE//1863/099/A00001-00001.pdf"
+ ],
+ "lucar1910": [
+  "La Crónica Meridional, 22 de diciembre de 1910, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000118950&page=3&lang=es&view=prensa"
+ ],
+ "madrid1881": [
+  "La Crónica Meridional, 3 de junio de 1881, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000071607&page=2&lang=es&view=prensa"
+ ],
+ "manuel1882": [
+  "Boletín Oficial de la Provincia de Jaén, 20 de septiembre de 1882",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000953600&page=265&lang=es&view=bop"
+ ],
+ "maquina1861": [
+  "Scientific American, 8 de junio de 1861, portada",
+  "https://commons.wikimedia.org/wiki/File:Scientific_American_-_Series_2_-_Volume_004_-_Issue_23.pdf"
+ ],
+ "maura1913": [
+  "La Crónica Meridional, 7 de enero de 1913, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000122182&page=1&lang=es&view=prensa"
+ ],
+ "maurista1916": [
+  "El Pueblo, 25 de febrero de 1916, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000303216&page=2&lang=es&view=prensa"
+ ],
+ "merceria1907": [
+  "Boletín Oficial de la Provincia de Jaén, 4 de mayo de 1911, p. 4",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000967941&page=4&lang=es&view=bop"
+ ],
+ "meritos1903": [
+  "Gaceta de Madrid, 24 de diciembre de 1903, p. 1060",
+  "https://www.boe.es/datos/pdfs/BOE//1903/358/A01060-01061.pdf"
+ ],
+ "mina1900": [
+  "Boletín Oficial de la Provincia de Jaén, 27 de febrero de 1900, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000969533&page=2&lang=es&view=bop"
+ ],
+ "mina1900b": [
+  "Boletín Oficial de la Provincia de Jaén, 10 de abril de 1900, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000968316&page=2&lang=es&view=bop"
+ ],
+ "mina1907": [
+  "La Crónica Meridional, 19 de abril de 1907, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000112819&page=2&lang=es&view=prensa"
+ ],
+ "mina1908": [
+  "Gaceta Minera de Almería, 10 de enero de 1908, p. 14",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000222764&page=14&lang=es&view=prensa"
+ ],
+ "mina1908b": [
+  "El Radical, 14 de marzo de 1908, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000314039&page=2&lang=es&view=prensa"
+ ],
+ "minasoro1937": [
+  "¡Adelante!, 10 de diciembre de 1937, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000052652&page=2&lang=es&view=prensa"
+ ],
+ "miranda1812": [
+  "El general Miranda, París, 1884, p. 376",
+  "https://archive.org/details/elgeneralmiranda00roja/page/n435/mode/1up"
+ ],
+ "mitin1914": [
+  "La Independencia, 16 de febrero de 1914, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000236788&page=1&lang=es&view=prensa"
+ ],
+ "molina1926": [
+  "Diario de Almería, 17 de diciembre de 1926, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000196828&page=1&lang=es&view=prensa"
+ ],
+ "moya1882": [
+  "Boletín Oficial de la Provincia de Jaén, 20 de septiembre de 1882",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000953600&page=240&lang=es&view=bop"
+ ],
+ "muertejuana1910": [
+  "La Independencia, 20 de mayo de 1910, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000231026&page=2&lang=es&view=prensa"
+ ],
+ "nace1906": [
+  "El Radical, 10 de julio de 1906, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000311019&page=3&lang=es&view=prensa"
+ ],
+ "nace1908": [
+  "La Independencia, 31 de agosto de 1908, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000228281&page=1&lang=es&view=prensa"
+ ],
+ "nacido1840": [
+  "Gaceta de Madrid, 14 de mayo de 1903",
+  "https://www.boe.es/datos/pdfs/BOE//1903/134/A00573-00574.pdf"
+ ],
+ "obreros1928": [
+  "Gaceta de Madrid, 24 de octubre de 1928",
+  "https://www.boe.es/datos/pdfs/BOE//1928/298/A00515-00521.pdf"
+ ],
+ "olivares1918": [
+  "Boletín Oficial de la Provincia de Jaén, 20 de junio de 1918, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000962036&page=3&lang=es&view=bop"
+ ],
+ "ossorio1914": [
+  "La Independencia, 16 de febrero de 1914, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000236788&page=1&lang=es&view=prensa"
+ ],
+ "pantalla1932": [
+  "Heraldo de Almería, 16 de julio de 1932, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000225151&page=1&lang=es&view=prensa"
+ ],
+ "patria1916": [
+  "El Radical, 19 de diciembre de 1916, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000323094&page=1&lang=es&view=prensa"
+ ],
+ "patriotismos1919": [
+  "El Día, 7 de febrero de 1919, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000215312&page=1&lang=es&view=prensa"
+ ],
+ "patrullo1842": [
+  "Gaceta de Madrid, 1842, n.º 2705, p. 3",
+  "https://www.boe.es/datos/pdfs/BOE//1842/2705/A00003-00004.pdf"
+ ],
+ "patrullo1856": [
+  "Gaceta de Madrid, 17 de mayo de 1856, p. 1",
+  "https://www.boe.es/datos/pdfs/BOE//1856/1230/A00001-00001.pdf"
+ ],
+ "patrullo1894": [
+  "Gaceta de Madrid, 1 de junio de 1894, p. 684",
+  "https://www.boe.es/datos/pdfs/BOE//1894/152/A00684-00684.pdf"
+ ],
+ "pepejesus1917": [
+  "El Radical, 10 de marzo de 1917, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000323450&page=2&lang=es&view=prensa"
+ ],
+ "pericial1910": [
+  "La Independencia, 22 de febrero de 1910, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000230656&page=2&lang=es&view=prensa"
+ ],
+ "pericial1911": [
+  "La Independencia, 10 de enero de 1911, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000232020&page=3&lang=es&view=prensa"
+ ],
+ "peticion1916": [
+  "La Independencia, 27 de marzo de 1916, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000240418&page=1&lang=es&view=prensa"
+ ],
+ "pinto1938": [
+  "Emancipación, 31 de marzo de 1938, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000220113&page=2&lang=es&view=prensa"
+ ],
+ "pintor1926": [
+  "Diario de Almería, 16 de octubre de 1926, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000196563&page=3&lang=es&view=prensa"
+ ],
+ "piropo1929": [
+  "Vox Populi, 3 de octubre de 1929, p. 6",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000341935&page=6&lang=es&view=prensa"
+ ],
+ "porcuna1934": [
+  "Boletín Oficial de la Provincia de Jaén, 11 de septiembre de 1934, p. 11",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000934998&page=11&lang=es&view=bop"
+ ],
+ "primitivo1946": [
+  "Boletín Oficial de la Provincia de Jaén, 17 de junio de 1946, p. 1",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000943048&page=1&lang=es&view=bop"
+ ],
+ "prometida1936": [
+  "La Independencia, 14 de febrero de 1936, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000273533&page=2&lang=es&view=prensa"
+ ],
+ "protectores1916": [
+  "La Independencia, 31 de marzo de 1916, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000240438&page=1&lang=es&view=prensa"
+ ],
+ "purchena1899": [
+  "Gaceta de Madrid, 12 de mayo de 1899",
+  "https://www.boe.es/datos/pdfs/BOE//1899/132/A00492-00496.pdf"
+ ],
+ "radical1932": [
+  "Heraldo de Almería, 23 de junio de 1932, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000225045&page=1&lang=es&view=prensa"
+ ],
+ "radical_conf1932": [
+  "Diario de Almería, 15 de mayo de 1932, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000205244&page=2&lang=es&view=prensa"
+ ],
+ "rebotica1993": [
+  "Rebotica, 1 de diciembre de 1993, p. 16",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000325561&page=16&lang=es&view=prensa"
+ ],
+ "refugiados1938": [
+  "Emancipación, 2 de marzo de 1938, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000219988&page=2&lang=es&view=prensa"
+ ],
+ "refugio1937": [
+  "Boletín Oficial de la Provincia de Jaén, 19 de marzo de 1938, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000937788&page=3&lang=es&view=bop"
+ ],
+ "registro1906": [
+  "La Crónica Meridional, 13 de julio de 1906, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000111444&page=3&lang=es&view=prensa"
+ ],
+ "retira1936": [
+  "Boletín Oficial de la Provincia de Jaén, 17 de abril de 1937, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000942642&page=3&lang=es&view=bop"
+ ],
+ "revolver1936": [
+  "Boletín Oficial de la Provincia de Jaén, 8 de abril de 1937, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000942589&page=3&lang=es&view=bop"
+ ],
+ "reyes1909": [
+  "La Independencia, 6 de enero de 1909, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000228926&page=1&lang=es&view=prensa"
+ ],
+ "reyes1915": [
+  "La Independencia, 6 de enero de 1915, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000238278&page=1&lang=es&view=prensa"
+ ],
+ "robo1903": [
+  "La Crónica Meridional, 9 de octubre de 1903, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000106803&page=2&lang=es&view=prensa"
+ ],
+ "robo1932": [
+  "Boletín Oficial de la Provincia de Jaén, 28 de junio de 1932, p. 11",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000970388&page=11&lang=es&view=bop"
+ ],
+ "salmeron1933": [
+  "Diario de Almería, 21 de marzo de 1933, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000206249&page=1&lang=es&view=prensa"
+ ],
+ "salmeron1933b": [
+  "Diario de Almería, 21 de marzo de 1933, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000206249&page=1&lang=es&view=prensa"
+ ],
+ "sarah1884": [
+  "The New York Times, 2 de febrero de 1884, p. 5",
+  "https://archive.org/details/sim_new-york-times_1884-02-02_33_10113"
+ ],
+ "serafin1882": [
+  "Boletín Oficial de la Provincia de Jaén, 20 de septiembre de 1882",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000953600&page=265&lang=es&view=bop"
+ ],
+ "serrano1909": [
+  "La Independencia, 26 de noviembre de 1909, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000230294&page=1&lang=es&view=prensa"
+ ],
+ "silicosis1935": [
+  "Diario de Almería, 18 de enero de 1935, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000208906&page=1&lang=es&view=prensa"
+ ],
+ "suplente1917": [
+  "Boletín Oficial de la Provincia de Jaén, 10 de noviembre de 1917, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000968366&page=2&lang=es&view=bop"
+ ],
+ "tabaco1943": [
+  "Boletín Oficial del Estado, 27 de junio de 1943",
+  "https://www.boe.es/datos/pdfs/BOE//1943/178/A06228-06236.pdf"
+ ],
+ "tablajero1908": [
+  "Boletín Oficial de la Provincia de Jaén, 14 de marzo de 1908, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000968595&page=3&lang=es&view=bop"
+ ],
+ "tahal1881": [
+  "La Crónica Meridional, 4 de septiembre de 1881, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000071976&page=2&lang=es&view=prensa"
+ ],
+ "talco1872": [
+  "Gaceta de Madrid, 24 de julio de 1872",
+  "https://www.boe.es/datos/pdfs/BOE//1872/206/A00234-00234.pdf"
+ ],
+ "talco1877": [
+  "Gaceta de Madrid, 29 de agosto de 1877",
+  "https://www.boe.es/datos/pdfs/BOE//1877/241/A00597-00597.pdf"
+ ],
+ "talco1885": [
+  "La Crónica Meridional, 13 de diciembre de 1885, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000078432&page=2&lang=es&view=prensa"
+ ],
+ "taller1980": [
+  "Boletín Oficial de la Provincia de Jaén, 26 de noviembre de 1980, p. 1",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000939024&page=1&lang=es&view=bop"
+ ],
+ "torrecillas1886": [
+  "La Crónica Meridional, 12 de enero de 1886, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000078534&page=2&lang=es&view=prensa"
+ ],
+ "tribunal1924": [
+  "La Crónica Meridional, 5 de noviembre de 1924, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000148189&page=1&lang=es&view=prensa"
+ ],
+ "underwood1937": [
+  "Boletín Oficial de la Provincia de Jaén, 21 de marzo de 1938, p. 1",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000937789&page=1&lang=es&view=bop"
+ ],
+ "velezrubio1901": [
+  "La Crónica Meridional, 22 de mayo de 1901, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000102765&page=2&lang=es&view=prensa"
+ ],
+ "vicente1932": [
+  "Boletín Oficial de la Provincia de Jaén, 17 de marzo de 1932, p. 6",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000970150&page=6&lang=es&view=bop"
+ ],
+ "vicente1934": [
+  "Boletín Oficial de la Provincia de Jaén, 10 de marzo de 1934, p. 5",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000934993&page=5&lang=es&view=bop"
+ ],
+ "vicente1936": [
+  "Boletín Oficial de la Provincia de Jaén, 5 de marzo de 1936, p. 8",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0001458030&page=8&lang=es&view=bop"
+ ],
+ "victimas1885": [
+  "Boletín Oficial de la Provincia de Jaén, 4 de abril de 1885, p. 2 y 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000953355&page=3&lang=es&view=bop"
+ ],
+ "victoria1908": [
+  "La Independencia, 9 de junio de 1908, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000227910&page=1&lang=es&view=prensa"
+ ],
+ "victoria1910": [
+  "La Independencia, 12 de abril de 1910, p. 1",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000230861&page=1&lang=es&view=prensa"
+ ],
+ "victoriareg1910": [
+  "La Independencia, 14 de abril de 1910, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000230871&page=2&lang=es&view=prensa"
+ ],
+ "vidajudicial1910": [
+  "La Independencia, 10 de julio de 1910, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000231248&page=3&lang=es&view=prensa"
+ ],
+ "viudaisidro1939": [
+  "Boletín Oficial del Estado, 3 de octubre de 1939",
+  "https://www.boe.es/datos/pdfs/BOE//1939/276/A05541-05548.pdf"
+ ],
+ "vocal1906": [
+  "Boletín Oficial de la Provincia de Jaén, 17 de abril de 1906, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000968818&page=3&lang=es&view=bop"
+ ],
+ "vocales1871": [
+  "Boletín Oficial de la Provincia de Jaén, 25 de abril de 1871, p. 4",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000952140&page=4&lang=es&view=bop"
+ ],
+ "vocales1872": [
+  "Boletín Oficial de la Provincia de Jaén, 29 de agosto de 1872, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000956554&page=3&lang=es&view=bop"
+ ],
+ "vocales1905": [
+  "Boletín Oficial de la Provincia de Jaén, 18 de abril de 1905, p. 4",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000961953&page=4&lang=es&view=bop"
+ ],
+ "voluntarios1938": [
+  "Boletín Oficial de la Provincia de Jaén, 3 de agosto de 1938, p. 3",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000937887&page=3&lang=es&view=bop"
+ ],
+ "voto1888": [
+  "Boletín Oficial de la Provincia de Jaén, 13 de octubre de 1888, p. 4",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000970788&page=4&lang=es&view=bop"
+ ],
+ "vuelve1889": [
+  "La Crónica Meridional, 20 de julio de 1889, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000083730&page=3&lang=es&view=prensa"
+ ],
+ "yeso1911": [
+  "Boletín Oficial de la Provincia de Jaén, 31 de enero de 1911, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000969813&page=2&lang=es&view=bop"
+ ],
+ "yeso1912": [
+  "Boletín Oficial de la Provincia de Jaén, 25 de mayo de 1912, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000969410&page=2&lang=es&view=bop"
+ ],
+ "censo1955": [
+  "Censo electoral de la provincia de Jaén, 1955, pp. 2087 y 2092",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441845&page=2087&lang=es&view=ap"
+ ],
+ "censo1946": [
+  "Censo electoral de la provincia de Jaén, 1946, pp. 2252 y 2257",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2252&lang=es&view=ap"
+ ],
+ "censo1935_g": [
+  "Censo electoral de la provincia de Jaén, 1935, pp. 2046 y 2048",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441831&page=2046&lang=es&view=ap"
+ ],
+ "censo1935_tdj": [
+  "Censo electoral de la provincia de Jaén, 1935, pp. 850, 867, 876 y 889",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441831&page=850&lang=es&view=ap"
+ ],
+ "censo1946_tienda": [
+  "Censo electoral de la provincia de Jaén, 1946, pp. 2264 y 2271",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2264&lang=es&view=ap"
+ ],
+ "censo1951_moya": [
+  "Censo electoral de la provincia de Jaén, 1951, p. 1978",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441841&page=1978&lang=es&view=ap"
+ ],
+ "censo1946_martos": [
+  "Censo electoral de la provincia de Jaén, 1946, pp. 2264 y 2271",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2264&lang=es&view=ap"
+ ],
+ "censo1955_benita": [
+  "Censo electoral de la provincia de Jaén, 1955, pp. 2093 y 2098",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441845&page=2093&lang=es&view=ap"
+ ],
+ "censo1946_segunda": [
+  "Censo electoral de la provincia de Jaén, 1946, pp. 2265 y 2271",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2265&lang=es&view=ap"
+ ],
+ "censo1946_bares": [
+  "Censo electoral de la provincia de Jaén, 1946, p. 2252",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2252&lang=es&view=ap"
+ ],
+ "robo1928": [
+  "Boletín Oficial de la Provincia de Jaén, 25 de agosto de 1928, p. 12",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000929568&page=12&lang=es&view=bop"
+ ],
+ "rustica1927": [
+  "Boletín Oficial de la Provincia de Jaén, 25 de junio de 1927, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000924710&page=2&lang=es&view=bop"
+ ],
+ "becerra1883": [
+  "Boletín Oficial de la Provincia de Jaén, 8 de febrero de 1883, p. 60",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000944506&page=60&lang=es&view=bop"
+ ],
+ "censo1933": [
+  "Boletín Oficial de la Provincia de Almería, 14 de marzo de 1933, p. 4",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000382287&view=global&lang=es&page=4"
+ ],
+ "sobreseido1945": [
+  "Boletín Oficial de la Provincia de Almería, 18 de enero de 1945, p. 4",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000027501&view=global&lang=es&page=4"
+ ],
+ "basilisa1940": [
+  "Boletín Oficial de la Provincia de Almería, 14 de septiembre de 1943, p. 4",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000027109&view=global&lang=es&page=4"
+ ],
+ "vivancos1936": [
+  "Boletín Oficial de la Provincia de Almería, 29 y 31 de enero de 1936, p. 3",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000025788&view=global&lang=es&page=3"
+ ],
+ "nijar1949": [
+  "Boletín Oficial del Estado, 29 de junio de 1949",
+  "https://www.boe.es/datos/pdfs/BOE//1949/180/C01451-01452.pdf"
+ ],
+ "candidatos1979": [
+  "Boletín Oficial de la Provincia de Almería, 20 de febrero de 1979, p. 2",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000041367&view=global&lang=es&page=2"
+ ],
+ "lacteo1944": [
+  "Boletín Oficial de la Provincia de Almería, 30 de julio de 1945, p. 4",
+  "https://app.dipalme.org/pandora/viewer.vm?id=0000027655&page=4&lang=es&view=bop"
+ ]
 }
