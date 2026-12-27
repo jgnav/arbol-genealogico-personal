@@ -1,53 +1,45 @@
 # Dibuja el árbol de cinco generaciones de la portada.
-import json, os
+# Las tarjetas van en el orden en que se leen en el móvil: cada persona y, debajo y más adentro, sus padres.
 V={'ok':'Probado: ','dat':'Con algún dato: ','sup':'Suposición: ','gap':'Falta: '}
 def ico(e): return f'<svg class="icon" aria-hidden="true"><use href="#{e}"/></svg>'
-def nom(e,t): return f'{ico(e)}<span><span class="vh">{V[e]}</span>{t}</span>'
-def card(col,fila,n,e,rel,nombres,datos=(),nota=''):
-    cl='' if e=='ok' else ' '+e; h=''
-    if rel: h+=f'<p class="rel">{rel}</p>'
-    for x in nombres: h+=f'<h4 class="name">{nom(*x)}</h4>'
-    if datos: h+='<ul class="facts">'+''.join(f'<li>{nom(*d)}</li>' for d in datos)+'</ul>'
+def card(gen,fila,n,e,rel,nombre,nota='',his='',datos=()):
+    """gen, de 1 (Juan) a 5 (tatarabuelos); fila y n, las filas que ocupa en la cuadrícula; e, la seguridad."""
+    t=f'<a href="#{his}">{nombre}</a>' if his else nombre
+    h=f'<p class="rel">{rel}</p>' if rel else ''
+    h+=f'<p class="name">{ico(e)}<span><span class="vh">{V[e]}</span>{t}</span></p>'
+    for d in datos: h+=f'<p class="nota">{d}</p>'
     if nota: h+=f'<p class="nota">{nota}</p>'
-    return f'<div class="cell" style="grid-area:{fila}/{col}/span {n}"><article class="card{cl}">{h}</article></div>\n'
+    return f'<div class="cell g{gen}" style="grid-area:{fila}/{gen*2-1}/span {n}"><div class="card {e}">{h}</div></div>\n'
 def link(col,fila,n,cl=''): return f'<i class="link{cl}" style="grid-area:{fila}/{col}/span {n}"></i>\n'
-def gen(col,t): return f'<h3 class="gen" style="grid-area:1/{col}">{t}</h3>\n'
-
-def arbol(web):
-    """La web la puede ver cualquiera: la fecha completa de Juan solo sale en el libro y está en un archivo que no se sube."""
-    f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','material','privado.json')
-    nac='Nació en Jaén' if web or not os.path.exists(f) else json.load(open(f,encoding='utf-8'))['juan']
-    o='<section class="tree" aria-label="Árbol, desde Juan hasta sus tatarabuelos">\n'
-    o+='<p class="rama" style="grid-area:2/1/span 2"><b>Familia del padre</b>Villardompardo y Jaén</p>\n'
-    o+=card(1,2,8,'ok','',[('ok','Juan Gutiérrez Navarro')],[('ok',nac)])
-    o+='<p class="rama materna" style="grid-area:8/1/span 2"><b>Familia de la madre</b>Almería y Rodalquilar</p>\n'+link(2,2,8)
-    o+=gen(3,'Padres')+'<hr class="split" style="grid-area:6/3/auto/span 7">\n'
-    o+=card(3,2,4,'ok','Padre',[('ok','Rafael José Gutiérrez Moya')],[('ok','De Jaén'),('ok','Hermana: María Soledad')])
-    o+=card(3,6,4,'ok','Madre',[('ok','Eva María Navarro López')],[('ok','Nació en Almería')])
-    o+=link(4,2,4)+link(4,6,4)
-    o+=gen(5,'Abuelos')
-    o+=card(5,2,2,'ok','Abuelo paterno',[('ok','Juan Gutiérrez Bares')],[('ok','De Villardompardo (Jaén)'),('ok','Hermano: Antonio')])
-    o+=card(5,4,2,'ok','Abuela paterna',[('ok','María Moya Amor')],[('ok','De Villardompardo (Jaén)'),('ok','Hermano: Jesús')])
-    o+=card(5,6,2,'ok','Abuelo materno',[('ok','Federico Navarro Esteban')],[('ok','De Almería'),('dat','Hermanos: Joaquín David, David y María Victoria')])
-    o+=card(5,8,2,'ok','Abuela materna',[('ok','María Jesús López Martínez')],[('ok','De Rodalquilar (Almería)'),('ok','Hermanos: Guillermo, Daniel y Basilisa')])
+def arbol():
+    o='<div class="tree">\n'
+    for i,t in ((3,'Padres'),(5,'Abuelos'),(7,'Bisabuelos'),(9,'Tatarabuelos')): o+=f'<p class="gen" aria-hidden="true" style="grid-area:1/{i}">{t}</p>\n'
+    o+='<hr class="split" style="grid-area:6/3/auto/span 7">\n'
+    o+=card(1,2,8,'ok','','Juan Gutiérrez Navarro','Nació en Jaén')
+    o+=card(2,2,4,'ok','Padre','Rafael José Gutiérrez Moya',datos=['De Jaén','Su hermana es María Soledad'])
+    o+=card(3,2,2,'ok','Abuelo paterno','Juan Gutiérrez Bares',his='abuelo-juan',datos=['De Villardompardo (Jaén)','Su hermano es Antonio'])
+    o+=card(4,2,1,'ok','Padre del abuelo Juan','Rafael Gutiérrez Blanca','Del campo, nacido hacia 1907','gutierrez')
+    o+=card(5,2,1,'dat','Los padres de Rafael','Antonio Gutiérrez Escribano y Dulcenombre Blanca Anguita','Vivían en la calle José García','antonio')
+    o+=card(4,3,1,'ok','Madre del abuelo Juan','Soledad Bares Gay','Nacida hacia 1912','soledad')
+    o+=card(5,3,1,'gap','Los padres de Soledad','Un Bares y una Gay','Él, quizá Juan, de Torredonjimeno','juanbares')
+    o+=card(3,4,2,'ok','Abuela paterna','María Moya Amor',his='abuela-maria',datos=['De Villardompardo (Jaén)','Su hermano es Jesús'])
+    o+=card(4,4,1,'dat','Padre de la abuela María','Francisco Moya Becerra','El de la tienda, nacido hacia 1910','tienda')
+    o+=card(5,4,1,'dat','Los padres de Francisco','Un Moya y una Becerra','Ella, quizá Segunda Becerra Cámara','becerra')
+    o+=card(4,5,1,'dat','Madre de la abuela María','Juana Amor Martos','La de la tienda, nacida hacia 1914','tienda')
+    o+=card(5,5,1,'dat','Los padres de Juana','Un Amor y Carmen Martos Vílchez','Él, quizá Francisco o José Amor González','sancristobal')
+    o+=card(2,6,4,'ok','Madre','Eva María Navarro López','Nació en Almería')
+    o+=card(3,6,2,'ok','Abuelo materno','Federico Navarro Esteban',his='abuelo-federico',datos=['De Almería'])
+    o+=card(4,6,1,'dat','Padre del abuelo Federico','Federico Navarro Coromina','Farmacéutico, nacido en 1908','farmaceutico')
+    o+=card(5,6,1,'dat','Los padres del farmacéutico','Joaquín Navarro Saavedra y Victoria Coromina López','Él era abogado','abogado')
+    o+=card(4,7,1,'dat','Madre del abuelo Federico','María Estevan Echeverría','Hija del secretario del Ayuntamiento','maria-estevan')
+    o+=card(5,7,1,'dat','Los padres de María','David Estevan Gómez y María Echeverría Roncal','Él era poeta y ella, pianista','david')
+    o+=card(3,8,2,'ok','Abuela materna','María Jesús López Martínez',his='abuela-maria-jesus',datos=['De Rodalquilar (Almería)','Sus hermanos: Guillermo, Daniel y Basilisa'])
+    o+=card(4,8,1,'ok','Padre de la abuela María Jesús','Nicolás López Vivancos','Mecánico, nacido hacia 1903','nicolas')
+    o+=card(5,8,1,'gap','Los padres de Nicolás','Un López y una Vivancos','Faltan los nombres','vivancos')
+    o+=card(4,9,1,'ok','Madre de la abuela María Jesús','Basilisa Martínez','Una de sus hijas llevó su nombre','basilisa')
+    o+=card(5,9,1,'gap','Los padres de Basilisa','Un Martínez, que desapareció, y su mujer','Faltan los nombres','basilisa')
+    # las líneas que los unen, solo en pantalla ancha
+    o+=link(2,2,8)+link(4,2,4)+link(4,6,4)
     for f,c in ((2,''),(4,' dat'),(6,' dat'),(8,'')): o+=link(6,f,2,c)
-    o+=gen(7,'Bisabuelos')
-    o+=card(7,2,1,'ok','Padre del abuelo Juan',[('ok','Rafael Gutiérrez Blanca')],nota='Del campo, nacido hacia 1907')
-    o+=card(7,3,1,'ok','Madre del abuelo Juan',[('ok','Soledad Bares Gay')],nota='Nacida hacia 1912')
-    o+=card(7,4,1,'dat','Padre de la abuela María',[('dat','Francisco Moya Becerra')],nota='El de la tienda, nacido hacia 1910')
-    o+=card(7,5,1,'dat','Madre de la abuela María',[('dat','Juana Amor Martos')],nota='La de la tienda, nacida hacia 1914')
-    o+=card(7,6,1,'dat','Padre del abuelo Federico',[('dat','Federico Navarro Coromina')],nota='Farmacéutico, nacido en 1908')
-    o+=card(7,7,1,'dat','Madre del abuelo Federico',[('dat','Una hija de David Estevan')],nota='Falta saber cuál de las cuatro')
-    o+=card(7,8,1,'ok','Padre de la abuela María Jesús',[('ok','Nicolás López Vivancos')],nota='Mecánico, nacido hacia 1903')
-    o+=card(7,9,1,'ok','Madre de la abuela María Jesús',[('ok','Basilisa Martínez')],nota='Una de sus hijas llevó su nombre')
     for f in range(2,10): o+=link(8,f,1,' recto '+('ok' if f in (3,8,9) else 'dat'))
-    o+=gen(9,'Tatarabuelos')
-    o+=card(9,2,1,'dat','',[('dat','Antonio Gutiérrez Escribano y Dulcenombre Blanca Anguita')],nota='Vivían en la calle José García')
-    o+=card(9,3,1,'gap','',[('gap','Un Bares y una Gay; faltan los nombres')],nota='Él, quizá Juan, de Torredonjimeno')
-    o+=card(9,4,1,'dat','',[('dat','Un Moya y una Becerra')],nota='Ella, quizá Segunda Becerra Cámara')
-    o+=card(9,5,1,'dat','',[('dat','Un Amor y Carmen Martos Vílchez')],nota='Él, quizá Francisco o José Amor González')
-    o+=card(9,6,1,'dat','',[('dat','Joaquín Navarro Saavedra y Victoria Coromina López')],nota='Probado: padres del farmacéutico')
-    o+=card(9,7,1,'dat','',[('dat','David Estevan Gómez y María Echeverría Roncal')],nota='Dos hermanos del abuelo se llamaron David')
-    o+=card(9,8,1,'gap','',[('gap','Un López y una Vivancos; faltan los nombres')])
-    o+=card(9,9,1,'gap','',[('gap','Un Martínez, que desapareció, y su mujer')],nota='Faltan los nombres')
-    return o+'</section>\n'
+    return o+'</div>\n'

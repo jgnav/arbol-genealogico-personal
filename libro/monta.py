@@ -1,18 +1,19 @@
-# Monta el libro de la familia. Junta los capítulos, cambia las marcas por HTML y pone las imágenes.
-#   python3 libro/monta.py                 -> la web, docs/index.html, con las imágenes en docs/img/
-#   python3 libro/monta.py --libro A.html  -> además, el mismo libro en un solo archivo, con las imágenes dentro
-import base64, datetime, hashlib, html, io, json, os, re, sys
+# Monta la web de la familia: junta los capítulos de libro/, cambia las marcas por HTML y deja docs/index.html y docs/img/.
+#   python3 libro/monta.py
+# Cómo se escribe un capítulo está explicado en README.md.
+import datetime, hashlib, html, io, json, os, re, sys
 sys.dont_write_bytecode=True
 from PIL import Image
 AQUI=os.path.dirname(os.path.abspath(__file__))+'/'; RAIZ=os.path.dirname(AQUI[:-1])+'/'
 sys.path.insert(0,AQUI)
 from arbol import arbol
+import familia as F
 WEB=RAIZ+'docs/'; URL='https://jgnav.github.io/arbol-genealogico-personal/'
-FICHAS=json.load(open(AQUI+'fichas.json',encoding='utf-8'))
+FICHAS=json.load(open(AQUI+'fichas.json',encoding='utf-8')); COM=json.load(open(AQUI+'commons.json',encoding='utf-8'))
 IMG=[RAIZ+'material/fotos/',RAIZ+'material/recortes/']
 MESES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 HOY=datetime.date.today(); FECHA=f'{HOY.day} de {MESES[HOY.month-1]} de {HOY.year}'
-web=False; usadas=[]; vistos={}
+usadas=[]; vistos={}; enlazados={}; puestas=set()
 
 # ---------- imágenes ----------
 def busca(k):
@@ -29,7 +30,7 @@ SON_REC=set(json.load(open(TIPOS,encoding='utf-8'))) if os.path.exists(TIPOS) el
 def ES_REC(p): return '/recortes/' in p or re.sub(r'-\d+\.\w+$','',os.path.basename(p)) in SON_REC and WEB in p
 CACHE=RAIZ+'material/cache/'; os.makedirs(CACHE,exist_ok=True)
 def imagen(k,ancho,calidad=74):
-    """Devuelve la dirección de la imagen ya reducida: un archivo en la web, o la propia imagen metida en el libro."""
+    """Deja la imagen reducida en docs/img/ y devuelve su dirección y su tamaño."""
     p=busca(k)
     if ES_REC(p): SON_REC.add(k)
     c=CACHE+hashlib.sha1(open(p,'rb').read()+f'{ancho}/{calidad}/{ES_REC(p)}'.encode()).hexdigest()
@@ -39,7 +40,6 @@ def imagen(k,ancho,calidad=74):
         open(c+'.t','wb').write(f'{t} {z[0]} {z[1]}\n'.encode()+b); os.replace(c+'.t',c)
     cab,_,b=open(c,'rb').read().partition(b'\n'); t,w,h=cab.decode().split(); z=(int(w),int(h))
     usadas.append((k,z,len(b)))
-    if not web: return f'data:image/{t};base64,'+base64.b64encode(b).decode(), z
     n=f'img/{k}-{w}.'+{'jpeg':'jpg','png':'png'}[t]; d=WEB+n
     if not os.path.exists(d) or open(d,'rb').read()!=b: open(d,'wb').write(b)
     puestas.add(n); return n,z
@@ -56,27 +56,25 @@ def codifica(p,ancho,calidad):
     else: im.convert('RGB').save(b,'JPEG',quality=calidad,optimize=True,progressive=True); t='jpeg'
     return t,im.size,b.getvalue()
 def img(src,a,b,alt,estilo='',ya=False):
-    """En la web cada imagen se carga cuando se llega a ella, salvo las de arriba del todo."""
-    lz=' loading="lazy" decoding="async"' if web and not ya else ''
+    """Cada imagen se carga cuando se llega a ella, salvo las de arriba del todo."""
+    lz=' loading="lazy" decoding="async"' if not ya else ''
     return f'<img src="{src}" width="{a}" height="{b}" alt="{alt}"{estilo}{lz}>'
 
 # ---------- marcas ----------
 ICO={'ok':'Probado','dat':'Con algún dato','sup':'Suposición','gap':'Falta'}
-def tag(c,t,x):
-    return f'<p class="tag {c}"><svg aria-hidden="true"><use href="#{c}"/></svg><span><b>{t}</b> {x}</span></p>'
+def ico(e): return f'<svg class="icon" aria-hidden="true"><use href="#{e}"/></svg>'
+def may(t): return t[:1].upper()+t[1:]
+def limpia(x): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',x)).strip()
+def tag(c,t,x): return f'<p class="tag {c}">{ico(c)}<span><b>{t}</b> {x}</span></p>'
 def fig(k,cl,alt,pie,cred=''):
-    tipo=re.split(r'[ @]',cl)[0] if cl else ''
-    w={'abre':1280,'ancha':1200,'lamina':1100}.get(tipo,840)
-    src,(a,b)=imagen(k,w); rec=' rec' if ES_REC(busca(k)) else ''
+    cl,_,pos=cl.partition('@'); cl=cl.strip(); tipo=cl.split(' ')[0]
+    w={'abre':1280,'lamina':1100}.get(tipo,840); src,(a,b)=imagen(k,w); rec=ES_REC(busca(k))
+    lz=f' style="object-position:{pos}"' if pos else f' style="max-width:{round(a*1.15)+14}px"' if rec and tipo!='media' else ''
     cr=f' <span class="cred">{cred}</span>' if cred else ''
-    cl,_,pos=cl.partition('@'); cl=cl.strip()
-    lz=f' style="object-position:{pos}"' if pos else ''
-    if rec and 'media' not in cl: lz=f' style="max-width:{round(a*1.15)+14}px"'
-    return f'<figure class="fig {cl}{rec}">{img(src,a,b,html.escape(alt),lz,tipo in ("abre","lado"))}<figcaption>{pie}{cr}</figcaption></figure>'
-def limpia(x): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',re.sub(r'\{\{\S+ [^|]*\|([^}]*)\}\}',r'\1',x))).strip()
+    return f'<figure class="fig {cl}{" rec" if rec else ""}">{img(src,a,b,html.escape(alt),lz,tipo=="lado")}<figcaption>{pie}{cr}</figcaption></figure>'
 def rec(k,pie,cl=''):
-    """Recorte de un documento: pie, periódico, fecha y enlace salen de su ficha."""
-    fuente,url=FICHAS[k]; per,_,fecha=fuente.partition(', '); vistos[k]=vistos.get(k,0)+1
+    """Recorte de un documento: el periódico, la fecha y el enlace salen de su ficha. Los acabados en _c están acortados."""
+    b=k.removesuffix('_c'); fuente,url=FICHAS[b]; per,_,fecha=fuente.partition(', '); vistos[b]=vistos.get(b,0)+1
     src,(a,b)=imagen(k,1100 if 'ancho' in cl else 620)
     u=html.escape(url); alt=html.escape(f'Recorte de {fuente}. '+limpia(pie))
     lz=f' style="max-width:{round(a*1.1)}px"' if a<620 and 'ancho' not in cl else ''
@@ -84,47 +82,117 @@ def rec(k,pie,cl=''):
     return f'<figure class="fig rec {cl}"><figcaption>{pie} {f}</figcaption><a href="{u}" tabindex="-1" aria-hidden="true">{img(src,a,b,alt,lz)}</a></figure>'
 def cara(k,nombre,estado,rel,texto):
     src,(a,b)=imagen(k,400,80)
-    return f'<li>{img(src,a,b,"Retrato de "+html.escape(limpia(nombre)))}<b>{nombre}</b><p class="tag {estado}"><svg aria-hidden="true"><use href="#{estado}"/></svg><span>{rel}</span></p><p>{texto}</p></li>'
-def enl(u,t): return f'<a href="{html.escape(html.unescape(u))}">{t}</a>'
+    return f'<li>{img(src,a,b,"Retrato de "+html.escape(limpia(nombre)))}<b>{nombre}</b><p class="tag {estado}">{ico(estado)}<span>{rel}</span></p><p>{texto}</p></li>'
 def marca(m):
-    p=[x.strip() for x in m.group(1).split('|')]; c,_,r=p[0].partition(' ')
+    p=[x.strip() for x in m[1].split('|')]; c,_,r=p[0].partition(' ')
     f={'fig':fig,'tag':tag,'rec':rec,'cara':cara}.get(c)
-    if not f: raise SystemExit('marca desconocida: '+m.group(0)[:80])
+    if not f: raise SystemExit('marca desconocida: '+m[0][:80])
     return f(r.strip(),*p[1:])
+def enl(u,t,titulo=''): return f'<a href="{html.escape(html.unescape(u))}"'+(f' title="{html.escape(titulo)}"' if titulo else '')+f'>{t}</a>'
 def enlace(m):
-    p=[x.strip() for x in m.group(1).split('|')]; c,_,r=p[0].partition(' ')
-    if len(p)!=2: raise SystemExit('enlace mal: '+m.group(0)[:90])
-    if c=='a': return enl(r.strip(),p[1])
-    if c=='d': i,_,n=r.strip().partition('/'); return enl(f'https://app.dipalme.org/pandora/viewer.vm?id={i}&page={n}',p[1])
-    if c=='b': i,_,n=r.strip().partition('/'); return enl(f'https://bophistorico.dipujaen.es/viewer.vm?id={i}&page={n}&lang=es&view=bop',p[1])
-    if c=='p': i,_,n=r.strip().partition('/'); return enl(f'https://prensahistorica.mcu.es/es/catalogo_imagenes/grupo.do?path={i}&idImagen={n}',p[1])
-    if c=='j': return enl(f'https://ws096.juntadeandalucia.es/archivaWeb/documento/{r.strip()}',p[1])
-    if c=='c': i,_,n=r.strip().partition('/'); return enl(f'https://archivo.dipujaen.es/viewer.vm?id=000{i}&page={n}&lang=es&view=ap',p[1])
-    raise SystemExit('enlace desconocido: '+m.group(0)[:80])
-def ico(e): return f'<svg class="icon" aria-hidden="true"><use href="#{e}"/></svg>'
-def ramaje(m):
-    """Árbol hacia los lados. Cada persona, una línea «- ok* Nombre | fechas | × cónyuge | texto»; el sangrado de dos espacios dice de quién es hijo; * marca la línea directa."""
-    cl=m.group(1).strip(); raiz={'h':[]}; pila=[(-1,raiz)]
-    for l in m.group(2).split('\n'):
+    p=[x.strip() for x in m[1].split('|')]; c,_,r=p[0].partition(' '); r=r.strip(); i,_,n=r.partition('/')
+    if c in 'kK' and len(p)==1: t=F.parentesco(r); return may(t) if c=='K' else t
+    if len(p)!=2: raise SystemExit('enlace mal: '+m[0][:90])
+    if c=='a': return enl(r,p[1])
+    if c=='f': enlazados[r]=enlazados.get(r,0)+1; return enl(FICHAS[r][1],p[1],FICHAS[r][0])
+    if c=='d': return enl(f'https://app.dipalme.org/pandora/viewer.vm?id={i}&page={n}',p[1])
+    if c=='b': return enl(f'https://bophistorico.dipujaen.es/viewer.vm?id={i}&page={n}&lang=es&view=bop',p[1])
+    if c=='p': return enl(f'https://prensahistorica.mcu.es/es/catalogo_imagenes/grupo.do?path={i}&idImagen={n}',p[1])
+    if c=='j': return enl(f'https://ws096.juntadeandalucia.es/archivaWeb/documento/{r}',p[1])
+    if c=='c': return enl(f'https://archivo.dipujaen.es/viewer.vm?id=000{i}&page={n}&lang=es&view=ap',p[1])
+    raise SystemExit('enlace desconocido: '+m[0][:80])
+
+# ---------- dónde estamos ----------
+def barra(ab,corto,arbol_de):
+    """El renglón de encima de cada familia. Se queda arriba mientras se lee, para saber siempre en qué rama estamos."""
+    h=F.P[ab]['his']; q=re.sub(r'^(?:el|la) (\w+)',lambda m:f'<span class="ab">{may(m[1])}</span>',F.P[ab]['corto'])
+    if ' y los ' in corto: corto=corto.replace('Los ','').replace(' y los ',' y ')
+    a=f'<a href="#{arbol_de}">Árbol</a>' if arbol_de else ''
+    return f'<div class="aqui"><p><a href="#{h}">{q}</a><i>›</i><b>{corto}</b></p><p>{a}<a href="#familias">Familias</a></p></div>'
+def historia(m):
+    """Una historia. Debajo del título, quién es y qué era de uno de los cuatro abuelos, una sola vez.
+    Cada recorte o foto va escrito justo antes del párrafo al que acompaña."""
+    t=m[2]
+    def pariente(q):
+        ks=re.search(r'\{\{k ([^}]+)\}\}',q[0])
+        if not ks: return q[0]
+        g=F.seguro(ks[1].split()[0]); i='' if '[[tag ' in t else f'{ico(g)}<span class="vh">{ICO[g]}: </span>'
+        return q[0].replace(ks[0],f'<span class="pa">{i}{F.parentesco(ks[1])}</span>')
+    t2=re.sub(r'<p class="quien">.*?</p>',pariente,t,flags=re.S)
+    def junta(q):
+        if re.search(r'\|(ancho\]\]|lamina[ |@])',q[1]): return q[0]
+        # Las que llevan «medio» van de dos en dos, una al lado de la otra
+        f=re.sub(r'(?:\[\[fig \S+\|[^|]*\bmedio\b(?:(?!\]\]).)*\]\]\s*){2}',lambda x:f'<div class="fig par">{x[0]}</div>',q[1],flags=re.S)
+        return f'<div class="junto">{f}{q[2]}</div>'
+    t2=re.sub(r'((?:\[\[(?:rec|fig) (?:(?!\]\]).)*\]\]\s*)+)(<(p|ul)\b[^>]*>.*?</\3>)',junta,t2,flags=re.S)
+    return f'<article {m[1]}>{t2}</article>'
+
+# ---------- árboles hacia los lados ----------
+def corta(ks,nom,de_quien):
+    """El parentesco en una palabra. El primero de cada árbol dice además de quién: «Abuelo del abuelo Federico»."""
+    k=ks[0]; n=F.nivel(k)
+    if n==0: return ''
+    t=F.pal(n,'p' if re.match(r'(Un|Una) .* y ',nom) else F.P[k]['sexo']) if n<=4 else f'{F.NUM[n]} generaciones antes'
+    if de_quien: t+=' '+F.de(F.P[F.abuelo(k)]['corto']); de_quien.clear()
+    return t
+def ramaje(lineas):
+    """Cada persona, una línea «- ok*clave Nombre | fechas | × cónyuge | texto». El sangrado de dos espacios dice de quién es
+    hijo; * o ~ marcan la línea directa (con ~ cuando esa persona ya tiene su sitio en otro árbol)."""
+    raiz={'h':[]}; pila=[(-1,raiz)]
+    for l in lineas:
         if not l.strip(): continue
-        g=re.match(r'^( *)- (ok|dat|sup|gap)(\*?) (.+)$',l)
-        if not g: pila[-1][1]['t'].append(l.strip()); continue
-        n=len(g[1]); nodo={'e':g[2],'dir':bool(g[3]),'t':[g[4].strip()],'h':[]}
+        q=re.match(r'^( *)- (ok|dat|sup|gap)(?:([*~])([\w+]+))? (.+)$',l)
+        if not q: pila[-1][1]['t'].append(l.strip()); continue
+        n=len(q[1]); nodo={'e':q[2],'ks':q[4].split('+') if q[3] else [],'ancla':q[3]=='*','t':[q[5].strip()],'h':[]}
         while pila[-1][0]>=n: pila.pop()
         pila[-1][1]['h'].append(nodo); pila.append((n,nodo))
+    primero=[1]
     def pinta(x):
-        c=[y.strip() for y in ' '.join(x['t']).split('|')]; nom=c.pop(0); f=''; k=''
-        q=re.sub(r'<[^>]+>','',c[0]) if c else ''
+        c=[y.strip() for y in ' '.join(x['t']).split('|')]; nom=c.pop(0); f=''; k=''; pa=corta(x['ks'],limpia(nom),primero) if x['ks'] and F.abuelo(x['ks'][0]) else ''
+        q=limpia(c[0]) if c else ''
         if q and len(q)<76 and not q.startswith('×') and re.match(r'^(\?|†|\d|[a-záéíóúñ]|[A-ZÁÉÍÓÚ][\wáéíóúñ ]{2,22}, (hacia )?\d)',q): f=f' <span class="fe">{c.pop(0)}</span>'
         if c and c[0].startswith('×'): k=f'<p class="con">{c.pop(0)}</p>'
         t=''.join(f'<p>{y}</p>' for y in c if y)
-        d=(' dir' if x['dir'] else '')+(' baja' if x['h'] else ''); h=('<ul class="uno">' if len(x['h'])==1 else '<ul>')+''.join(map(pinta,x['h']))+'</ul>' if x['h'] else ''
-        return f'<li class="{x["e"]}{d}"><div class="yo">{ico(x["e"])}<div><p class="nm"><span class="vh">{ICO[x["e"]]}: </span><b>{nom}</b>{f}</p>{k}{t}</div></div>{h}</li>'
-    return f'<ul class="ramaje {cl}">'+''.join(map(pinta,raiz['h']))+'</ul>'
+        h=re.search(r' ?<a href="(#[^"]+)">Su historia</a>\.?',t)
+        if h: t=t.replace(h[0],'').replace('<p></p>',''); nom=f'<a href="{h[1]}">{nom}</a>'
+        d=(' dir' if x['ks'] else '')+(' baja' if x['h'] else ''); u=f' u-{x["h"][0]["e"]}' if len(x['h'])==1 else ''
+        i=f' id="a-{x["ks"][0]}"' if x['ancla'] else ''; pa=f'<p class="pa">{may(pa)}</p>' if pa else ''
+        h=('<ul class="uno">' if len(x['h'])==1 else '<ul>')+''.join(map(pinta,x['h']))+'</ul>' if x['h'] else ''
+        return f'<li class="{x["e"]}{d}{u}"{i}><div class="yo">{ico(x["e"])}<div>{pa}<p class="nm"><span class="vh">{ICO[x["e"]]}: </span><b>{nom}</b>{f}</p>{k}{t}</div></div>{h}</li>'
+    return '<ul class="ramaje">'+''.join(map(pinta,raiz['h']))+'</ul>'
+def arbolito(m):
+    """@arbol ancla | Título, una línea de explicación (puede ir vacía) y las personas, hasta @fin."""
+    anc,tit=[x.strip() for x in m[1].split('|')]; nota,*l=m[2].split('\n')
+    nota=f'<p class="entre">{nota.strip()}</p>' if nota.strip() else ''
+    return f'<section class="arbolito" id="{anc}"><h3>{tit}</h3>{nota}{ramaje(l)}</section>'
+
+# ---------- los antepasados de cada abuelo ----------
+def alto(k):
+    """Cuántas generaciones se conocen por encima de alguien."""
+    h=F.padres(k); return 1+max(map(alto,h)) if h else 0
+def quien(k):
+    """Los antepasados de un abuelo, uno a uno: el plano de cada parte."""
+    def uno(ks,n):
+        g=max((F.seguro(x) for x in ks),key=F.PEOR.get); p=F.P[ks[0]]; pal=F.pal(n,'p' if len(ks)>1 else p['sexo'])
+        if len(ks)>1: nom=' y '.join(F.P[x]['corto'].split(',')[0] for x in ks); era='faltan los nombres'
+        else: nom=p['corto']; era=p['era']
+        nom=may(nom); con=not nom.startswith(('Un ','Una ','Su '))
+        if p['his']: nom=f'<a href="#{p["his"]}">{nom}</a>'
+        h=''
+        if n<4 and len(ks)==1:
+            pa=F.padres(ks[0])
+            if len(pa)==2 and not any(F.P[x]['pila'] or F.padres(x) for x in pa): h=uno(pa,n+1)
+            else: h=''.join(uno([x],n+1) for x in pa)
+        elif len(ks)==1 and alto(ks[0]):
+            a=alto(ks[0]); era=(era+'; ' if era else '')+('sigue una generación más' if a==1 else f'sigue {F.NUM[a]} generaciones más')
+        if h: h=f'<ul>{h}</ul>'
+        return f'<li class="{g}"><div>{ico(g)}<p><span class="pal">{may(pal)}</span> <span class="{"n" if con else "sin"}"><span class="vh">({ICO[g]}) </span>{nom}</span>{" <span class=era>"+era+"</span>" if era else ""}</p></div>{h}</li>'
+    pa=F.padres(k)
+    return f'<section class="quienes"><h3>Sus antepasados, uno a uno</h3><div class="dos">'+''.join(f'<ul>{uno([x],1)}</ul>' for x in pa)+'</div></section>'
 def regla(m):
     """Hasta dónde llega cada rama. Cada línea: «Rama | ancla | tramos año-año:grado,… | puntos año:grado,… | rótulo»."""
     A,B=1570,2030; x=lambda a:(a-A)*100/(B-A); o=''
-    for l in m.group(1).strip().split('\n'):
+    for l in m[1].strip().split('\n'):
         rama,anc,tr,pt,rot=[y.strip() for y in l.split('|')]; b=''
         for t in tr.split(','):
             r,e=t.strip().split(':'); a1,a2=map(int,r.split('-')); b+=f'<i class="tr {e}" style="left:{x(a1):.2f}%;width:{x(a2)-x(a1):.2f}%"></i>'
@@ -133,66 +201,51 @@ def regla(m):
         o+=f'<li><a href="#{anc}">{rama}</a><div class="via" aria-hidden="true">{b}</div><p>{rot}</p></li>'
     ej=''.join(f'<i style="left:{x(a):.2f}%"><span>{a}</span></i>' for a in (1600,1700,1800,1900,2000))
     return f'<div class="regla"><div class="eje" aria-hidden="true"><div>{ej}</div></div><ul>{o}</ul></div>'
-def lee(n):
-    s=open(AQUI+n,encoding='utf-8').read()
-    s=re.sub(r'\{\{(.+?)\}\}',enlace,s,flags=re.S)
-    s=re.sub(r'@ramaje(.*?)\n(.*?)\n@fin',ramaje,s,flags=re.S); s=re.sub(r'@regla\n(.*?)\n@fin',regla,s,flags=re.S)
-    return re.sub(r'\[\[(.+?)\]\]',marca,s,flags=re.S)
 
-# ---------- créditos de las fotos ----------
-COM={
-'monreal':('Vista de Monreal (Navarra).jpg','Monreal','Jialxv','CC BY-SA 4.0'),
-'palacio':('Pamplona - Palacio Navarro Tafalla.jpg','Palacio Navarro Tafalla, Pamplona','Zarateman','CC0'),
-'lubrin':('Lubrín, en Almería (España).jpg','Lubrín','emiliogranero','CC BY-SA 4.0'),
-'cacarajicara':('Combat of Cacarajícara - Spanish attack on the fort of the rebels, 1896.jpg','Combate de Cacarajícara, 1896','Joan Serra y Pausas, La Ilustración Ibérica','dominio público'),
-'almeria1935':('Vista general de Almería (16891241387).jpg','Vista de Almería, 1935','Biblioteca de la Facultad de Empresa y Gestión Pública, Universidad de Zaragoza','CC BY-SA 2.0'),
-'puerto1935':('Puerto natural de Almería (17072864816).jpg','Puerto de Almería, 1935','Biblioteca de la Facultad de Empresa y Gestión Pública, Universidad de Zaragoza','CC BY-SA 2.0'),
-'paseo1909':('Paseo del Principe 1909.png','Paseo del Príncipe, 1909','José Orihuela Calvo','dominio público'),
-'uva1908':('Embarque con barriles de uva.png','Embarque de barriles de uva','Isidro García Sempere','dominio público'),
-'navarrovalls':('Navarrovalls (cropped).jpg','Joaquín Navarro-Valls, 2014','Medol','CC BY-SA 4.0'),
-'purchena':('Vistas Purchena.jpg','Purchena','Eduardo Milla','CC BY-SA 4.0'),
-'lucar':('Lúcar, en Almería (España).jpg','Lúcar','19Tarrestnom65','CC BY-SA 4.0'),
-'rafael':('RafaelNavarroValls 20120214.jpg','Rafael Navarro-Valls, 2012','Manuel Castells','CC BY-SA 2.0'),
-'cara_rafael':('RafaelNavarroValls 20120214.jpg','Rafael Navarro-Valls, 2012','Manuel Castells','CC BY-SA 2.0'),
-'cara_navarrovalls':('Navarrovalls (cropped).jpg','Joaquín Navarro-Valls, 2014','Medol','CC BY-SA 4.0'),
-'rod_casas':("Old Miner's Houses in Rodalquilar - panoramio.jpg",'Casas de mineros en Rodalquilar','agracier','CC BY-SA 3.0'),
-'rod_casas2':("20081028 Rodalquilar ruins of former mining workers' homes.jpg",'Ruinas de las casas de los mineros','Wikinaut','CC BY-SA 3.0'),
-'rod_denver':('20081029 Rodalquilar Planta Denver.jpg','Planta Denver','Wikinaut','CC BY-SA 3.0'),
-'rod_iglesia':('20081029 Rodalquilar church.jpg','Iglesia de Rodalquilar','Wikinaut','CC BY-SA 3.0'),
-'rod_mina':('Mina Rodalquilar.JPG','Minas de Rodalquilar','Schumi4ever','CC BY-SA 3.0'),
-'rod_valle':('Atardecer Rodalquilar.jpg','Atardecer en Rodalquilar','Eduardo Milla','CC BY-SA 4.0'),
-'villar_vista':('Villardompardo.jpg','Villardompardo','Veinticuatro de Jahén','CC BY-SA 4.0'),
-'villar_detalle':('Villardompardo (Jaén, España).jpg','Villardompardo, detalle','Veinticuatro de Jahén','CC BY-SA 4.0'),
-'villar_pilar':('Pilar de Villardompardo 24J 01.jpg','El Pilar de Villardompardo','Veinticuatro de Jahén','CC BY-SA 4.0'),
-'villar_olivos':('Villardompardo 24J 03.jpg','Villardompardo entre olivos','Veinticuatro de Jahén','CC BY-SA 4.0'),
-'villar_2025':('Villadompardo.jpg','Villardompardo, 2025','Juancarruiz','CC BY 4.0'),
-'tdj_estacion':('Estación de Torredonjimeno 24J 02.jpg','Estación de Torredonjimeno','Veinticuatro de Jahén','CC BY-SA 4.0'),
-'tdj_castillo':('Castillo Torredonjimeno.jpg','Castillo de Torredonjimeno','Fernandoramos57','CC BY-SA 4.0'),
-'tdj_torreon':('Torreón Torredonjimeno.jpg','Torreón de Torredonjimeno','Francisco Martos Alba','CC BY-SA 4.0'),
-'tdj_sanpedro':('Iglesia de San Pedro desde el castillo.jpg','San Pedro desde el castillo','Francisco Martos Alba','CC BY-SA 4.0'),
-'jaen_ildefonso':('Jaén - Basílica de San Ildefonso, exterior 07.jpg','San Ildefonso de Jaén','Zarateman','CC0'),
-'ifni_cabos':('Corporals in Sidi Ifni (34594850845).jpg','Cabos en Sidi Ifni, 1958','Cassowary Colorizations','CC BY 2.0'),
-'ifni_desembarco':('Spanish soldiers disembarking in Sidi Ifni (34594848635).jpg','Soldados en Sidi Ifni, 1957','Cassowary Colorizations','CC BY 2.0'),
-'ifni_mapa':('Mapa-Territorio-Ifni-57-58.svg','Mapa de Ifni','Pablovazram','CC BY-SA 4.0'),
-'pobla_1':('La Pobla del Duc octubre 2024 01.jpg','La Pobla del Duc','19Tarrestnom65','CC BY-SA 4.0'),
-'pobla_3':('La Pobla del Duc octubre 2024 03.jpg','La Pobla del Duc','19Tarrestnom65','CC BY-SA 4.0'),
-'pobla_ayto':('Ayuntamiento de la Pobla del Duc 01.jpg','Ayuntamiento de La Pobla del Duc','19Tarrestnom65','CC BY-SA 4.0')}
-LIC={'CC BY-SA 2.0':'by-sa/2.0','CC BY-SA 3.0':'by-sa/3.0','CC BY-SA 4.0':'by-sa/4.0','CC BY 2.0':'by/2.0','CC BY 4.0':'by/4.0'}
+# ---------- la página ----------
+# Una parte por abuelo y, dentro, sus familias, de la más cercana a la más lejana
+PARTES=[('juan_gb','p1_juan',['c1_gutierrez','c2_bares']),
+ ('maria_ma','p2_maria',['c3_moya','c4_amor','c5_pueblo']),
+ ('federico_ne','p3_federico',['c6_navarro','c7_saavedra','c8_coromina','c9_estevan','c10_echeverria','c11_roncal','c12_patrullo','c13_gaintza']),
+ ('mariajesus_lm','p4_mariajesus',['c14_lopez','c15_martinez','c16_rodalquilar'])]
+def lee(n,ab=None):
+    s=open(AQUI+n+'.html',encoding='utf-8').read()
+    s=re.sub(r'<article (class="his[^>]*)>(.*?)</article>',historia,s,flags=re.S)
+    s=re.sub(r'\{\{(.+?)\}\}',enlace,s,flags=re.S)
+    cap=re.search(r'<section class="cap" id="([^"]+)" corto="([^"]+)" mapa="[^"]+">',s); arb=re.search(r'@arbol (\S+)',s)
+    s=re.sub(r'@arbol (.*?)\n(.*?)\n@fin',arbolito,s,flags=re.S)
+    s=re.sub(r'@ramaje\n(.*?)\n@fin',lambda m:ramaje(m[1].split('\n')),s,flags=re.S); s=re.sub(r'@regla\n(.*?)\n@fin',regla,s,flags=re.S)
+    s=re.sub(r'@quien (\w+)',lambda m:quien(m[1]),s)
+    s=re.sub(r'\[\[(.+?)\]\]',marca,s,flags=re.S)
+    if cap:
+        s=s.replace(cap[0],f'<section class="cap" id="{cap[1]}">'+barra(ab,cap[2],arb[1] if arb else ''),1)
+        s=re.sub(r'<(/?)h([234])\b',lambda m:f'<{m[1]}h{int(m[2])+1}',s)
+    return s
+def partes():
+    o=''
+    for ab,suyo,caps in PARTES:
+        o+=f'<section class="parte" id="{F.P[ab]["his"]}">\n'+lee(suyo,ab)+'\n'.join(lee(c,ab) for c in caps)+'</section>\n'
+    return o
+def familias():
+    """De quién es cada apellido: las familias de cada abuelo."""
+    o=''
+    for ab,_,caps in PARTES:
+        l=''
+        for c in caps:
+            t=open(AQUI+c+'.html',encoding='utf-8').read(); q=re.search(r'id="([^"]+)" corto="([^"]+)" mapa="([^"]+)"',t)
+            l+=f'<li><a href="#{q[1]}">{q[2]}</a> <span>{q[3]}</span></li>'
+        o+=f'<div><h3><a href="#{F.P[ab]["his"]}">{may(F.P[ab]["corto"])}</a></h3><ul>{l}</ul></div>'
+    return o
 LIC={'CC BY-SA 2.0':'by-sa/2.0','CC BY-SA 3.0':'by-sa/3.0','CC BY-SA 4.0':'by-sa/4.0','CC BY 2.0':'by/2.0','CC BY 4.0':'by/4.0'}
 def creditos():
     from urllib.parse import quote
     o=[]; ya=set()
     for k,_,_ in usadas:
-        if k in ya or ES_REC(busca(k)) or k not in COM: continue
-        ya.add(k); f,t,a,l=COM[k]
-        if f in ya: continue
-        ya.add(f)
+        if ES_REC(busca(k)) or k not in COM or COM[k][0] in ya: continue
+        f,t,a,l=COM[k]; ya.add(f)
         lic='<a href="https://creativecommons.org/licenses/%s/">%s</a>'%(LIC[l],l) if l in LIC else ('<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>' if l=='CC0' else l)
         o.append('<li><a href="https://commons.wikimedia.org/wiki/File:%s">%s</a>. %s, %s.</li>'%(quote(f.replace(' ','_'),safe="(),'"),t,a,lic))
     return '<ul class="creditos">'+''.join(o)+'</ul>'
-
-# ---------- el libro ----------
-CAPS=['c0_inicio','c1_villar','c2_bares','c4a_navarro','c4b_serna','c4c_coromina','c4d_estevan','c4e_echeverria','c6_lopez','c7_cierre']
 TIT='La familia de Juan Gutiérrez Navarro'
 DES='Todas las ramas, hasta donde llegan los papeles, con los recortes y las fotos de donde sale cada cosa.'
 # La web la puede ver cualquiera que tenga el enlace; esto pide a los buscadores que no la enseñen
@@ -205,28 +258,21 @@ CABEZA=f'''<meta name="description" content="{DES}">
 <meta property="og:url" content="{URL}">
 <meta property="og:image" content="{URL}@@FOTO@@">
 </head>'''
-puestas=set()
-def monta(para_web):
-    global web; web=para_web; usadas.clear(); vistos.clear(); puestas.clear()
-    cuerpo='\n'.join(lee(c+'.html') for c in CAPS)
-    d=lee('marco.html').replace('@@CSS@@',open(AQUI+'estilo.css',encoding='utf-8').read()).replace('@@CUERPO@@',cuerpo)
-    d=d.replace('@@ARBOL@@',arbol(web)).replace('@@FECHA@@',FECHA).replace('@@CREDITOS@@',creditos())
-    if web: d=d.replace('</head>',CABEZA.replace('@@FOTO@@',re.search(r'<img src="(img/[^"]+)"',d)[1]),1)
-    sob=re.findall(r'@@\w+@@|\[\[|\{\{|@ramaje|@regla|@fin',d)
+def monta():
+    cuerpo=lee('c0_inicio')+partes()+lee('c17_cierre')
+    d=open(AQUI+'marco.html',encoding='utf-8').read().replace('@@CSS@@',open(AQUI+'estilo.css',encoding='utf-8').read()).replace('@@CUERPO@@',cuerpo)
+    d=d.replace('@@ARBOL@@',arbol()).replace('@@FAMILIAS@@',familias()).replace('@@FECHA@@',FECHA).replace('@@CREDITOS@@',creditos())
+    d=d.replace('</head>',CABEZA.replace('@@FOTO@@',re.search(r'<img src="(img/[^"]+)"',d)[1]),1)
+    sob=re.findall(r'@@\w+@@|\[\[|\{\{|@arbol|@ramaje|@quien|@regla|@fin',d)
     if sob: raise SystemExit('quedan marcas: '+str(sob[:5]))
     ids=re.findall(r'\sid="([^"]+)"',d); rep={i for i in ids if ids.count(i)>1}; rotas=set(re.findall(r'href="#([^"]+)"',d))-set(ids)
     if rep or rotas: raise SystemExit(f'nombres repetidos: {rep}; enlaces a sitios que no existen: {rotas}')
     return d
-def haz_web():
+if __name__=='__main__':
     os.makedirs(WEB+'img',exist_ok=True); open(WEB+'.nojekyll','w').close()
-    open(WEB+'index.html','w',encoding='utf-8').write(monta(True))
+    d=monta(); open(WEB+'index.html','w',encoding='utf-8').write(d)
     for f in os.listdir(WEB+'img'):
         if 'img/'+f not in puestas: os.remove(WEB+'img/'+f)
     json.dump(sorted(x for x in SON_REC if any(k==x for k,_,_ in usadas)),open(TIPOS,'w',encoding='utf-8'),ensure_ascii=False,indent=0)
-    print('docs/index.html y',len(puestas),'imágenes,',round(sum(os.path.getsize(WEB+i) for i in puestas)/1e6,1),'MB')
-def haz_libro(sal):
-    d=monta(False); open(sal,'w',encoding='utf-8').write(d)
-    print(sal,round(len(d.encode())/1e6,2),'MB;',len(usadas),'imágenes;',len(vistos),'recortes; repetidos:',[k for k,n in vistos.items() if n>1])
-if __name__=='__main__':
-    haz_web()
-    if '--libro' in sys.argv: haz_libro(sys.argv[sys.argv.index('--libro')+1])
+    doble=[k for k,n in vistos.items() if n>1]+[k for k in vistos if k in enlazados]
+    print(f'docs/index.html, {len(d.encode())//1000} KB, y {len(puestas)} imágenes, {sum(os.path.getsize(WEB+i) for i in puestas)/1e6:.1f} MB; {len(vistos)} recortes a la vista y {len(enlazados)} enlazados; repetidos: {doble}')
