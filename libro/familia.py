@@ -223,8 +223,8 @@ pedro_b | con hijos en 1675 y 1684
 fermin_rr | muerto en 1902
 dolores_be | hacia 1826 – 1910
 riezu0 | hacia 1800 – 1884
-nicolas_lv | hacia 1903 – después de 1967
-basilisa_m | muerta en 1995
+nicolas_lv | hacia 1903 – después de 1985
+basilisa_m | hacia 1911 – 1995
 antonio_mb | muerto en 1943
 beatriz_ns | muerta en 1983
 '''
