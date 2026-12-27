@@ -140,6 +140,7 @@ b,strong{font-weight:700}
 .fig.rec img{border:1px solid var(--hair);padding:6px;background:#fff}
 .fig.media img{max-width:300px}
 .fig.bajo img{aspect-ratio:3/2;object-fit:cover}
+.fig.dentro{max-width:520px;margin:4px 0 28px}
 .fuente{display:block;font-size:13px;text-decoration-color:var(--line)}
 .fuente:hover{color:var(--enlace)}
 /* Una carta entera: la columna del periódico, partida en tiras */
@@ -158,7 +159,9 @@ b,strong{font-weight:700}
 .album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .album .fig{margin:0}
 .album img{aspect-ratio:4/3;object-fit:cover}
-.album.recs{align-items:start}
+.album.recs{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 24px;align-items:start}
+.album.recs.n2{grid-template-columns:repeat(2,minmax(0,480px))}
+.album.recs>div{display:grid;gap:24px}
 .album.recs img{aspect-ratio:auto}
 @media (min-width:1061px){
   .his{padding-right:calc(var(--lado) + var(--sep))}
@@ -236,6 +239,10 @@ b,strong{font-weight:700}
 .creditos li{break-inside:avoid;margin-bottom:9px}
 
 @media (max-width:1060px){
+  /* Las filas se pasan con el dedo */
+  .album.recs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
+  .album.recs>div{display:contents}
+  .album.recs .fig{flex:0 0 min(80%,360px);scroll-snap-align:start}
   .junto{display:flex;flex-direction:column}
   .junto>p,.junto>ul{order:-1}
   .junto>.fig{max-width:560px}

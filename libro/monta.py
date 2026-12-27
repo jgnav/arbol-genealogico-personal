@@ -1,7 +1,7 @@
 # Monta la web de la familia: junta los capítulos de libro/, cambia las marcas por HTML y deja docs/index.html y docs/img/.
 #   python3 libro/monta.py
 # Cómo se escribe un capítulo está explicado en README.md.
-import datetime, hashlib, html, io, json, os, re, sys
+import datetime, functools, hashlib, html, io, itertools, json, math, os, re, sys
 sys.dont_write_bytecode=True
 from PIL import Image
 AQUI=os.path.dirname(os.path.abspath(__file__))+'/'; RAIZ=os.path.dirname(AQUI[:-1])+'/'
@@ -72,14 +72,15 @@ def fig(k,cl,alt,pie,cred=''):
     lz=f' style="object-position:{pos}"' if pos else f' style="max-width:{round(a*1.15)+14}px"' if rec and tipo!='media' else ''
     cr=f' <span class="cred">{cred}</span>' if cred else ''
     return f'<figure class="fig {cl}{" rec" if rec else ""}">{img(src,a,b,html.escape(alt),lz,tipo=="lado")}<figcaption>{pie}{cr}</figcaption></figure>'
-def rec(k,pie,cl=''):
+def rec(k,pie,cl='',orden=''):
     """Recorte de un documento: el periódico, la fecha y el enlace salen de su ficha. Los acabados en _c están acortados."""
     b=k.removesuffix('_c'); fuente,url=FICHAS[b]; per,_,fecha=fuente.partition(', '); vistos[b]=vistos.get(b,0)+1
     src,(a,b)=imagen(k,1100 if 'ancho' in cl else 620)
     u=html.escape(url); alt=html.escape(f'Recorte de {fuente}. '+limpia(pie))
     lz=f' style="max-width:{round(a*1.1)}px"' if a<620 and 'ancho' not in cl else ''
     fecha=fecha.replace(', p. ',',\u00a0p.\u00a0'); f=f'<a class="fuente" href="{u}"><i>{per}</i>, {fecha}</a>'
-    return f'<figure class="fig rec {cl}"><figcaption>{pie} {f}</figcaption><a href="{u}" tabindex="-1" aria-hidden="true">{img(src,a,b,alt,lz)}</a></figure>'
+    orden=f' style="order:{orden}"' if orden else ''
+    return f'<figure class="fig rec {cl}"{orden}><figcaption>{pie} {f}</figcaption><a href="{u}" tabindex="-1" aria-hidden="true">{img(src,a,b,alt,lz)}</a></figure>'
 def tiras(k,pie,n,abrir):
     """Un recorte entero que en el periódico es una columna muy larga: la cabecera (k_0) y n tiras (k_1, k_2…), una al lado
     de otra. En el móvil van seguidas y se ve el principio; el botón «abrir» enseña el resto."""
@@ -111,6 +112,88 @@ def enlace(m):
     if c=='c': return enl(f'https://archivo.dipujaen.es/viewer.vm?id=000{i}&page={n}&lang=es&view=ap',p[1])
     raise SystemExit('enlace desconocido: '+m[0][:80])
 
+# ---------- el reparto de los recortes ----------
+# Cada recorte va al lado del párrafo que lo cuenta. Si no caben todos a la altura del texto, el que sobra se pone
+# debajo de su párrafo, y si son varios, en una fila al acabar ese trozo de la historia. Las medidas son las de estilo.css en un ordenador.
+LADO,FILA,DENTRO,TODO=415,374,520,1168
+@functools.lru_cache(None)
+def tam(k): return Image.open(busca(k)).size
+def alto_fig(k,pie,ancho,cl='',es_rec=True):
+    a,b=tam(k); w=ancho
+    if es_rec: b=b*min(a,620)/a; a=min(a,620); w=min(ancho,a*1.1) if a<620 else ancho
+    h=w*2/3 if 'bajo' in cl else (w-14)*b/a+14
+    return h+math.ceil(len(limpia(pie))*7.1/ancho)*20.3+(26 if es_rec else 8)+28
+def alto_txt(t):
+    """Lo que ocupa un párrafo, un título o una lista en la columna del texto (697 píxeles)."""
+    t=re.sub(r'\{\{\w ?[^|}]*\|(.*?)\}\}',r'\1',t,flags=re.S)
+    if t.startswith('<ul'): return sum(math.ceil((len(limpia(x))+3)/78)*27.5+8 for x in re.findall(r'<li\b.*?</li>',t,re.S))+17
+    n=len(limpia(re.sub(r'^\[\[tag \w+\||\]\]$','',t)))
+    if t.startswith('[[tag'): return math.ceil(n/92)*21+14
+    if t.startswith('<h'): return math.ceil(n/50)*30+18
+    return math.ceil(n/81)*27.5+17
+def columnas(L):
+    """Reparte los recortes de una fila en columnas parecidas de altas, sin perder el orden."""
+    n=min(3,len(L)); C=[[] for _ in range(n)]; H=[0]*n
+    for x in L: i=H.index(min(H)); C[i].append(x); H[i]+=x['fila']
+    return C,H
+def reparte(T,resto,final):
+    """T: los trozos de un apartado. resto: lo que asoman por abajo las imágenes del apartado anterior.
+    Prueba todas las maneras: al lado del texto, uno debajo de su párrafo o varios en fila, y se queda con la más recogida."""
+    R=[i for i,x in enumerate(T) if x['c']=='rec']; mejor=None
+    for n in range(min(len(R),8)+1):
+        for S in itertools.combinations(R,n):
+            y=0; fy=resto; lejos=0; debajo=0
+            for i,x in enumerate(T):
+                if x['c']=='txt': y+=x['alto']+debajo; debajo=0
+                elif i not in S: p=max(y,fy); lejos+=max(0,p-y-60)*.25; fy=p+x['lado']
+                elif n==1: debajo=x['dentro']
+            asoma=max(0,fy-y); coste=max(y,fy)+lejos+asoma*(.6 if final or n>1 else .2); queda=asoma
+            if n==1: coste+=80
+            if n>1: C,H=columnas([T[i] for i in S]); m=max(H); coste+=m+60+max(0,y-fy)*.35+sum(m-h for h in H)*FILA/TODO*.5; queda=0
+            if mejor is None or coste<mejor[0]-1e-6: mejor=(coste,S,queda)
+    return mejor[1],mejor[2]
+MARCA=r'\[\[(?:rec|fig|tiras) (?:(?!\]\]).)*\]\]'
+PIEZA=re.compile(r'((?:\[\[fig \S+\|[^|]*\bmedio\b(?:(?!\]\]).)*\]\]\s*){2}|'+MARCA+r'|\[\[tag (?:(?!\]\]).)*\]\]|<div class="album.*?</div>|<(p|ul|h3|h4)\b[^>]*>.*?</\2>|@(?:ramaje|plano)\b.*?\n@fin)\s*',re.S)
+def coloca(t):
+    """Pone cada imagen junto a su párrafo, o en la fila del final de su apartado."""
+    i=0; P=[]
+    for m in PIEZA.finditer(t):
+        if t[i:m.start()].strip(): raise SystemExit('no sé colocar: '+t[i:m.start()].strip()[:120])
+        i=m.end(); x=m[1].strip(); d={'h':x,'c':'txt'}
+        if x.startswith('[['):
+            p=[y.strip() for y in x[2:-2].split('|')]; c,_,k=p[0].partition(' ')
+            if c=='tag': d['alto']=alto_txt(x)
+            elif c=='tiras' or re.search(r'\|(ancho\]\]|lamina[ |@])',x): d['c']='ancho'
+            elif c=='rec': d|={'c':'rec','lado':alto_fig(k,p[1],LADO),'fila':alto_fig(k,p[1],FILA),'dentro':alto_fig(k,p[1],DENTRO)}
+            elif x.count('[[fig ')==2: d|={'c':'fig','lado':250+90,'h':f'<div class="fig par">{x}</div>'}
+            else: d|={'c':'fig','lado':alto_fig(k,p[3]+' '+(p[4] if len(p)>4 else ''),LADO,p[1],False)}
+        elif x[0]=='@' or x.startswith('<div'): d['c']='ancho'
+        else: d['alto']=alto_txt(x)
+        P.append(d)
+    if t[i:].strip(): raise SystemExit('no sé colocar: '+t[i:].strip()[:120])
+    # apartados: de subtítulo a subtítulo, o de imagen ancha a imagen ancha
+    A=[[]]
+    for x in P:
+        if x['h'].startswith('<h4') or x['c']=='ancho': A.append([])
+        A[-1].append(x)
+        if x['c']=='ancho': A.append([])
+    A=[a for a in A if a]; o=''; resto=0
+    for n,a in enumerate(A):
+        if a[0]['c']=='ancho': o+=a[0]['h']+'\n'; resto=0; continue
+        fin=n+1==len(A) or A[n+1][0]['c']=='ancho'; S,resto=reparte(a,resto,fin); junto=debajo=''
+        for i,x in enumerate(a):
+            if x['c']=='txt':
+                if junto and re.match(r'<(p|ul)',x['h']): o+=f'<div class="junto">{junto}{x["h"]}</div>\n'; junto=''
+                else: o+=x['h']+'\n'
+                if re.match(r'<(p|ul)',x['h']): o+=debajo; debajo=''
+            elif i not in S: junto+=x['h']
+            elif len(S)==1: debajo=x['h'].replace(']]','|dentro]]')+'\n'
+        if junto: raise SystemExit('imagen sin párrafo detrás: '+junto[:90])
+        if len(S)>1:
+            L=[a[i] for i in S]; C,_=columnas(L); num={id(x):i for i,x in enumerate(L)}
+            o+=f'<div class="album recs n{len(C)}">'+''.join('<div>'+''.join(x['h'].replace(']]',f'|{num[id(x)]}]]') if x['h'].count('|')>1 else x['h'].replace(']]',f'||{num[id(x)]}]]') for x in c)+'</div>' for c in C)+'</div>\n'
+    return o
+
 # ---------- dónde estamos ----------
 def barra(ab,corto,arbol_de):
     """El renglón de encima de cada familia. Se queda arriba mientras se lee, para saber siempre en qué rama estamos."""
@@ -128,12 +211,7 @@ def historia(m):
         g=F.seguro(ks[1].split()[0]); i='' if '[[tag ' in t else f'{ico(g)}<span class="vh">{ICO[g]}: </span>'
         return q[0].replace(ks[0],f'<span class="pa">{i}{F.parentesco(ks[1])}</span>')
     t2=re.sub(r'<p class="quien">.*?</p>',pariente,t,flags=re.S)
-    def junta(q):
-        if re.search(r'\|(ancho\]\]|lamina[ |@])',q[1]): return q[0]
-        # Las que llevan «medio» van de dos en dos, una al lado de la otra
-        f=re.sub(r'(?:\[\[fig \S+\|[^|]*\bmedio\b(?:(?!\]\]).)*\]\]\s*){2}',lambda x:f'<div class="fig par">{x[0]}</div>',q[1],flags=re.S)
-        return f'<div class="junto">{f}{q[2]}</div>'
-    t2=re.sub(r'((?:\[\[(?:rec|fig) (?:(?!\]\]).)*\]\]\s*)+)(<(p|ul)\b[^>]*>.*?</\3>)',junta,t2,flags=re.S)
+    t2=coloca(t2)
     return f'<article {m[1]}>{t2}</article>'
 
 # ---------- árboles hacia los lados ----------
