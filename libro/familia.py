@@ -123,9 +123,9 @@ pedro_b | Pedro Balda | Pedro | m | francisco_by | sup | |
 margarita_y | Margarita Yriarte | Margarita | f | francisco_by | sup | |
 fermin_rr | Fermín Roncal y Riezu | Fermín | m | pilar_rb | ok | fermin | concejal de Pamplona
 dolores_be | Dolores Barricarte y Echeverría | Dolores | f | pilar_rb | ok | fermin |
-roncal0 | un Roncal | | m | fermin_rr | ok | fermin |
-riezu0 | una Riezu | | f | fermin_rr | ok | fermin |
-barricarte0 | un Barricarte | | m | dolores_be | ok | fermin |
+roncal0 | un Roncal | | m | fermin_rr | ok | roncal-viejos |
+riezu0 | una Riezu | | f | fermin_rr | ok | roncal-viejos |
+barricarte0 | un Barricarte | | m | dolores_be | ok | roncal-viejos |
 echeverria0 | una Echeverría | | f | dolores_be | ok | |
 
 nicolas_lv | Nicolás López Vivancos | Nicolás | m | mariajesus_lm | ok | nicolas | mecánico

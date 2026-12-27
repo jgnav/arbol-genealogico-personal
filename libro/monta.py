@@ -115,7 +115,9 @@ def enlace(m):
     if c=='f': enlazados[r]=enlazados.get(r,0)+1; return enl(FICHAS[r][1],p[1],FICHAS[r][0])
     if c=='d': return enl(f'https://app.dipalme.org/pandora/viewer.vm?id={i}&page={n}',p[1])
     if c=='b': return enl(f'https://bophistorico.dipujaen.es/viewer.vm?id={i}&page={n}&lang=es&view=bop',p[1])
-    if c=='p': return enl(f'https://prensahistorica.mcu.es/es/catalogo_imagenes/grupo.do?path={i}&idImagen={n}',p[1])
+    if c=='p': # el número del ejemplar y la página
+        if not n.isdigit() or int(n)>99: raise SystemExit('página de la prensa histórica: '+m[0][:80])
+        return enl(f'https://prensahistorica.mcu.es/es/catalogo_imagenes/grupo.do?path={i}&presentacion=pagina&posicion={n}',p[1])
     if c=='j': return enl(f'https://ws096.juntadeandalucia.es/archivaWeb/documento/{r}',p[1])
     if c=='c': return enl(f'https://archivo.dipujaen.es/viewer.vm?id=000{i}&page={n}&lang=es&view=ap',p[1])
     if c=='h': return enl(bne(r),p[1])
