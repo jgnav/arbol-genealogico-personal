@@ -3,6 +3,7 @@
 # Cómo se escribe un capítulo está explicado en README.md.
 import datetime, functools, hashlib, html, io, itertools, json, math, os, re, sys
 sys.dont_write_bytecode=True
+from html.parser import HTMLParser
 from PIL import Image
 AQUI=os.path.dirname(os.path.abspath(__file__))+'/'; RAIZ=os.path.dirname(AQUI[:-1])+'/'
 sys.path.insert(0,AQUI)
@@ -333,6 +334,17 @@ CABEZA=f'''<meta name="description" content="{DES}">
 <meta property="og:url" content="{URL}">
 <meta property="og:image" content="{URL}@@FOTO@@">
 </head>'''
+class Cierre(HTMLParser):
+    """Para el montaje si una etiqueta se queda abierta o se cierra donde no toca."""
+    SUELTAS={'area','base','br','col','hr','img','input','link','meta','source','wbr','use','path','circle','line','rect','polyline'}
+    def __init__(self): super().__init__(); self.pila=[]
+    def handle_starttag(self,e,at):
+        if e not in self.SUELTAS: self.pila.append((e,self.getpos(),dict(at).get('class') or dict(at).get('id') or ''))
+    def handle_startendtag(self,e,at): pass
+    def handle_endtag(self,e):
+        if e in self.SUELTAS: return
+        if not self.pila or self.pila[-1][0]!=e: raise SystemExit(f'etiqueta mal cerrada: </{e}> en {self.getpos()}; abiertas: {self.pila[-3:]}')
+        self.pila.pop()
 def monta():
     cuerpo=lee('c0_inicio')+partes()+lee('c17_cierre')+lee('c18_todos')
     d=open(AQUI+'marco.html',encoding='utf-8').read().replace('@@CSS@@',open(AQUI+'estilo.css',encoding='utf-8').read()).replace('@@CUERPO@@',cuerpo)
@@ -342,6 +354,8 @@ def monta():
     if sob: raise SystemExit('quedan marcas: '+str(sob[:5]))
     ids=re.findall(r'\sid="([^"]+)"',d); rep={i for i in ids if ids.count(i)>1}; rotas=set(re.findall(r'href="#([^"]+)"',d))-set(ids)
     if rep or rotas: raise SystemExit(f'nombres repetidos: {rep}; enlaces a sitios que no existen: {rotas}')
+    c=Cierre(); c.feed(d); c.close()
+    if c.pila: raise SystemExit(f'etiquetas sin cerrar: {c.pila[-3:]}')
     return d
 if __name__=='__main__':
     os.makedirs(WEB+'img',exist_ok=True); open(WEB+'.nojekyll','w').close()
