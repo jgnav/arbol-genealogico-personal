@@ -7,7 +7,7 @@ from PIL import Image
 AQUI=os.path.dirname(os.path.abspath(__file__))+'/'; RAIZ=os.path.dirname(AQUI[:-1])+'/'
 sys.path.insert(0,AQUI)
 from arbol import arbol
-import familia as F, gente as G, trozo
+import familia as F, gente as G, todos, trozo
 WEB=RAIZ+'docs/'; URL='https://jgnav.github.io/arbol-genealogico-personal/'
 FICHAS=json.load(open(AQUI+'fichas.json',encoding='utf-8')); COM=json.load(open(AQUI+'commons.json',encoding='utf-8'))
 IMG=[RAIZ+'material/fotos/',RAIZ+'material/recortes/']
@@ -319,9 +319,9 @@ CABEZA=f'''<meta name="description" content="{DES}">
 <meta property="og:image" content="{URL}@@FOTO@@">
 </head>'''
 def monta():
-    cuerpo=lee('c0_inicio')+partes()+lee('c17_cierre')
+    cuerpo=lee('c0_inicio')+partes()+lee('c17_cierre')+lee('c18_todos')
     d=open(AQUI+'marco.html',encoding='utf-8').read().replace('@@CSS@@',open(AQUI+'estilo.css',encoding='utf-8').read()).replace('@@CUERPO@@',cuerpo)
-    d=d.replace('@@ARBOL@@',arbol()).replace('@@FAMILIAS@@',familias()).replace('@@FECHA@@',FECHA).replace('@@CREDITOS@@',creditos())
+    d=d.replace('@@ARBOL@@',arbol()).replace('@@FAMILIAS@@',familias()).replace('@@FECHA@@',FECHA).replace('@@CREDITOS@@',creditos()).replace('@@TODOS@@',todos.dibuja()).replace('@@CUANTOS@@',str(round(len(todos.total),-1)))
     d=d.replace('</head>',CABEZA.replace('@@FOTO@@',re.search(r'<img src="(img/[^"]+)"',d)[1]),1)
     sob=re.findall(r'@@\w+@@|\[\[|\{\{|@arbol|@ramaje|@regla|@fin',d)
     if sob: raise SystemExit('quedan marcas: '+str(sob[:5]))

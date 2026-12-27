@@ -264,6 +264,81 @@ b,strong{font-weight:700}
 .creditos{font:13.5px/1.5 var(--sans);columns:3;column-gap:36px;margin:20px 0 0;padding:0;list-style:none}
 .creditos li{break-inside:avoid;margin-bottom:9px}
 
+/* El árbol completo. En un ordenador, una columna por generación, dentro de un marco que se mueve en las dos direcciones;
+   las tarjetas se quedan arriba mientras se pasa por sus antepasados, y así siempre se ve el camino hasta Juan */
+.sigue{margin:22px 0 0;font:15px/1.5 var(--sans);color:var(--muted)}
+.completo{margin-top:120px;padding-top:28px;border-top:3px solid var(--ink)}
+.completo>h2{font-size:clamp(2.2rem,5.4vw,3.6rem);letter-spacing:-.015em;line-height:1.05}
+.completo>h2 .anos{font-size:.55em}
+.completo>h3{font-size:1.3rem;margin-top:48px}
+.ir{margin:22px 0 0;font:15px/1.9 var(--sans)}
+.ir span{color:var(--muted)}
+.ir a{margin-left:.55em;white-space:nowrap}
+.todos{--z:1;font-family:var(--sans)}
+.todos ul{margin:0;padding:0;list-style:none}
+.todos p{margin:0}
+.todos b{font-weight:600}
+.todos .t b{font-weight:700}
+.todos a{color:inherit;text-decoration-color:var(--line)}
+.todos a:hover{color:var(--enlace)}
+.todos .nm{display:flex;gap:.45em}
+.todos .icon{width:1.15em;height:1.15em;margin-top:.1em}
+.todos .fe,.todos .ot,.todos .g,.todos .t span:not(.vh){color:var(--muted)}
+.todos .t{background:#fff;border:1.5px solid var(--ok);border-radius:8px}
+.todos .dat>.yo>.t{border-color:var(--dat-line);background:var(--dat-bg)}
+.todos .sup>.yo>.t{border:1.5px dashed var(--sup-line);background:var(--sup-bg)}
+.todos .sin>.yo>.t{border-style:dotted}
+.todos .sin>.yo>.t b{font-weight:400;color:var(--gap)}
+.todos .yo:target>.t{box-shadow:0 0 0 3px var(--enlace)}
+.todos .her{border-left:1px solid var(--hair)}
+.todos .her>p{color:var(--muted)}
+.todos .her li{display:flex;gap:.45em;margin-top:.35em}
+.todos .her span,.todos .her i{color:var(--muted);font-style:normal}
+.todos .her li ul{margin-left:.1em}
+@media (min-width:1061px){
+  .solo-movil,.todos .g{display:none}
+  .mando{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+  .mando button{min-width:36px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:600 14px/1.3 var(--sans);cursor:pointer}
+  .mando button:hover{border-color:var(--ink)}
+  .todos{position:relative;overflow:auto;height:min(84vh,980px);margin:10px calc(50% - min(50vw - 24px,960px)) 0;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:grab}
+  .todos.va{cursor:grabbing;user-select:none}
+  /* «Ver en grande»: el árbol ocupa toda la ventana */
+  .grande{overflow:hidden}
+  .grande .marco{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#fff;padding:12px 16px 16px}
+  .grande .mando{margin:0}
+  .grande .todos{flex:1;height:auto;min-height:0;margin:12px 0 0}
+  .todos .lienzo{--w:15.4em;--g:2.6em;width:max-content;min-width:100%;padding:0 1.6em 2em;font-size:calc(14px*var(--z));line-height:1.32}
+  .todos .gens{position:sticky;top:0;z-index:3;display:flex;gap:var(--g);margin:0 -1.6em 1em;padding:.6em 1.6em;background:#fff;border-bottom:1px solid var(--line);font-weight:600;color:var(--muted)}
+  .todos .gens span{flex:0 0 var(--w)}
+  .todos .n{position:relative;display:flex;overflow:clip}
+  .todos .pad>.n{padding-left:var(--g)}
+  .todos .yo{position:relative;flex:0 0 var(--w);padding-bottom:.7em;scroll-margin:3.4em calc(2.2*(var(--w) + var(--g))) 1.6em 1.6em}
+  .todos .t{position:sticky;top:2.6em;z-index:2;padding:.5em .7em}
+  .todos .fe,.todos .ot{font-size:.9em}
+  .todos .her{margin:.6em 0 .7em .7em;padding-left:.7em;font-size:.88em}
+  /* las líneas: de la tarjeta sale una hacia la derecha, y una vertical une al padre y a la madre */
+  .todos .n{--c:var(--ok)}.todos .n.dat{--c:var(--dat-line)}.todos .n.sup{--c:var(--sup-line)}
+  .todos .con{--v:var(--c)}
+  .todos .con.v-ok{--v:var(--ok)}.todos .con.v-dat{--v:var(--dat-line)}.todos .con.v-sup{--v:var(--sup-line)}
+  .todos .con>.yo>.t::after{content:"";position:absolute;left:100%;top:1.2em;width:calc(var(--g)/2 + 1.5px);border-top:1.5px solid var(--line)}
+  .todos .pad>.n>.yo>.t::before{content:"";position:absolute;right:100%;top:1.2em;width:calc(var(--g)/2);border-top:1.5px solid var(--c)}
+  .todos .pad>.n:first-child:not(:last-child)::after{content:"";position:absolute;left:calc(var(--g)/2);top:1.2em;bottom:0;border-left:1.5px solid var(--line)}
+  .todos .pad>.n:last-child:not(:first-child)>.yo>.t::before{top:auto;bottom:calc(100% - 1.2em - 1.5px);height:9999px;border-top:0;border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--c)}
+}
+@media (max-width:1060px){
+  .solo-ancho,.gens,.mando{display:none}
+  .todos{margin-top:24px;font-size:14.5px;line-height:1.35}
+  .todos .n{position:relative;padding-top:9px}
+  .todos .pad>.n{padding-left:11px}
+  .todos .pad>.n::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid var(--line)}
+  .todos .pad>.n:last-child::before{bottom:auto;height:28px}
+  .todos .pad>.n::after{content:"";position:absolute;left:0;top:28px;width:11px;border-top:1.5px solid var(--line)}
+  .todos .yo{scroll-margin-top:16px}
+  .todos .t{padding:7px 10px;max-width:420px}
+  .todos .t b{font-size:15px}
+  .todos .g,.todos .fe,.todos .ot{font-size:13px}
+  .todos .her{margin:7px 0 4px 8px;padding-left:10px;font-size:13.5px;max-width:520px}
+}
 @media (max-width:1060px){
   .cab{display:flex;flex-direction:column}
   .trozo{order:2;width:100%;max-width:440px;margin:2px 0 20px}
@@ -301,7 +376,7 @@ b,strong{font-weight:700}
   .lados{gap:22px}
   .lados figure+figure figcaption{padding-left:0}
   .arbol,.familias,.claves,.rostros,.cierre{margin-top:56px}
-  .parte,.topes{margin-top:84px}
+  .parte,.topes,.completo{margin-top:84px}
   .cap{margin-top:64px}
   .aqui{margin:0 -18px;padding:10px 18px;font-size:14px;gap:12px}
   .aqui a+a{margin-left:12px}

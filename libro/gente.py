@@ -58,13 +58,15 @@ def busca(nombre):
     if not l: raise SystemExit('no está en ningún árbol: '+nombre)
     return l[0]
 def anos(fe):
-    """«Almería, 9 de julio de 1906 – Cartagena, 1995» → «1906–1995». Si es corto se queda como está."""
+    """Las fechas en corto, sin días ni lugares: «Almería, 9 de julio de 1906 – Cartagena, 1995» → «1906–1995»."""
     fe=limpia(fe)
-    if len(fe)<=30 and not re.search(r' de [a-z]+ de \d{4}|, ',fe) or ';' in fe and len(fe)<=44: return fe
-    p=[]
-    for y in fe.split(' – '):
-        m=re.findall(r'((?:hacia |después de |antes de )?)(\d{4})',y)
-        if not m: return fe if len(fe)<=44 else ''
-        p.append(m[-1][0]+m[-1][1])
-    if len(p)>1: return p[0]+('–' if p[0].isdigit() and p[1].isdigit() else ' – ')+p[1]
-    return ('† ' if '†' in fe else 'n. en ' if p[0].isdigit() else '')+p[0]
+    if not fe or fe=='sin fecha': return ''
+    ano=r'(?=(?:hacia |antes de |después de |entre )?\d{4})'
+    t=re.sub(r'\b(?:\d{1,2} de )?(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|primavera|verano|otoño|invierno) de (?=\d{4})','',fe)
+    sitio=re.match(r'[A-ZÁÉÍÓÚ][^;–†\d]*, '+ano,t)
+    t=re.sub(r'(^|– |† )[A-ZÁÉÍÓÚ][^;–†\d]*, '+ano,r'\1',t)
+    t=re.sub(r'^de [A-Z][^;]*; (?=†)','',t)
+    t=re.sub(r'^(?:bautizad[oa]|n\.) (?:en [^\d]*?)?el (?=\d{4})','n. en ',t)
+    t=re.sub(r'^(casad[oa]) en [^\d]*? el (?=\d{4})',r'\1 en ',t)
+    if sitio and re.fullmatch(r'(hacia )?\d{4}',t): t='n. '+('' if t.startswith('hacia') else 'en ')+t
+    return re.sub(r'^(\d{4}) – (\d{4})$',r'\1–\2',t)
