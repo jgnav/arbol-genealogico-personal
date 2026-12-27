@@ -44,7 +44,9 @@ isabel_o | Isabel de Ortega | Isabel | f | fsimon_b | ok | |
 
 francisco_mb | Francisco Moya Becerra | Francisco | m | maria_ma | dat | tienda | el de la tienda
 juana_am | Juana Amor Martos | Juana | f | maria_ma | dat | tienda | la de la tienda
-moya0 | un Moya | | m | francisco_mb | ok | moya |
+moya0 | un Moya, quizá Francisco | | m | francisco_mb | ok | moya |
+tomas_mg | Tomás Moya García | Tomás | m | moya0 | sup | moya |
+fernandez0 | una Fernández | | f | moya0 | sup | moya |
 segunda_bc | Segunda Becerra Cámara | Segunda | f | francisco_mb | dat | becerra |
 pedro_bg | Pedro Becerra Gay | Pedro | m | segunda_bc | sup | becerra | estanquero
 camara0 | una Cámara | | f | segunda_bc | ok | |
@@ -55,6 +57,8 @@ murcia0 | una Murcia | | f | pedro_bm | ok | |
 francisco_b | Francisco Becerra | Francisco | m | julian_b | sup | becerra | panadero en 1751
 amor0 | un Amor, quizá Francisco o José | | m | juana_am | ok | sancristobal |
 carmen_mv | Carmen Martos Vílchez | Carmen | f | juana_am | dat | sancristobal |
+martos0 | un Martos | | m | carmen_mv | ok | dolores |
+vilchez0 | una Vílchez | | f | carmen_mv | ok | dolores |
 jose_ad | José Amor Domínguez | José | m | amor0 | dat | hierro | tendero
 benita_ge | Benita González Espartal | Benita | f | amor0 | dat | hierro |
 amor00 | un Amor | | m | jose_ad | ok | |
@@ -150,9 +154,9 @@ for _p in P.values():
 # Las fechas que se saben de cada uno. Salen en los títulos y en los trozos de árbol.
 FECHAS='''
 rafael_gb | hacia 1907 – después de 1955
-soledad_bg | hacia 1912 – después de 1955
+soledad_bg | hacia 1911 – después de 1955
 antonio_ge | hacia 1881 – después de 1955
-dulce_ba | hacia 1882 – después de 1946
+dulce_ba | hacia 1882 – después de 1956
 gutierrez0 | casados hacia 1875
 juan_bt | vivo en 1890
 serafin_bv | vivo en 1887
@@ -168,6 +172,7 @@ fmartin_b | nacido hacia 1620-1645
 francisco_mb | hacia 1910 – después de 1955
 juana_am | hacia 1914 – después de 1955
 segunda_bc | hacia 1867 – después de 1946
+tomas_mg | elector en 1882
 pedro_bg | hacia 1838 – después de 1887
 pedro_bm | regidor en 1839, vivo en 1868
 julian_b | en el Ayuntamiento hacia 1800

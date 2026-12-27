@@ -61,7 +61,7 @@ def cuantos(n):
     """Una línea puede juntar a varios hermanos: «Luisa y Carmen Bares Torres»."""
     m=re.match(r'^(.+?) (?:y|e) (\S+ \S+ .+)$',n)
     return m[1].count(', ')+2 if m and m[2]!='Miguel de Medina' and not n.startswith(('Un ','Una ','Los ')) else 1
-MUJER={'Carmen','Pilar','Concepción','Purificación','Araceli','Isabel','Dolores','Mercedes','Rosario','Soledad','Inés','Práxedes','Piedad'}
+MUJER={'Carmen','Pilar','Concepción','Purificación','Araceli','Isabel','Dolores','Mercedes','Rosario','Soledad','Inés','Práxedes','Piedad','Milagros','Asunción'}
 def hijos(l,mas):
     """«7 hijos más», «1 hija»: lo que se lee en el móvil antes de abrirlos."""
     n=sum(cuantos(x['n']) for x in l); p=l[0]['n'].split()[0]

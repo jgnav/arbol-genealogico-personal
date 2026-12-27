@@ -924,8 +924,8 @@
   "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2252&lang=es&view=ap"
  ],
  "censo1935_g": [
-  "Censo electoral de la provincia de Jaén, 1935, pp. 2046 y 2048",
-  "https://archivo.dipujaen.es/viewer.vm?id=0001441831&page=2046&lang=es&view=ap"
+  "Censo electoral de la provincia de Jaén, 1935, pp. 2046, 2048 y 2051",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441831&page=2048&lang=es&view=ap"
  ],
  "censo1935_tdj": [
   "Censo electoral de la provincia de Jaén, 1935, pp. 850, 867, 876 y 889",
@@ -948,7 +948,7 @@
   "https://archivo.dipujaen.es/viewer.vm?id=0001441845&page=2093&lang=es&view=ap"
  ],
  "censo1946_segunda": [
-  "Censo electoral de la provincia de Jaén, 1946, pp. 2265 y 2271",
+  "Censo electoral de la provincia de Jaén, 1946, pp. 2263, 2265, 2268 y 2271",
   "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2265&lang=es&view=ap"
  ],
  "censo1946_bares": [
@@ -1190,5 +1190,25 @@
  "ritmo1936": [
   "Ritmo, 15 de marzo de 1936, p. 14",
   "https://prensahistorica.mcu.es/es/catalogo_imagenes/grupo.do?path=1000203202&presentacion=pagina&posicion=14"
+ ],
+ "censo1935_hermanas": [
+  "Censo electoral de la provincia de Jaén, 1935, p. 2041",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441831&page=2041&lang=es&view=ap"
+ ],
+ "censo1946_benitas": [
+  "Censo electoral de la provincia de Jaén, 1946, pp. 2263, 2264 y 2275",
+  "https://archivo.dipujaen.es/viewer.vm?id=0001441837&page=2263&lang=es&view=ap"
+ ],
+ "silvestre1934": [
+  "Boletín Oficial de la Provincia de Jaén, 1 de febrero de 1934, p. 95",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000944967&page=95&lang=es&view=bop"
+ ],
+ "dulce1956": [
+  "Boletín Oficial de la Provincia de Jaén, 19 de octubre de 1956, p. 2",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000938819&page=2&lang=es&view=bop"
+ ],
+ "gastarrejas1900": [
+  "Boletín Oficial de la Provincia de Jaén, 25 de enero de 1900, p. 1",
+  "https://bophistorico.dipujaen.es/viewer.vm?id=0000969381&page=1&lang=es&view=bop"
  ]
 }
