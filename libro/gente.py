@@ -1,0 +1,70 @@
+# Toda la gente de la web. Lee los árboles (@arbol … @fin) de los capítulos y une a cada persona con sus padres, sus parejas,
+# sus hijos y sus hermanos. De aquí salen el trozo de árbol de cada historia y el árbol completo del final.
+import glob, os, re
+import familia as F
+AQUI=os.path.dirname(os.path.abspath(__file__))+'/'
+def limpia(x): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',re.sub(r'\{\{\w ?[^|}]*\|(.*?)\}\}',r'\1',x))).strip()
+def may(t): return t[:1].upper()+t[1:]
+LINEA=re.compile(r'^( *)- (ok|dat|sup|gap)(?:([*~])([\w+]+))? (.+)$')
+
+def persona(texto):
+    """«Nombre | fechas | × Pareja ; fechas ; boda | texto» → nombre, fechas, parejas [(nombre, fechas, clave)], boda y textos."""
+    c=[y.strip() for y in texto.split('|')] if '{{' not in texto and '[[' not in texto else [y.strip() for y in re.split(r'\|(?![^{]*\}\})',texto)]
+    nom=c.pop(0); fe=boda=''; par=[]; q=limpia(c[0]) if c else ''
+    if q and len(q)<76 and not q.startswith('×') and re.match(r'^(\?|†|\d|[a-záéíóúñ]|[A-ZÁÉÍÓÚ][\wáéíóúñ ]{2,22}, (hacia )?\d)',q): fe=c.pop(0)
+    if c and c[0].startswith('×'):
+        for y in re.split(r'(?:^|\s)× ',c.pop(0))[1:]:
+            n,f,b=([z.strip() for z in y.split(';')]+['',''])[:3]; par.append([n,f,'']); boda=b or boda
+    return nom,fe,par,boda,[y for y in c if y]
+def ramas(lineas):
+    """Las líneas de un árbol, colgadas unas de otras según el sangrado. Devuelve las que no cuelgan de nadie."""
+    raiz={'h':[],'pa':None}; pila=[(-1,raiz)]
+    for l in lineas:
+        if not l.strip(): continue
+        q=LINEA.match(l)
+        if not q: pila[-1][1]['t']+=' '+l.strip(); continue
+        n=len(q[1]); nodo={'e':q[2],'ks':q[4].split('+') if q[3] else [],'ancla':q[3]=='*','t':q[5].strip(),'h':[]}
+        while pila[-1][0]>=n: pila.pop()
+        nodo['pa']=pila[-1][1]; pila[-1][1]['h'].append(nodo); pila.append((n,nodo))
+    def lee(x):
+        x['nom'],x['fe'],x['par'],x['boda'],x['tx']=persona(x['t']); x['n']=limpia(x['nom'])
+        # a la pareja de la línea directa se le pone su clave
+        suyas=list(x['ks'][1:]) if x['par'] else []
+        for p in x['par']:
+            k=next((z for z in suyas if may(F.P[z]['corto'].split(',')[0])==limpia(p[0]).split(',')[0]),None)
+            if k: suyas.remove(k); p[2]=k
+        if suyas: raise SystemExit(f'{x["n"]}: no veo a su pareja, {F.P[suyas[0]]["corto"]}')
+        m=re.search(r'<a href="(#[^"]+)">Su historia</a>\.?',' '.join(x['tx'])); x['his']=m[1] if m else ''
+        for y in x['h']: lee(y)
+    for x in raiz['h']: lee(x)
+    return raiz['h']
+
+NODOS=[]; DE={}   # todos, y el de cada persona de la línea directa
+def carga():
+    for f in sorted(glob.glob(AQUI+'c*_*.html')):
+        for m in re.finditer(r'^@arbol [^\n]*\n[^\n]*\n(.*?)\n@fin',open(f,encoding='utf-8').read(),re.S|re.M):
+            def mete(x):
+                NODOS.append(x)
+                if x['ks'] and (x['ancla'] or x['ks'][0] not in DE): DE[x['ks'][0]]=x
+                for y in x['h']: mete(y)
+            for x in ramas(m[1].split('\n')): mete(x)
+carga()
+def hermanos(k):
+    """Los otros hijos de los mismos padres que salen en el árbol de su familia."""
+    x=DE.get(k)
+    return [y for y in x['pa']['h'] if y is not x] if x and x['pa'] and x['pa']['pa'] is not None else []
+def busca(nombre):
+    l=[x for x in NODOS if x['n']==nombre and not x['ks']]
+    if not l: raise SystemExit('no está en ningún árbol: '+nombre)
+    return l[0]
+def anos(fe):
+    """«Almería, 9 de julio de 1906 – Cartagena, 1995» → «1906–1995». Si es corto se queda como está."""
+    fe=limpia(fe)
+    if len(fe)<=30 and not re.search(r' de [a-z]+ de \d{4}|, ',fe) or ';' in fe and len(fe)<=44: return fe
+    p=[]
+    for y in fe.split(' – '):
+        m=re.findall(r'((?:hacia |después de |antes de )?)(\d{4})',y)
+        if not m: return fe if len(fe)<=44 else ''
+        p.append(m[-1][0]+m[-1][1])
+    if len(p)>1: return p[0]+('–' if p[0].isdigit() and p[1].isdigit() else ' – ')+p[1]
+    return ('† ' if '†' in fe else 'n. en ' if p[0].isdigit() else '')+p[0]

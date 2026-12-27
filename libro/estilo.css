@@ -112,16 +112,43 @@ b,strong{font-weight:700}
 .aqui a+a{margin-left:18px}
 .cap>h3{margin-top:26px;font-size:clamp(1.75rem,3.8vw,2.6rem);letter-spacing:-.01em}
 .cap>h3 .anos{font-size:.62em}
-.his>h4 .anos{font-size:.8em}
+.his h4 .anos{font-size:.8em}
 
 /* Historias: el texto a la izquierda y cada imagen a la derecha, a la altura de su párrafo */
 .his{display:flow-root;margin-top:52px;padding-top:26px;border-top:1px solid var(--hair)}
-.his>h4,.arbolito>h4{font-size:clamp(1.36rem,2.3vw,1.72rem);margin-bottom:8px}
+.his h4,.arbolito>h4{font-size:clamp(1.36rem,2.3vw,1.72rem);margin-bottom:8px}
 .his>h5{font-size:1.1rem;margin:1.5em 0 .35em}
 .his>p,.his>ul,.his>h4,.his>h5,.his>.junto{max-width:var(--txt)}
 .quien{margin-bottom:14px;font:15.5px/1.5 var(--sans)}
 .quien span{display:block}
 .quien b{font-weight:650;margin-right:.3em}
+/* El trozo de árbol de cada historia: abajo, el abuelo; marcados, los de la historia */
+.trozo{font:13.5px/1.32 var(--sans)}
+.trozo p{margin:0}
+.trozo .f{position:relative;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:12px}
+.trozo .f>p{grid-row:1;display:flex;flex-direction:column;justify-content:center;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;text-align:center}
+.trozo .f[style="--c:1"]>p{justify-self:center;width:calc(50% - 6px)}
+.trozo b{font-weight:600}
+.trozo i{font-style:normal;font-size:12px;color:var(--muted)}
+.trozo span{font-size:12px;color:var(--muted)}
+.trozo a{color:inherit;text-decoration-color:var(--line)}
+.trozo a:hover{color:var(--enlace)}
+.trozo .f>.sin{border-style:dotted}
+.trozo .sin b{font-weight:400;color:var(--gap)}
+.trozo .f>.ab{border:2px solid var(--ink)}
+.trozo .f>.m{background:var(--ink);border-color:var(--ink);color:#fff}
+.trozo .m span,.trozo .m i{color:#d5dae1}
+.trozo .m a:hover{color:#fff}
+.trozo .pareja::before{content:"";position:absolute;left:calc(50% - 6px);width:12px;top:50%;border-top:1.5px solid var(--line)}
+.trozo .pareja::after{content:"";position:absolute;left:calc(50% - .75px);top:50%;bottom:0;border-left:1.5px solid var(--line)}
+.trozo svg{display:block;width:100%;height:16px}
+.trozo path{fill:none;stroke:var(--line);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.trozo path.ok{stroke:var(--ok)}
+.trozo path.dat{stroke:var(--dat-line)}
+.trozo path.sup{stroke:var(--sup-line);stroke-dasharray:4 3}
+.trozo .mas{position:relative;padding:11px 0 7px;text-align:center}
+.trozo .mas::before{content:"";position:absolute;left:calc(var(--x) - .75px);top:0;bottom:0;border-left:1.5px dotted var(--line)}
+.trozo .mas span{position:relative;padding:0 8px;background:#fff;left:calc(var(--x) - 50%)}
 .tag{display:flex;gap:8px;margin:0 0 14px;font:14.5px/1.45 var(--sans);color:var(--ink)}
 .tag.ok b{color:var(--ok)}.tag.dat b{color:var(--dat)}.tag.sup b{color:var(--sup)}.tag.gap b{color:var(--gap)}
 .his>p:last-child,.his>.junto:last-child>p:last-child{margin-bottom:0}
@@ -161,6 +188,8 @@ b,strong{font-weight:700}
 .album.recs>div{display:grid;gap:24px}
 .album.recs img{aspect-ratio:auto}
 @media (min-width:1061px){
+  .trozo{float:right;clear:right;width:var(--lado);margin:4px calc(-1*(var(--lado) + var(--sep))) 28px var(--sep)}
+  .cab{max-width:var(--txt)}
   .his{padding-right:calc(var(--lado) + var(--sep))}
   .junto>.fig{float:right;clear:right;width:var(--lado);margin:4px calc(-1*(var(--lado) + var(--sep))) 28px var(--sep)}
   .his>.lamina,.his>.ancho,.his>.tiras,.his>.album{margin-right:calc(-1*(var(--lado) + var(--sep)))}
@@ -236,6 +265,8 @@ b,strong{font-weight:700}
 .creditos li{break-inside:avoid;margin-bottom:9px}
 
 @media (max-width:1060px){
+  .cab{display:flex;flex-direction:column}
+  .trozo{order:2;width:100%;max-width:440px;margin:2px 0 20px}
   /* Las filas se pasan con el dedo */
   .album.recs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
   .album.recs>div{display:contents}

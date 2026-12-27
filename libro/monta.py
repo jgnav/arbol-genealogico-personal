@@ -7,7 +7,7 @@ from PIL import Image
 AQUI=os.path.dirname(os.path.abspath(__file__))+'/'; RAIZ=os.path.dirname(AQUI[:-1])+'/'
 sys.path.insert(0,AQUI)
 from arbol import arbol
-import familia as F
+import familia as F, gente as G, trozo
 WEB=RAIZ+'docs/'; URL='https://jgnav.github.io/arbol-genealogico-personal/'
 FICHAS=json.load(open(AQUI+'fichas.json',encoding='utf-8')); COM=json.load(open(AQUI+'commons.json',encoding='utf-8'))
 IMG=[RAIZ+'material/fotos/',RAIZ+'material/recortes/']
@@ -154,7 +154,7 @@ def reparte(T,resto,final):
     return mejor[1],mejor[2]
 MARCA=r'\[\[(?:rec|fig|tiras) (?:(?!\]\]).)*\]\]'
 PIEZA=re.compile(r'((?:\[\[fig \S+\|[^|]*\bmedio\b(?:(?!\]\]).)*\]\]\s*){2}|'+MARCA+r'|\[\[tag (?:(?!\]\]).)*\]\]|<div class="album.*?</div>|<(p|ul|h3|h4)\b[^>]*>.*?</\2>|@(?:ramaje|plano)\b.*?\n@fin)\s*',re.S)
-def coloca(t):
+def coloca(t,resto=0):
     """Pone cada imagen junto a su párrafo, o en la fila del final de su apartado."""
     i=0; P=[]
     for m in PIEZA.finditer(t):
@@ -177,7 +177,7 @@ def coloca(t):
         if x['h'].startswith('<h4') or x['c']=='ancho': A.append([])
         A[-1].append(x)
         if x['c']=='ancho': A.append([])
-    A=[a for a in A if a]; o=''; resto=0
+    A=[a for a in A if a]; o=''
     for n,a in enumerate(A):
         if a[0]['c']=='ancho': o+=a[0]['h']+'\n'; resto=0; continue
         fin=n+1==len(A) or A[n+1][0]['c']=='ancho'; S,resto=reparte(a,resto,fin); junto=debajo=''
@@ -212,8 +212,10 @@ def historia(m):
         for x in q[1].split(' // '): n,_,f=x.partition(' | '); o+=f'<span><b>{n}</b>'+(f' {f}' if f else '')+'</span>'
         return '<p class="quien">'+o.replace('† ','†\u00a0')+'</p>'
     t=re.sub(r'<p class="quien">(.*?)</p>',personas,t,flags=re.S)
-    at=re.sub(r' de="[^"]*"','',m[1])
-    return f'<article {at}>{coloca(t)}</article>'
+    de=re.search(r' de="([^"]*)"',m[1])
+    if not de: return f'<article {m[1]}>{coloca(t)}</article>'
+    propia=re.search(r'id="([^"]+)"',m[1])[1]; t=coloca(t,trozo.alto(de[1])+32)
+    return f'<article {m[1].replace(de[0],"")}>'+re.sub(r'^\s*(<h3\b.*?</h3>\s*(?:<p class="quien">.*?</p>)?)',lambda q:f'<header class="cab">{trozo.dibuja(de[1],propia)}{q[1]}</header>',t,count=1,flags=re.S)+'</article>'
 
 # ---------- árboles hacia los lados ----------
 def corta(ks,nom,de_quien):
@@ -226,38 +228,23 @@ def corta(ks,nom,de_quien):
 def ramaje(lineas):
     """Cada persona, una línea «- ok*clave Nombre | fechas | × Pareja ; fechas ; boda | texto». El sangrado de dos espacios dice
     de quién es hijo; * o ~ marcan la línea directa (con ~ cuando esa persona ya tiene su sitio en otro árbol). La pareja se
-    pinta igual que la persona; si hubo más de una, van seguidas, cada una con su ×."""
-    raiz={'h':[]}; pila=[(-1,raiz)]
-    for l in lineas:
-        if not l.strip(): continue
-        q=re.match(r'^( *)- (ok|dat|sup|gap)(?:([*~])([\w+]+))? (.+)$',l)
-        if not q: pila[-1][1]['t'].append(l.strip()); continue
-        n=len(q[1]); nodo={'e':q[2],'ks':q[4].split('+') if q[3] else [],'ancla':q[3]=='*','t':[q[5].strip()],'h':[]}
-        while pila[-1][0]>=n: pila.pop()
-        pila[-1][1]['h'].append(nodo); pila.append((n,nodo))
+    pinta igual que la persona; si hubo más de una, van seguidas, cada una con su ×. Las líneas las lee gente.py."""
     primero=[1]
+    def uno(n,f): return f'<b>{n}</b>'+(f' <span class="fe">{f}</span>'.replace('† ','†\u00a0') if f else '')
     def pinta(x):
-        c=[y.strip() for y in ' '.join(x['t']).split('|')]; nom=c.pop(0); f=''; k=''; pa=corta(x['ks'],limpia(nom),primero) if x['ks'] and F.abuelo(x['ks'][0]) else ''
-        q=limpia(c[0]) if c else ''
-        if q and len(q)<76 and not q.startswith('×') and re.match(r'^(\?|†|\d|[a-záéíóúñ]|[A-ZÁÉÍÓÚ][\wáéíóúñ ]{2,22}, (hacia )?\d)',q): f=f' <span class="fe">{c.pop(0)}</span>'
-        boda=''
-        if c and c[0].startswith('×'):
-            suyas=[F.P[y] for y in x['ks'][1:]]
-            for y in re.split(r'(?:^|\s)× ',c.pop(0))[1:]:
-                n,fe,bo=([z.strip() for z in y.split(';')]+['',''])[:3]; p=next((z for z in suyas if may(z['corto'].split(',')[0])==n.split(',')[0]),None)
-                if p: suyas.remove(p); fe=fe or ('' if bo and p['fechas'].startswith('casad') else p['fechas']); n=f'<a href="#{p["his"]}">{n}</a>' if p['his'] else n
-                k+=f'<p class="nm"><i>y</i> <b>{n}</b>'+(f' <span class="fe">{fe}</span>' if fe else '')+'</p>'; boda=bo or boda
-            if suyas: raise SystemExit(f'{nom}: no veo a su pareja, {suyas[0]["corto"]}')
-        if boda: c[:1]=[boda+'. '+(c[0] if c else '')]
-        t=''.join(f'<p>{y}</p>' for y in c if y)
-        h=re.search(r' ?<a href="(#[^"]+)">Su historia</a>\.?',t)
-        if h: t=t.replace(h[0],'').replace('<p></p>',''); nom=f'<a href="{h[1]}">{nom}</a>'
+        nom=x['nom']; pa=corta(x['ks'],x['n'],primero) if x['ks'] and F.abuelo(x['ks'][0]) else ''; k=''
+        if x['his']: nom=f'<a href="{x["his"]}">{nom}</a>'
+        for n,fe,c in x['par']:
+            p=F.P[c] if c else {'his':'','fechas':''}; fe=fe or ('' if x['boda'] and p['fechas'].startswith('casad') else p['fechas'])
+            k+='<p class="nm"><i>y</i> '+uno(f'<a href="#{p["his"]}">{n}</a>' if p['his'] else n,fe)+'</p>'
+        tx=[re.sub(r' ?<a href="#[^"]+">Su historia</a>\.?','',y).strip() for y in x['tx']]
+        if x['boda']: tx[:1]=[x['boda']+'. '+(tx[0] if tx else '')]
+        t=''.join(f'<p>{y}</p>' for y in tx if y)
         d=(' dir' if x['ks'] else '')+(' baja' if x['h'] else ''); u=f' u-{x["h"][0]["e"]}' if len(x['h'])==1 else ''
         i=f' id="a-{x["ks"][0]}"' if x['ancla'] else ''; pa=f'<p class="pa">{may(pa)}</p>' if pa else ''
         h=('<ul class="uno">' if len(x['h'])==1 else '<ul>')+''.join(map(pinta,x['h']))+'</ul>' if x['h'] else ''
-        f,k=[y.replace('† ','†\u00a0') for y in (f,k)]
-        return f'<li class="{x["e"]}{d}{u}"{i}><div class="yo">{ico(x["e"])}<div>{pa}<p class="nm"><span class="vh">{ICO[x["e"]]}: </span><b>{nom}</b>{f}</p>{k}{t}</div></div>{h}</li>'
-    return '<ul class="ramaje">'+''.join(map(pinta,raiz['h']))+'</ul>'
+        return f'<li class="{x["e"]}{d}{u}"{i}><div class="yo">{ico(x["e"])}<div>{pa}<p class="nm"><span class="vh">{ICO[x["e"]]}: </span>{uno(nom,x["fe"])}</p>{k}{t}</div></div>{h}</li>'
+    return '<ul class="ramaje">'+''.join(map(pinta,G.ramas(lineas)))+'</ul>'
 def arbolito(m):
     """@arbol ancla | Título, una línea de explicación (puede ir vacía) y las personas, hasta @fin."""
     anc,tit=[x.strip() for x in m[1].split('|')]; nota,*l=m[2].split('\n')
