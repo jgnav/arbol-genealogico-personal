@@ -99,6 +99,14 @@ def marca(m):
     if not f: raise SystemExit('marca desconocida: '+m[0][:80])
     return f(r.strip(),*p[1:])
 def enl(u,t,titulo=''): return f'<a href="{html.escape(html.unescape(u))}"'+(f' title="{html.escape(titulo)}"' if titulo else '')+f'>{t}</a>'
+def bne(r):
+    """«frase + palabra/desde/hasta»: la búsqueda en la Hemeroteca de la Biblioteca Nacional. De los periódicos con derechos
+    solo se ven unas líneas, y así se llega a ellas. Las fechas, como 1967-08-13; si solo va una, es ese día."""
+    from urllib.parse import quote_plus as q
+    f,_,d=r.partition('/'); a,_,b=[x.strip() for x in f.partition('+')]; d,_,h=d.partition('/'); h=h or d
+    w='&f=text&o={}&w={}'
+    return 'https://hemerotecadigital.bne.es/hd/es/results?o=&w='+q(f'"{a}"')+w.format('' if b else 'o',q(b))+w.format('n','')+w.format('','')+w.format('o','')+w.format('n','')+\
+        f'&f=text&p=0%7E0%7E0%7E0&g=p&g=o&g=drs&g=eld&g=spd&d=date&d={d}&d={h}&l=50&t=date-asc&g=e&x=&upload='
 def enlace(m):
     p=[x.strip() for x in m[1].split('|')]; c,_,r=p[0].partition(' '); r=r.strip(); i,_,n=r.partition('/')
     if c in 'kK' and len(p)==1: t=F.parentesco(r); return may(t) if c=='K' else t
@@ -110,6 +118,8 @@ def enlace(m):
     if c=='p': return enl(f'https://prensahistorica.mcu.es/es/catalogo_imagenes/grupo.do?path={i}&idImagen={n}',p[1])
     if c=='j': return enl(f'https://ws096.juntadeandalucia.es/archivaWeb/documento/{r}',p[1])
     if c=='c': return enl(f'https://archivo.dipujaen.es/viewer.vm?id=000{i}&page={n}&lang=es&view=ap',p[1])
+    if c=='h': return enl(bne(r),p[1])
+    if c=='v': return enl(f'https://hemerotecadigital.bne.es/hd/es/viewer?id={i}&page={n}',p[1])
     if c=='n': return enl(f'https://navarra.archivoabierto.es/portalArchivo/registro?id={r}',p[1])
     raise SystemExit('enlace desconocido: '+m[0][:80])
 

@@ -129,11 +129,15 @@ barricarte0 | un Barricarte | | m | dolores_be | ok | fermin |
 echeverria0 | una Echeverría | | f | dolores_be | ok | |
 
 nicolas_lv | Nicolás López Vivancos | Nicolás | m | mariajesus_lm | ok | nicolas | mecánico
-basilisa_m | Basilisa Martínez | Basilisa | f | mariajesus_lm | ok | basilisa |
+basilisa_m | Basilisa Martínez Navarro | Basilisa | f | mariajesus_lm | ok | basilisa |
 lopez0 | un López | | m | nicolas_lv | ok | vivancos |
 vivancos0 | una Vivancos | | f | nicolas_lv | ok | vivancos |
-martinez0 | un Martínez, que desapareció | | m | basilisa_m | ok | basilisa |
-navarro_b0 | su mujer, quizá una Navarro | | f | basilisa_m | ok | basilisa |
+antonio_mb | Antonio Martínez Blázquez | Antonio | m | basilisa_m | ok | carabinero | carabinero
+beatriz_ns | Beatriz Navarro Serrano | Beatriz | f | basilisa_m | ok | carabinero |
+martinez0 | un Martínez | | m | antonio_mb | ok | carabinero |
+blazquez0 | una Blázquez | | f | antonio_mb | ok | carabinero |
+navarro_b0 | un Navarro | | m | beatriz_ns | ok | carabinero |
+serrano0 | una Serrano | | f | beatriz_ns | ok | carabinero |
 '''
 P={}
 for _l in LISTA.strip().split('\n'):
@@ -218,7 +222,10 @@ pedro_b | con hijos en 1675 y 1684
 fermin_rr | muerto en 1902
 dolores_be | hacia 1826 – 1910
 riezu0 | hacia 1800 – 1884
-nicolas_lv | hacia 1903 – después de 1955
+nicolas_lv | hacia 1903 – después de 1967
+basilisa_m | muerta en 1995
+antonio_mb | muerto en 1943
+beatriz_ns | muerta en 1983
 '''
 for _l in FECHAS.strip().split('\n'):
     _k,_f=[x.strip() for x in _l.split('|')]; P[_k]['fechas']=_f
