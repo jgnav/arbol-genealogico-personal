@@ -14,7 +14,7 @@ def persona(texto):
     if q and len(q)<76 and not q.startswith('×') and re.match(r'^(\?|†|\d|[a-záéíóúñ]|[A-ZÁÉÍÓÚ][\wáéíóúñ ]{2,22}, (hacia |[a-z]+ de )?\d)',q): fe=c.pop(0)
     if c and c[0].startswith('×'):
         for y in re.split(r'(?:^|\s)× ',c.pop(0))[1:]:
-            n,f,b=([z.strip() for z in y.split(';')]+['',''])[:3]; par.append([n,f,'']); boda=b or boda
+            n,f,b=([z.strip() for z in y.split(';')]+['',''])[:3]; par.append([n,f,'']); boda='. '.join(z.rstrip('.') for z in (boda,b) if z)
     return nom,fe,par,boda,[y for y in c if y]
 def ramas(lineas):
     """Las líneas de un árbol, colgadas unas de otras según el sangrado. Devuelve las que no cuelgan de nadie."""
