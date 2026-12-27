@@ -11,7 +11,7 @@ def persona(texto):
     """«Nombre | fechas | × Pareja ; fechas ; boda | texto» → nombre, fechas, parejas [(nombre, fechas, clave)], boda y textos."""
     c=[y.strip() for y in texto.split('|')] if '{{' not in texto and '[[' not in texto else [y.strip() for y in re.split(r'\|(?![^{]*\}\})',texto)]
     nom=c.pop(0); fe=boda=''; par=[]; q=limpia(c[0]) if c else ''
-    if q and len(q)<76 and not q.startswith('×') and re.match(r'^(\?|†|\d|[a-záéíóúñ]|[A-ZÁÉÍÓÚ][\wáéíóúñ ]{2,22}, (hacia )?\d)',q): fe=c.pop(0)
+    if q and len(q)<76 and not q.startswith('×') and re.match(r'^(\?|†|\d|[a-záéíóúñ]|[A-ZÁÉÍÓÚ][\wáéíóúñ ]{2,22}, (hacia |[a-z]+ de )?\d)',q): fe=c.pop(0)
     if c and c[0].startswith('×'):
         for y in re.split(r'(?:^|\s)× ',c.pop(0))[1:]:
             n,f,b=([z.strip() for z in y.split(';')]+['',''])[:3]; par.append([n,f,'']); boda=b or boda

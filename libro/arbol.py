@@ -29,10 +29,10 @@ def arbol():
     o+=card(5,5,1,'dat','Los padres de Juana','Un Amor y Carmen Martos Vílchez','Él, quizá Francisco o José Amor González','sancristobal')
     o+=card(2,6,4,'ok','Madre','Eva María Navarro López','Nació en Almería')
     o+=card(3,6,2,'ok','Abuelo materno','Federico Navarro Esteban',his='almeria',datos=['De Almería'])
-    o+=card(4,6,1,'dat','Padre del abuelo Federico','Federico Navarro Coromina','Farmacéutico, nacido en 1908','farmaceutico')
-    o+=card(5,6,1,'dat','Los padres del farmacéutico','Joaquín Navarro Saavedra y Victoria Coromina López','Él era abogado','abogado')
-    o+=card(4,7,1,'dat','Madre del abuelo Federico','María Estevan Echeverría','Hija del secretario del Ayuntamiento','maria-estevan')
-    o+=card(5,7,1,'dat','Los padres de María','David Estevan Gómez y María Echeverría Roncal','Él era poeta y ella, pianista','david')
+    o+=card(4,6,1,'ok','Padre del abuelo Federico','Federico Navarro Coromina','Farmacéutico, nacido en 1908','farmaceutico')
+    o+=card(5,6,1,'ok','Los padres del farmacéutico','Joaquín Navarro Saavedra y Victoria Coromina López','Él era abogado','abogado')
+    o+=card(4,7,1,'ok','Madre del abuelo Federico','María Estevan Echeverría','Nacida hacia 1913','maria-estevan')
+    o+=card(5,7,1,'ok','Los padres de María','David Estevan Gómez y María Echeverría Roncal','Él era poeta y ella, pianista','david')
     o+=card(3,8,2,'ok','Abuela materna','María Jesús López Martínez',his='almeria',datos=['De Rodalquilar (Almería)','Sus hermanos: Soledad, Guillermo, Daniel y Basilisa'])
     o+=card(4,8,1,'ok','Padre de la abuela María Jesús','Nicolás López Vivancos','Mecánico, nacido hacia 1903','nicolas')
     o+=card(5,8,1,'gap','Los padres de Nicolás','Un López y una Vivancos','Faltan los nombres','vivancos')
@@ -40,6 +40,6 @@ def arbol():
     o+=card(5,9,1,'ok','Los padres de Basilisa','Antonio Martínez Blázquez y Beatriz Navarro Serrano','Él era carabinero','carabinero')
     # las líneas que los unen, solo en pantalla ancha
     o+=link(2,2,8)+link(4,2,4)+link(4,6,4)
-    for f,c in ((2,''),(4,' dat'),(6,' dat'),(8,'')): o+=link(6,f,2,c)
-    for f in range(2,10): o+=link(8,f,1,' recto '+('ok' if f in (3,8,9) else 'dat'))
+    for f,c in ((2,''),(4,' dat'),(6,''),(8,'')): o+=link(6,f,2,c)
+    for f in range(2,10): o+=link(8,f,1,' recto '+('ok' if f in (3,6,7,8,9) else 'dat'))
     return o+'</div>\n'

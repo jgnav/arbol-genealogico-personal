@@ -61,8 +61,8 @@ amor00 | un Amor | | m | jose_ad | ok | |
 dominguez0 | una Domínguez | | f | jose_ad | ok | |
 bonoso | Bonoso de Amor | Bonoso | m | amor00 | sup | bonoso | alcalde en 1818
 
-federico_nc | Federico Navarro Coromina | Federico | m | federico_ne | dat | farmaceutico | farmacéutico
-maria_ee | María Estevan Echeverría | María | f | federico_ne | dat | maria-estevan |
+federico_nc | Federico Navarro Coromina | Federico | m | federico_ne | ok | farmaceutico | farmacéutico
+maria_ee | María Estevan Echeverría | María | f | federico_ne | ok | maria-estevan |
 joaquin_ns | Joaquín Navarro Saavedra | Joaquín | m | federico_nc | ok | abogado | abogado
 victoria_cl | Victoria Coromina López | Victoria | f | federico_nc | ok | abogado |
 joaquin_serna | Joaquín Navarro Serna | Joaquín | m | joaquin_ns | ok | magistrado | magistrado
@@ -73,8 +73,8 @@ alejo_sr | Alejo Saavedra y Ramírez | Alejo | m | juana_sm | dat | alejo | prop
 dolores_mm | Dolores Miguel de Medina | Dolores | f | juana_sm | dat | medina |
 saavedra0 | un Saavedra | | m | alejo_sr | ok | |
 ramirez0 | una Ramírez | | f | alejo_sr | ok | |
-federico_cp | Federico Coromina Pujol | Federico | m | victoria_cl | dat | ayudante | ayudante de Obras Públicas
-aquilina_ll | Aquilina López López | Aquilina | f | victoria_cl | dat | ayudante |
+federico_cp | Federico Coromina Pujol | Federico | m | victoria_cl | ok | ayudante | ayudante de Obras Públicas
+aquilina_ll | Aquilina López López | Aquilina | f | victoria_cl | ok | ayudante |
 coromina0 | un Coromina | | m | federico_cp | ok | |
 antonia_p | Antonia Pujol | Antonia | f | federico_cp | ok | torrecillas |
 david_eg | David Estevan Gómez | David | m | maria_ee | ok | david | secretario del Ayuntamiento y poeta
@@ -175,16 +175,17 @@ francisco_b | viudo en 1751
 carmen_mv | hacia 1880 – después de 1946
 jose_ad | vivo en 1902
 bonoso | citado de 1800 a 1824
-federico_nc | hacia 1908 – después de 1993
+federico_nc | 1908–1994
+maria_ee | hacia 1913 – 2004
 joaquin_ns | hacia 1879 – 1935
-victoria_cl | viva en 1936, muerta antes de 1944
+victoria_cl | muerta en 1938
 joaquin_serna | 1840–1930
 juana_sm | muerta en 1910
 alejo_sr | citado desde 1835, muerto hacia 1885
 federico_cp | hacia 1840 – 1894
 aquilina_ll | muerta en 1889
 antonia_p | viva en 1899
-david_eg | hacia 1871 – 1936
+david_eg | 1871–1936
 maria_er | hacia 1887 – después de 1950
 inocencio_er | hacia 1826 – 1898
 leonarda_gg | muerta en 1914
