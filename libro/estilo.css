@@ -139,9 +139,15 @@ b,strong{font-weight:700}
 .fig.rec figcaption{margin:0 0 7px}
 .fig.rec img{border:1px solid var(--hair);padding:6px;background:#fff}
 .fig.media img{max-width:300px}
-.fig.retrato img{max-width:260px}
+.fig.bajo img{aspect-ratio:3/2;object-fit:cover}
 .fuente{display:block;font-size:13px;text-decoration-color:var(--line)}
 .fuente:hover{color:var(--enlace)}
+/* Una carta entera: la columna del periódico, partida en tiras */
+.tiras{clear:both;margin:28px 0 32px}
+.tiras>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 26px;border:1px solid var(--hair);padding:18px}
+.fig.tiras img{border:0;padding:0}
+.fig.tiras img:first-child{grid-column:1/-1;max-width:560px;margin:0 auto}
+.tiras input,.tiras label{display:none}
 /* Dos retratos, uno al lado del otro */
 .par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .par .fig{margin:0}
@@ -152,10 +158,12 @@ b,strong{font-weight:700}
 .album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .album .fig{margin:0}
 .album img{aspect-ratio:4/3;object-fit:cover}
+.album.recs{align-items:start}
+.album.recs img{aspect-ratio:auto}
 @media (min-width:1061px){
   .his{padding-right:calc(var(--lado) + var(--sep))}
   .junto>.fig{float:right;clear:right;width:var(--lado);margin:4px calc(-1*(var(--lado) + var(--sep))) 28px var(--sep)}
-  .his>.lamina,.his>.ancho,.his>.album{margin-right:calc(-1*(var(--lado) + var(--sep)))}
+  .his>.lamina,.his>.ancho,.his>.tiras,.his>.album{margin-right:calc(-1*(var(--lado) + var(--sep)))}
 }
 
 /* Listas con fechas */
@@ -275,6 +283,14 @@ b,strong{font-weight:700}
   .ramaje .fe{margin-left:0}
   .ancho.rec>a{display:block;overflow-x:auto;border:1px solid var(--hair)}
   .ancho.rec>a img{width:600px;border:0}
+  .tiras>div{display:block;position:relative;padding:14px;max-height:600px;overflow:hidden}
+  .tiras>div::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+  .fig.tiras img:first-child{margin-bottom:10px}
+  .tiras input,.tiras label{display:block}
+  .tiras label{border:1px solid var(--hair);border-top:0;padding:12px;text-align:center;font:600 15px/1.4 var(--sans);color:var(--enlace);cursor:pointer}
+  .tiras input:focus-visible~label{outline:2px solid var(--enlace);outline-offset:2px}
+  .tiras input:checked~div{max-height:none}
+  .tiras input:checked~div::after,.tiras input:checked~label{display:none}
   /* Las fotos seguidas se pasan con el dedo */
   .album{display:flex;gap:12px;margin:0 -18px;padding:0 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px}
   .album .fig{flex:0 0 78%;scroll-snap-align:start}

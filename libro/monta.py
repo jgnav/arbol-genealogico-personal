@@ -80,12 +80,21 @@ def rec(k,pie,cl=''):
     lz=f' style="max-width:{round(a*1.1)}px"' if a<620 and 'ancho' not in cl else ''
     fecha=fecha.replace(', p. ',',\u00a0p.\u00a0'); f=f'<a class="fuente" href="{u}"><i>{per}</i>, {fecha}</a>'
     return f'<figure class="fig rec {cl}"><figcaption>{pie} {f}</figcaption><a href="{u}" tabindex="-1" aria-hidden="true">{img(src,a,b,alt,lz)}</a></figure>'
+def tiras(k,pie,n,abrir):
+    """Un recorte entero que en el periódico es una columna muy larga: la cabecera (k_0) y n tiras (k_1, k_2…), una al lado
+    de otra. En el móvil van seguidas y se ve el principio; el botón «abrir» enseña el resto."""
+    fuente,url=FICHAS[k]; per,_,fecha=fuente.partition(', '); vistos[k]=vistos.get(k,0)+1; u=html.escape(url); o=''
+    for i in range(int(n)+1):
+        src,(a,b)=imagen(f'{k}_{i}',900 if i==0 else 440); al=f'Titular en {fuente}' if i==0 else f'{fuente}, parte {i} de {n}'
+        o+=img(src,a,b,html.escape(al))
+    fecha=fecha.replace(', p. ',',\u00a0p.\u00a0')
+    return f'<figure class="fig rec tiras"><figcaption>{pie} <a class="fuente" href="{u}"><i>{per}</i>, {fecha}</a></figcaption><input type="checkbox" class="vh" id="ver-{k}"><div>{o}</div><label for="ver-{k}">{abrir}</label></figure>'
 def cara(k,nombre,estado,rel,texto):
     src,(a,b)=imagen(k,400,80)
     return f'<li>{img(src,a,b,"Retrato de "+html.escape(limpia(nombre)))}<b>{nombre}</b><p class="tag {estado}">{ico(estado)}<span>{rel}</span></p><p>{texto}</p></li>'
 def marca(m):
     p=[x.strip() for x in m[1].split('|')]; c,_,r=p[0].partition(' ')
-    f={'fig':fig,'tag':tag,'rec':rec,'cara':cara}.get(c)
+    f={'fig':fig,'tag':tag,'rec':rec,'tiras':tiras,'cara':cara}.get(c)
     if not f: raise SystemExit('marca desconocida: '+m[0][:80])
     return f(r.strip(),*p[1:])
 def enl(u,t,titulo=''): return f'<a href="{html.escape(html.unescape(u))}"'+(f' title="{html.escape(titulo)}"' if titulo else '')+f'>{t}</a>'
