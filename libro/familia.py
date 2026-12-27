@@ -186,7 +186,7 @@ federico_cp | hacia 1840 – 1894
 aquilina_ll | muerta en 1889
 antonia_p | viva en 1899
 david_eg | 1871–1936
-maria_er | hacia 1887 – después de 1950
+maria_er | hacia 1887 – enero de 1960
 inocencio_er | hacia 1826 – 1898
 leonarda_gg | muerta en 1914
 gaspar_ep | muerto en 1908

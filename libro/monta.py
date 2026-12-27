@@ -240,7 +240,8 @@ def corta(ks,nom,de_quien):
 def ramaje(lineas):
     """Cada persona, una línea «- ok*clave Nombre | fechas | × Pareja ; fechas ; boda | texto». El sangrado de dos espacios dice
     de quién es hijo; * o ~ marcan la línea directa (con ~ cuando esa persona ya tiene su sitio en otro árbol). La pareja se
-    pinta igual que la persona; si hubo más de una, van seguidas, cada una con su ×. Las líneas las lee gente.py."""
+    pinta igual que la persona; si hubo más de una, van seguidas, cada una con su ×. Un solo hijo va en columna, sin sangrar,
+    cuando los dos son de la línea directa. Las líneas las lee gente.py."""
     primero=[1]
     def uno(n,f): return f'<b>{n}</b>'+(f' <span class="fe">{f}</span>'.replace('† ','†\u00a0') if f else '')
     def pinta(x):
@@ -254,7 +255,7 @@ def ramaje(lineas):
         t=''.join(f'<p>{y}</p>' for y in tx if y)
         d=(' dir' if x['ks'] else '')+(' baja' if x['h'] else ''); u=f' u-{x["h"][0]["e"]}' if len(x['h'])==1 else ''
         i=f' id="a-{x["ks"][0]}"' if x['ancla'] else ''; pa=f'<p class="pa">{may(pa)}</p>' if pa else ''
-        h=('<ul class="uno">' if len(x['h'])==1 else '<ul>')+''.join(map(pinta,x['h']))+'</ul>' if x['h'] else ''
+        h=('<ul class="uno">' if len(x['h'])==1 and x['ks'] and x['h'][0]['ks'] else '<ul>')+''.join(map(pinta,x['h']))+'</ul>' if x['h'] else ''
         return f'<li class="{x["e"]}{d}{u}"{i}><div class="yo">{ico(x["e"])}<div>{pa}<p class="nm"><span class="vh">{ICO[x["e"]]}: </span>{uno(nom,x["fe"])}</p>{k}{t}</div></div>{h}</li>'
     return '<ul class="ramaje">'+''.join(map(pinta,G.ramas(lineas)))+'</ul>'
 def arbolito(m):
