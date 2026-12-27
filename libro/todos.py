@@ -1,5 +1,6 @@
 # El árbol completo del final. Sale de familia.py (la línea directa) y de los árboles de los capítulos (hermanos, parejas e hijos).
-# En un ordenador cada generación es una columna y los padres van a la derecha; en el móvil van debajo, un poco más adentro.
+# En un ordenador cada generación es una columna y los padres van a la derecha. En el móvil, arbol.js enseña una persona cada vez,
+# con sus padres y sus abuelos encima; sin JavaScript se ve la lista, con los padres debajo y un poco más adentro.
 import re
 import familia as F, gente as G
 V={'ok':'Probado','dat':'Con algún dato','sup':'Suposición','gap':'Falta'}
@@ -69,12 +70,12 @@ def persona(k,n=0):
         sub=f'<ul class="pad"><li class="n {w} sin"><div class="yo"><div class="t"><p class="g">{("Padres","Abuelos","Bisabuelos","Tatarabuelos")[n]+", padres de "+quien(p) if n<4 else "Padres de "+quien(p)}</p><p class="nm">{ico(w)}<b>{nn}</b></p>{f"<p class=fe>{fch}</p>" if fch else ""}</div></div></li></ul>'
     else: sub='<ul class="pad">'+''.join(persona(x,n+1) for x in pa)+'</ul>' if pa else ''
     v=f' v-{F.P[pa[1]]["g"]}' if len(pa)>1 else ''
-    return f'<li class="n {p["g"]}{" con" if pa else ""}{"" if p["pila"] else " sin"}{v}"><div class="yo" id="t-{k}"><div class="t">{t}</div>{h}</div>{sub}</li>'
+    return f'<li class="n {p["g"]}{" con" if pa else ""}{"" if p["pila"] else " sin"}{v}"><div class="yo" id="t-{k}" data-n="{p["pila"] or p["corto"].split(",")[0]}"><div class="t">{t}</div>{h}</div>{sub}</li>'
 IR=[('Gutiérrez','rafael_gb'),('Bares','soledad_bg'),('Moya','francisco_mb'),('Becerra','segunda_bc'),('Amor','juana_am'),('Navarro','federico_nc'),('Saavedra','juana_sm'),('Coromina','victoria_cl'),('Estevan','maria_ee'),
  ('Echeverría','maria_er'),('Patrullo','gabriela_pm'),('Gaintza','micaela_zm'),('Roncal','pilar_rb'),('López','nicolas_lv'),('Martínez','basilisa_m')]
 def dibuja():
     t=persona('juan'); g=['Juan','Padres','Abuelos','Bisabuelos','Tatarabuelos']+[f'{i} generaciones atrás' for i in range(5,hondo[0]+1)]
-    return '<p class="ir"><span>Ir a los</span> '+' '.join(f'<a href="#t-{k}">{a}</a>' for a,k in IR)+'</p>'+\
+    return '<p class="ir"><span>Ir a los</span> '+' '.join(f'<a href="#t-{k}">{a}</a>' for a,k in IR)+'</p><div class="pasea"></div>'+\
      '<div class="marco"><div class="mando"><button type="button" data-z="1.2" aria-label="Más grande">+</button><button type="button" data-z=".8333" aria-label="Más pequeño">−</button><button type="button" data-p>Ver en grande</button></div>'+\
      f'<div class="todos" tabindex="0" role="region" aria-label="El árbol completo"><div class="lienzo"><p class="gens" aria-hidden="true">{"".join(f"<span>{x}</span>" for x in g)}</p><ul class="t0">{t}</ul></div></div></div>'
 if __name__=='__main__':

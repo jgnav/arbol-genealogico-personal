@@ -3,10 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La familia de Juan Gutiérrez Navarro</title>
-<style>
-@@CSS@@
-</style>
+<title>@@TITULO@@</title>
+<link rel="stylesheet" href="estilo.css?v=@@VERSION@@">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -16,21 +14,10 @@
   <symbol id="gap" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.9" fill="none" stroke="#5d6675" stroke-width="1.3" stroke-dasharray="2.2 2.1"/></symbol>
   <symbol id="paso" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.2" fill="#fff" stroke="#98a2af" stroke-width="1.7"/></symbol>
 </svg>
+@@MENU@@
 <main>
 @@CUERPO@@
 </main>
-<script>
-// El árbol completo se mueve arrastrándolo con el ratón y se puede ampliar
-(()=>{const m=document.querySelector('.todos'),l=m.firstElementChild,g=document.querySelector('[data-p]');let z=1,s=null;
-const grande=v=>{document.documentElement.classList.toggle('grande',v);g.textContent=v?'Cerrar':'Ver en grande'};
-addEventListener('keydown',e=>{if(e.key==='Escape')grande(false)});
-m.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button&&!e.target.closest('a')&&m.scrollWidth>m.clientWidth){s=[e.clientX,e.clientY,m.scrollLeft,m.scrollTop];m.classList.add('va')}});
-addEventListener('pointermove',e=>{if(s){m.scrollLeft=s[2]+s[0]-e.clientX;m.scrollTop=s[3]+s[1]-e.clientY}});
-addEventListener('hashchange',()=>{const t=document.querySelector(':target');if(t&&m.contains(t)&&m.scrollWidth>m.clientWidth)m.scrollIntoView({block:'center'})});
-addEventListener('pointerup',()=>{s=null;m.classList.remove('va')});
-document.querySelectorAll('.mando button').forEach(b=>b.onclick=()=>{if(b===g)return grande(g.textContent!=='Cerrar');
-const x=(m.scrollLeft+m.clientWidth/2)/m.scrollWidth,y=(m.scrollTop+m.clientHeight/2)/m.scrollHeight;z=Math.min(1.5,Math.max(.4,z*b.dataset.z));l.style.setProperty('--z',z);
-m.scrollLeft=x*m.scrollWidth-m.clientWidth/2;m.scrollTop=y*m.scrollHeight-m.clientHeight/2})})()
-</script>
+@@GUION@@
 </body>
 </html>

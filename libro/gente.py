@@ -57,6 +57,15 @@ def busca(nombre):
     l=[x for x in NODOS if x['n']==nombre and not x['ks']]
     if not l: raise SystemExit('no está en ningún árbol: '+nombre)
     return l[0]
+def cuantos(n):
+    """Una línea puede juntar a varios hermanos: «Luisa y Carmen Bares Torres»."""
+    m=re.match(r'^(.+?) (?:y|e) (\S+ \S+ .+)$',n)
+    return m[1].count(', ')+2 if m and m[2]!='Miguel de Medina' and not n.startswith(('Un ','Una ','Los ')) else 1
+MUJER={'Carmen','Pilar','Concepción','Purificación','Araceli','Isabel','Dolores','Mercedes','Rosario','Soledad','Inés','Práxedes','Piedad'}
+def hijos(l,mas):
+    """«7 hijos más», «1 hija»: lo que se lee en el móvil antes de abrirlos."""
+    n=sum(cuantos(x['n']) for x in l); p=l[0]['n'].split()[0]
+    return (f'{n} hijos' if n>1 else '1 hij'+('a' if p[-1]=='a' or p in MUJER else 'o'))+(' más' if mas else '')
 def anos(fe):
     """Las fechas en corto, sin días ni lugares: «Almería, 9 de julio de 1906 – Cartagena, 1995» → «1906–1995»."""
     fe=limpia(fe)

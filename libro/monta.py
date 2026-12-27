@@ -1,4 +1,5 @@
-# Monta la web de la familia: junta los capítulos de libro/, cambia las marcas por HTML y deja docs/index.html y docs/img/.
+# Monta la web de la familia: junta los capítulos de libro/, cambia las marcas por HTML y deja en docs/ las tres páginas
+# (la portada, la rama de Jaén y la de Almería), el estilo y las imágenes.
 #   python3 libro/monta.py
 # Cómo se escribe un capítulo está explicado en README.md.
 import datetime, functools, hashlib, html, io, itertools, json, math, os, re, sys
@@ -67,12 +68,15 @@ def ico(e): return f'<svg class="icon" aria-hidden="true"><use href="#{e}"/></sv
 def may(t): return t[:1].upper()+t[1:]
 def limpia(x): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',x)).strip()
 def tag(c,t,x): return f'<p class="tag {c}">{ico(c)}<span><b>{t}</b> {x}</span></p>'
-def fig(k,cl,alt,pie,cred=''):
+def fig(k,cl,alt,pie,cred='',ir=''):
+    """«ir», si lo lleva, es la página a la que lleva la foto."""
     cl,_,pos=cl.partition('@'); cl=cl.strip(); tipo=cl.split(' ')[0]
     w={'abre':1280,'lamina':1100}.get(tipo,840); src,(a,b)=imagen(k,w); rec=ES_REC(busca(k))
     lz=f' style="object-position:{pos}"' if pos else f' style="max-width:{round(a*1.15)+14}px"' if rec and tipo!='media' else ''
     cr=f' <span class="cred">{cred}</span>' if cred else ''
-    return f'<figure class="fig {cl}{" rec" if rec else ""}">{img(src,a,b,html.escape(alt),lz,tipo=="lado")}<figcaption>{pie}{cr}</figcaption></figure>'
+    im=img(src,a,b,html.escape(alt),lz,tipo in ("lado","abre"))
+    if ir: im=f'<a href="{ir}" tabindex="-1" aria-hidden="true">{im}</a>'
+    return f'<figure class="fig {cl}{" rec" if rec else ""}">{im}<figcaption>{pie}{cr}</figcaption></figure>'
 def rec(k,pie,cl='',orden=''):
     """Recorte de un documento: el periódico, la fecha y el enlace salen de su ficha. Los acabados en _c están acortados."""
     b=k.removesuffix('_c'); fuente,url=FICHAS[b]; per,_,fecha=fuente.partition(', '); vistos[b]=vistos.get(b,0)+1
@@ -217,7 +221,7 @@ def barra(rama,corto,arbol_de):
     return f'<div class="aqui"><p><a href="#{rama[0]}"><span class="ab">Rama de </span>{rama[1]}</a><i>›</i><b>{corto}</b></p><p>{a}<a href="#familias">Familias</a></p></div>'
 def titulos(s):
     """«<h3>Título | 1908–1993</h3>»: los años van en el mismo título, más finos."""
-    return re.sub(r'(<h[234]\b[^>]*>)([^<|]*(?:<i>.*?</i>[^<|]*)*) \| ([^<|]+)(</h[234]>)',r'\1\2 <span class="anos">\3</span>\4',s)
+    return re.sub(r'(<h[1-4]\b[^>]*>)([^<|]*(?:<i>.*?</i>[^<|]*)*) \| ([^<|]+)(</h[1-4]>)',r'\1\2 <span class="anos">\3</span>\4',s)
 def historia(m):
     """Una historia. Debajo del título, de quién habla, con sus fechas: «Nombre | fechas // Nombre | fechas».
     Cada recorte o foto va escrito justo antes del párrafo al que acompaña."""
@@ -240,11 +244,13 @@ def corta(ks,nom,de_quien):
     t=F.pal(n,'p' if len(ks)>1 else F.P[k]['sexo']) if n<=4 else f'{F.NUM[n]} generaciones antes'
     if de_quien: t+=' '+F.de(F.P[F.abuelo(k)]['corto']); de_quien.clear()
     return t
+botones=[0]
 def ramaje(lineas):
     """Cada persona, una línea «- ok*clave Nombre | fechas | × Pareja ; fechas ; boda | texto». El sangrado de dos espacios dice
     de quién es hijo; * o ~ marcan la línea directa (con ~ cuando esa persona ya tiene su sitio en otro árbol). La pareja se
     pinta igual que la persona; si hubo más de una, van seguidas, cada una con su ×. Un solo hijo va en columna, sin sangrar,
-    cuando los dos son de la línea directa. Las líneas las lee gente.py."""
+    cuando los dos son de la línea directa. Las líneas las lee gente.py. En el móvil solo se ve la línea directa, una persona debajo
+    de otra, y los demás hijos se abren con un botón: es la casilla y su rótulo, que en un ordenador no se enseñan."""
     primero=[1]
     def uno(n,f): return f'<b>{n}</b>'+(f' <span class="fe">{f}</span>'.replace('† ','†\u00a0') if f else '')
     def pinta(x):
@@ -256,10 +262,12 @@ def ramaje(lineas):
         tx=[re.sub(r' ?<a href="#[^"]+">Su historia</a>\.?','',y).strip() for y in x['tx']]
         if x['boda']: tx[:1]=[x['boda']+'. '+(tx[0] if tx else '')]
         t=''.join(f'<p>{y}</p>' for y in tx if y)
-        d=(' dir' if x['ks'] else '')+(' baja' if x['h'] else ''); u=f' u-{x["h"][0]["e"]}' if len(x['h'])==1 else ''
+        otros=[y for y in x['h'] if not y['ks']]; sigue=len(otros)<len(x['h']); ver=''
+        d=(' dir' if x['ks'] else '')+(' baja' if x['h'] else '')+(' tr' if sigue else '')
+        if otros: botones[0]+=1; ver=f'<input type="checkbox" class="vh" id="v{botones[0]}"><label for="v{botones[0]}">{G.hijos(otros,sigue)}</label>'
         i=f' id="a-{x["ks"][0]}"' if x['ancla'] else ''; pa=f'<p class="pa">{may(pa)}</p>' if pa else ''
         h=('<ul class="uno">' if len(x['h'])==1 and x['ks'] and x['h'][0]['ks'] else '<ul>')+''.join(map(pinta,x['h']))+'</ul>' if x['h'] else ''
-        return f'<li class="{x["e"]}{d}{u}"{i}><div class="yo">{ico(x["e"])}<div>{pa}<p class="nm"><span class="vh">{ICO[x["e"]]}: </span>{uno(nom,x["fe"])}</p>{k}{t}</div></div>{h}</li>'
+        return f'<li class="{x["e"]}{d}"{i}><div class="yo">{ico(x["e"])}<div>{pa}<p class="nm"><span class="vh">{ICO[x["e"]]}: </span>{uno(nom,x["fe"])}</p>{k}{t}</div></div>{ver}{h}</li>'
     return '<ul class="ramaje">'+''.join(map(pinta,G.ramas(lineas)))+'</ul>'
 def arbolito(m):
     """@arbol ancla | Título, una línea de explicación (puede ir vacía) y las personas, hasta @fin."""
@@ -281,58 +289,56 @@ def regla(m):
     ej=''.join(f'<i style="left:{x(a):.2f}%"><span>{a}</span></i>' for a in (1600,1700,1800,1900,2000))
     return f'<div class="regla"><div class="eje" aria-hidden="true"><div>{ej}</div></div><ul>{o}</ul></div>'
 
-# ---------- la página ----------
-# Las dos ramas de Juan y, dentro, sus familias, de la más cercana a la más lejana
-PARTES=[(('jaen','Jaén','Los Gutiérrez Moya'),'p1_jaen',['c1_gutierrez','c2_bares','c3_moya','c4_amor','c5_pueblo']),
- (('almeria','Almería','Los Navarro López'),'p2_almeria',['c6_navarro','c7_saavedra','c8_coromina','c9_estevan','c10_echeverria','c11_roncal','c12_patrullo','c13_gaintza','c14_lopez','c15_martinez','c16_rodalquilar'])]
+# ---------- las páginas ----------
+# Las dos ramas de Juan y, dentro, sus familias, de la más cercana a la más lejana. Cada rama es una página
+PARTES=[(('jaen','Jaén','Los Gutiérrez Moya'),'p1_jaen',['c1_gutierrez','c2_bares','c3_moya','c4_amor','c5_pueblo'],'c17_jaen'),
+ (('almeria','Almería','Los Navarro López'),'p2_almeria',['c6_navarro','c7_saavedra','c8_coromina','c9_estevan','c10_echeverria','c11_roncal','c12_patrullo','c13_gaintza','c14_lopez','c15_martinez','c16_rodalquilar'],'c17_almeria')]
+TIT='La familia de Juan Gutiérrez Navarro'
+MENU=[('./','Inicio'),('jaen.html','Jaén'),('almeria.html','Almería'),('./#todos','Árbol completo')]
+def fuente(n): return open(AQUI+n,encoding='utf-8').read()
 def lee(n,rama=None):
-    s=open(AQUI+n+'.html',encoding='utf-8').read()
+    s=fuente(n+'.html')
     s=re.sub(r'<article (class="his[^>]*)>(.*?)</article>',historia,titulos(s),flags=re.S)
     s=re.sub(r'\{\{(.+?)\}\}',enlace,s,flags=re.S)
     cap=re.search(r'<section class="cap" id="([^"]+)" corto="([^"]+)" mapa="[^"]+">',s); arb=re.search(r'@arbol (\S+)',s)
     s=re.sub(r'@arbol (.*?)\n(.*?)\n@fin',arbolito,s,flags=re.S)
     s=re.sub(r'@ramaje\n(.*?)\n@fin',lambda m:ramaje(m[1].split('\n')),s,flags=re.S); s=re.sub(r'@regla\n(.*?)\n@fin',regla,s,flags=re.S)
     s=re.sub(r'\[\[(.+?)\]\]',marca,s,flags=re.S)
-    if cap:
-        s=s.replace(cap[0],f'<section class="cap" id="{cap[1]}">'+barra(rama,cap[2],arb[1] if arb else ''),1)
-        s=re.sub(r'<(/?)h([234])\b',lambda m:f'<{m[1]}h{int(m[2])+1}',s)
-    return s
-def partes():
-    o=''
-    for rama,suyo,caps in PARTES:
-        o+=f'<section class="parte" id="{rama[0]}">\n'+lee(suyo)+'\n'.join(lee(c,rama) for c in caps)+'</section>\n'
-    return o
-def familias():
-    """El índice: las familias de cada rama, con sus años."""
-    o=''
-    for rama,_,caps in PARTES:
-        l=''
-        for c in caps:
-            t=open(AQUI+c+'.html',encoding='utf-8').read(); q=re.search(r'id="([^"]+)" corto="[^"]+" mapa="([^"]+)"',t); h=re.search(r'<h2>(.*?) \| (.*?)</h2>',t)
-            l+=f'<li><p><a href="#{q[1]}">{h[1]}</a> <span class="anos">{h[2]}</span></p><p>{q[2]}</p></li>'
-        o+=f'<div><h3><a href="#{rama[0]}">La rama de {rama[1]}</a></h3><p class="fam">{rama[2]}</p><ul>{l}</ul></div>'
-    return o
+    return s.replace(cap[0],f'<section class="cap" id="{cap[1]}">'+barra(rama,cap[2],arb[1] if arb else ''),1) if cap else s
+def lista(caps):
+    """Las familias de una rama, con sus años."""
+    l=''
+    for c in caps:
+        t=fuente(c+'.html'); q=re.search(r'id="([^"]+)" corto="[^"]+" mapa="([^"]+)"',t); h=re.search(r'<h2>(.*?) \| (.*?)</h2>',t)
+        l+=f'<li><p><a href="#{q[1]}">{h[1]}</a> <span class="anos">{h[2]}</span></p><p>{q[2]}</p></li>'
+    return f'<ul>{l}</ul>'
+def familias(): return ''.join(f'<div><h3><a href="{r[0]}.html">La rama de {r[1]}</a></h3><p class="fam">{r[2]}</p>{lista(caps)}</div>' for r,_,caps,_ in PARTES)
+def rama(r,suyo,caps,fin):
+    otra=next(x[0] for x in PARTES if x[0]!=r)
+    return f'<section class="parte" id="{r[0]}">\n'+lee(suyo)+f'</section>\n<section class="familias" id="familias">\n<h2>Sus familias</h2>\n<div class="ramas una">{lista(caps)}</div>\n@@LEYENDA@@\n</section>\n'+\
+        '\n'.join(lee(c,r) for c in caps)+lee(fin)+f'<nav class="seguir" aria-label="Seguir"><a href="{otra[0]}.html">La rama de {otra[1]}</a><a href="./#todos">El árbol completo</a></nav>\n'
+def menu(pag):
+    return '<nav class="menu" aria-label="Páginas"><p>'+''.join(f'<a href="{u}"'+(' aria-current="page"' if u==(pag if pag!='index.html' else './') else '')+f'>{t}</a>' for u,t in MENU)+'</p></nav>'
 LIC={'CC BY-SA 2.0':'by-sa/2.0','CC BY-SA 3.0':'by-sa/3.0','CC BY-SA 4.0':'by-sa/4.0','CC BY 2.0':'by/2.0','CC BY 4.0':'by/4.0'}
-def creditos():
+def creditos(suyas):
+    """Las fotos de Wikimedia Commons que hay en una página."""
     from urllib.parse import quote
     o=[]; ya=set()
-    for k,_,_ in usadas:
+    for k,_,_ in suyas:
         if ES_REC(busca(k)) or k not in COM or COM[k][0] in ya: continue
         f,t,a,l=COM[k]; ya.add(f)
         lic='<a href="https://creativecommons.org/licenses/%s/">%s</a>'%(LIC[l],l) if l in LIC else ('<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>' if l=='CC0' else l)
         o.append('<li><a href="https://commons.wikimedia.org/wiki/File:%s">%s</a>. %s, %s.</li>'%(quote(f.replace(' ','_'),safe="(),'"),t,a,lic))
     return '<ul class="creditos">'+''.join(o)+'</ul>'
-TIT='La familia de Juan Gutiérrez Navarro'
-DES='Todas las ramas, hasta donde llegan los papeles, con los recortes y las fotos de donde sale cada cosa.'
 # La web la puede ver cualquiera que tenga el enlace; esto pide a los buscadores que no la enseñen
-CABEZA=f'''<meta name="description" content="{DES}">
+CABEZA='''<meta name="description" content="{des}">
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="{TIT}">
-<meta property="og:description" content="{DES}">
-<meta property="og:url" content="{URL}">
-<meta property="og:image" content="{URL}@@FOTO@@">
+<meta property="og:title" content="{tit}">
+<meta property="og:description" content="{des}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{foto}">
 </head>'''
 class Cierre(HTMLParser):
     """Para el montaje si una etiqueta se queda abierta o se cierra donde no toca."""
@@ -345,23 +351,52 @@ class Cierre(HTMLParser):
         if e in self.SUELTAS: return
         if not self.pila or self.pila[-1][0]!=e: raise SystemExit(f'etiqueta mal cerrada: </{e}> en {self.getpos()}; abiertas: {self.pila[-3:]}')
         self.pila.pop()
-def monta():
-    cuerpo=lee('c0_inicio')+partes()+lee('c17_cierre')+lee('c18_todos')
-    d=open(AQUI+'marco.html',encoding='utf-8').read().replace('@@CSS@@',open(AQUI+'estilo.css',encoding='utf-8').read()).replace('@@CUERPO@@',cuerpo)
-    d=d.replace('@@ARBOL@@',arbol()).replace('@@FAMILIAS@@',familias()).replace('@@FECHA@@',FECHA).replace('@@CREDITOS@@',creditos()).replace('@@TODOS@@',todos.dibuja()).replace('@@CUANTOS@@',str(round(len(todos.total),-1)))
-    d=d.replace('</head>',CABEZA.replace('@@FOTO@@',re.search(r'<img src="(img/[^"]+)"',d)[1]),1)
-    sob=re.findall(r'@@\w+@@|\[\[|\{\{|@arbol|@ramaje|@regla|@fin',d)
-    if sob: raise SystemExit('quedan marcas: '+str(sob[:5]))
-    ids=re.findall(r'\sid="([^"]+)"',d); rep={i for i in ids if ids.count(i)>1}; rotas=set(re.findall(r'href="#([^"]+)"',d))-set(ids)
-    if rep or rotas: raise SystemExit(f'nombres repetidos: {rep}; enlaces a sitios que no existen: {rotas}')
+def huella(t): return hashlib.sha1(t.encode()).hexdigest()[:8]
+def pagina(pag,tit,des,cuerpo,css,guion=''):
+    n=len(usadas); cuerpo=cuerpo()
+    d=fuente('marco.html').replace('@@CUERPO@@',cuerpo).replace('@@MENU@@',menu(pag)).replace('@@TITULO@@',tit).replace('@@VERSION@@',huella(css))
+    for k,f in (('@@LEYENDA@@',lambda:fuente('leyenda.html').strip()),('@@ARBOL@@',arbol),('@@FAMILIAS@@',familias),('@@FECHA@@',lambda:FECHA),('@@CREDITOS@@',lambda:creditos(usadas[n:])),('@@TODOS@@',todos.dibuja),('@@CUANTOS@@',lambda:str(round(len(todos.total),-1)))):
+        if k in d: d=d.replace(k,f())
+    d=d.replace('</head>',CABEZA.format(des=html.escape(des),tit=tit,url=URL+pag.replace('index.html',''),foto=URL+re.search(r'<img src="(img/[^"]+)"',d)[1]),1)
+    sob=re.findall(r'@@\w+@@|\[\[|\{\{|@arbol|@ramaje|@regla|@fin',d.replace('@@GUION@@',''))
+    if sob: raise SystemExit(f'{pag}: quedan marcas: {sob[:5]}')
+    d=d.replace('@@GUION@@',f'<script>\n{guion}</script>' if guion else '')
     c=Cierre(); c.feed(d); c.close()
-    if c.pila: raise SystemExit(f'etiquetas sin cerrar: {c.pila[-3:]}')
+    if c.pila: raise SystemExit(f'{pag}: etiquetas sin cerrar: {c.pila[-3:]}')
     return d
+def monta():
+    """Las tres páginas. Un enlace «#sitio» puede ir a cualquiera de ellas: aquí se le pone delante la página en la que está."""
+    css=fuente('estilo.css')
+    W={'index.html':pagina('index.html',TIT,'Todas las ramas, hasta donde llegan los papeles, con los recortes y las fotos de donde sale cada cosa.',
+        lambda:lee('c0_inicio')+lee('c19_fuentes')+lee('c18_todos'),css,fuente('arbol.js'))}
+    for p in PARTES:
+        r=p[0]; W[r[0]+'.html']=pagina(r[0]+'.html',f'La rama de {r[1]} · {TIT}',f'{r[2]}: las familias de la rama de {r[1]}, con los recortes y las fotos de donde sale cada cosa.',lambda:rama(*p),css)
+    IDS={}
+    for k,d in W.items():
+        ids=re.findall(r'\sid="([^"]+)"',d); rep={i for i in ids if ids.count(i)>1}; IDS[k]=set(ids)
+        if rep: raise SystemExit(f'{k}: nombres repetidos: {rep}')
+    for k in W:
+        def lleva(m):
+            i=m[1]
+            if i in IDS[k]: return m[0]
+            if i+'.html' in W: return f'href="{i}.html"'
+            en=[x for x in W if i in IDS[x]]
+            if len(en)!=1: raise SystemExit(f'{k}: el enlace #{i} está en {en or "ninguna página"}')
+            return f'href="{en[0] if en[0]!="index.html" else "./"}#{i}"'
+        W[k]=re.sub(r'href="#([^"]+)"',lleva,W[k])
+        for p,i in re.findall(r'href="(\./|\w+\.html)(?:#([^"]+))?"',W[k]):
+            p=p if p!='./' else 'index.html'
+            if p not in W or i and i not in IDS[p]: raise SystemExit(f'{k}: no existe {p}#{i}')
+    # los enlaces de cuando todo era una sola página
+    sitios={k[:-5]:sorted(i for i in IDS[k]-IDS['index.html'] if not re.match(r'(a-|ver-|v\d)',i)) for k in W if k!='index.html'}
+    W['index.html']=W['index.html'].replace('@@SITIOS@@',json.dumps(sitios,ensure_ascii=False,separators=(',',':')))
+    return W|{'estilo.css':css}
 if __name__=='__main__':
     os.makedirs(WEB+'img',exist_ok=True); open(WEB+'.nojekyll','w').close()
-    d=monta(); open(WEB+'index.html','w',encoding='utf-8').write(d)
+    W=monta()
+    for k,d in W.items(): open(WEB+k,'w',encoding='utf-8').write(d)
     for f in os.listdir(WEB+'img'):
         if 'img/'+f not in puestas: os.remove(WEB+'img/'+f)
     json.dump(sorted(x for x in SON_REC if any(k==x for k,_,_ in usadas)),open(TIPOS,'w',encoding='utf-8'),ensure_ascii=False,indent=0)
     doble=[k for k,n in vistos.items() if n>1]; sin=[k for k in vistos if k not in enlazados]
-    print(f'docs/index.html, {len(d.encode())//1000} KB, y {len(puestas)} imágenes, {sum(os.path.getsize(WEB+i) for i in puestas)/1e6:.1f} MB; {len(vistos)} recortes a la vista y {len(enlazados)} enlazados en el texto; repetidos: {doble}; a la vista sin enlace en el texto: {sin}')
+    print(', '.join(f'{k} {len(d.encode())//1000} KB' for k,d in W.items())+f'; {len(puestas)} imágenes, {sum(os.path.getsize(WEB+i) for i in puestas)/1e6:.1f} MB; {len(vistos)} recortes a la vista y {len(enlazados)} enlazados en el texto; repetidos: {doble}; a la vista sin enlace en el texto: {sin}')
