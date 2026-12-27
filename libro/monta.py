@@ -110,6 +110,7 @@ def enlace(m):
     if c=='p': return enl(f'https://prensahistorica.mcu.es/es/catalogo_imagenes/grupo.do?path={i}&idImagen={n}',p[1])
     if c=='j': return enl(f'https://ws096.juntadeandalucia.es/archivaWeb/documento/{r}',p[1])
     if c=='c': return enl(f'https://archivo.dipujaen.es/viewer.vm?id=000{i}&page={n}&lang=es&view=ap',p[1])
+    if c=='n': return enl(f'https://navarra.archivoabierto.es/portalArchivo/registro?id={r}',p[1])
     raise SystemExit('enlace desconocido: '+m[0][:80])
 
 # ---------- el reparto de los recortes ----------
