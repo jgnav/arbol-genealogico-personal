@@ -8,10 +8,10 @@ LISTA='''
 juan | Juan | Juan | m | | ok | |
 rafaeljose | Rafael José | Rafael José | m | juan | ok | |
 evamaria | Eva María | Eva María | f | juan | ok | |
-juan_gb | el abuelo Juan | Juan | m | rafaeljose | ok | abuelo-juan |
-maria_ma | la abuela María | María | f | rafaeljose | ok | abuela-maria |
-federico_ne | el abuelo Federico | Federico | m | evamaria | ok | abuelo-federico |
-mariajesus_lm | la abuela María Jesús | María Jesús | f | evamaria | ok | abuela-maria-jesus |
+juan_gb | el abuelo Juan | Juan | m | rafaeljose | ok | jaen |
+maria_ma | la abuela María | María | f | rafaeljose | ok | jaen |
+federico_ne | el abuelo Federico | Federico | m | evamaria | ok | almeria |
+mariajesus_lm | la abuela María Jesús | María Jesús | f | evamaria | ok | almeria |
 
 rafael_gb | Rafael Gutiérrez Blanca | Rafael | m | juan_gb | ok | gutierrez | del campo
 soledad_bg | Soledad Bares Gay | Soledad | f | juan_gb | ok | gutierrez |

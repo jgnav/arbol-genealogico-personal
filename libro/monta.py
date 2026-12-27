@@ -195,24 +195,25 @@ def coloca(t):
     return o
 
 # ---------- dónde estamos ----------
-def barra(ab,corto,arbol_de):
+def barra(rama,corto,arbol_de):
     """El renglón de encima de cada familia. Se queda arriba mientras se lee, para saber siempre en qué rama estamos."""
-    h=F.P[ab]['his']; q=re.sub(r'^(?:el|la) (\w+)',lambda m:f'<span class="ab">{may(m[1])}</span>',F.P[ab]['corto'])
     if ' y los ' in corto: corto=corto.replace('Los ','').replace(' y los ',' y ')
     a=f'<a href="#{arbol_de}">Árbol</a>' if arbol_de else ''
-    return f'<div class="aqui"><p><a href="#{h}">{q}</a><i>›</i><b>{corto}</b></p><p>{a}<a href="#familias">Familias</a></p></div>'
+    return f'<div class="aqui"><p><a href="#{rama[0]}"><span class="ab">Rama de </span>{rama[1]}</a><i>›</i><b>{corto}</b></p><p>{a}<a href="#familias">Familias</a></p></div>'
+def titulos(s):
+    """«<h3>Título | 1908–1993</h3>»: los años van en el mismo título, más finos."""
+    return re.sub(r'(<h[234]\b[^>]*>)([^<|]*(?:<i>.*?</i>[^<|]*)*) \| ([^<|]+)(</h[234]>)',r'\1\2 <span class="anos">\3</span>\4',s)
 def historia(m):
-    """Una historia. Debajo del título, quién es y qué era de uno de los cuatro abuelos, una sola vez.
+    """Una historia. Debajo del título, de quién habla, con sus fechas: «Nombre | fechas // Nombre | fechas».
     Cada recorte o foto va escrito justo antes del párrafo al que acompaña."""
     t=m[2]
-    def pariente(q):
-        ks=re.search(r'\{\{k ([^}]+)\}\}',q[0])
-        if not ks: return q[0]
-        g=F.seguro(ks[1].split()[0]); i='' if '[[tag ' in t else f'{ico(g)}<span class="vh">{ICO[g]}: </span>'
-        return q[0].replace(ks[0],f'<span class="pa">{i}{F.parentesco(ks[1])}</span>')
-    t2=re.sub(r'<p class="quien">.*?</p>',pariente,t,flags=re.S)
-    t2=coloca(t2)
-    return f'<article {m[1]}>{t2}</article>'
+    def personas(q):
+        o=''
+        for x in q[1].split(' // '): n,_,f=x.partition(' | '); o+=f'<span><b>{n}</b>'+(f' {f}' if f else '')+'</span>'
+        return '<p class="quien">'+o.replace('† ','†\u00a0')+'</p>'
+    t=re.sub(r'<p class="quien">(.*?)</p>',personas,t,flags=re.S)
+    at=re.sub(r' de="[^"]*"','',m[1])
+    return f'<article {at}>{coloca(t)}</article>'
 
 # ---------- árboles hacia los lados ----------
 def corta(ks,nom,de_quien):
@@ -263,29 +264,7 @@ def arbolito(m):
     nota=f'<p class="entre">{nota.strip()}</p>' if nota.strip() else ''
     return f'<section class="arbolito" id="{anc}"><h3>{tit}</h3>{nota}{ramaje(l)}</section>'
 
-# ---------- los antepasados de cada abuelo ----------
-def alto(k):
-    """Cuántas generaciones se conocen por encima de alguien."""
-    h=F.padres(k); return 1+max(map(alto,h)) if h else 0
-def quien(k):
-    """Los antepasados de un abuelo, uno a uno: el plano de cada parte."""
-    def uno(ks,n):
-        g=max((F.seguro(x) for x in ks),key=F.PEOR.get); p=F.P[ks[0]]; pal=F.pal(n,'p' if len(ks)>1 else p['sexo'])
-        if len(ks)>1: nom=' y '.join(F.P[x]['corto'].split(',')[0] for x in ks); era='faltan los nombres'
-        else: nom=p['corto']; era=p['era']
-        nom=may(nom); con=not nom.startswith(('Un ','Una ','Su '))
-        if p['his']: nom=f'<a href="#{p["his"]}">{nom}</a>'
-        h=''
-        if n<4 and len(ks)==1:
-            pa=F.padres(ks[0])
-            if len(pa)==2 and not any(F.P[x]['pila'] or F.padres(x) for x in pa): h=uno(pa,n+1)
-            else: h=''.join(uno([x],n+1) for x in pa)
-        elif len(ks)==1 and alto(ks[0]):
-            a=alto(ks[0]); era=(era+'; ' if era else '')+('sigue una generación más' if a==1 else f'sigue {F.NUM[a]} generaciones más')
-        if h: h=f'<ul>{h}</ul>'
-        return f'<li class="{g}"><div>{ico(g)}<p><span class="pal">{may(pal)}</span> <span class="{"n" if con else "sin"}"><span class="vh">({ICO[g]}) </span>{nom}</span>{" <span class=era>"+era+"</span>" if era else ""}</p></div>{h}</li>'
-    pa=F.padres(k)
-    return f'<section class="quienes"><h3>Sus antepasados, uno a uno</h3><div class="dos">'+''.join(f'<ul>{uno([x],1)}</ul>' for x in pa)+'</div></section>'
+# ---------- hasta dónde llega cada rama ----------
 def regla(m):
     """Hasta dónde llega cada rama. Cada línea: «Rama | ancla | tramos año-año:grado,… | puntos año:grado,… | rótulo»."""
     A,B=1570,2030; x=lambda a:(a-A)*100/(B-A); o=''
@@ -300,38 +279,35 @@ def regla(m):
     return f'<div class="regla"><div class="eje" aria-hidden="true"><div>{ej}</div></div><ul>{o}</ul></div>'
 
 # ---------- la página ----------
-# Una parte por abuelo y, dentro, sus familias, de la más cercana a la más lejana
-PARTES=[('juan_gb','p1_juan',['c1_gutierrez','c2_bares']),
- ('maria_ma','p2_maria',['c3_moya','c4_amor','c5_pueblo']),
- ('federico_ne','p3_federico',['c6_navarro','c7_saavedra','c8_coromina','c9_estevan','c10_echeverria','c11_roncal','c12_patrullo','c13_gaintza']),
- ('mariajesus_lm','p4_mariajesus',['c14_lopez','c15_martinez','c16_rodalquilar'])]
-def lee(n,ab=None):
+# Las dos ramas de Juan y, dentro, sus familias, de la más cercana a la más lejana
+PARTES=[(('jaen','Jaén','Los Gutiérrez Moya'),'p1_jaen',['c1_gutierrez','c2_bares','c3_moya','c4_amor','c5_pueblo']),
+ (('almeria','Almería','Los Navarro López'),'p2_almeria',['c6_navarro','c7_saavedra','c8_coromina','c9_estevan','c10_echeverria','c11_roncal','c12_patrullo','c13_gaintza','c14_lopez','c15_martinez','c16_rodalquilar'])]
+def lee(n,rama=None):
     s=open(AQUI+n+'.html',encoding='utf-8').read()
-    s=re.sub(r'<article (class="his[^>]*)>(.*?)</article>',historia,s,flags=re.S)
+    s=re.sub(r'<article (class="his[^>]*)>(.*?)</article>',historia,titulos(s),flags=re.S)
     s=re.sub(r'\{\{(.+?)\}\}',enlace,s,flags=re.S)
     cap=re.search(r'<section class="cap" id="([^"]+)" corto="([^"]+)" mapa="[^"]+">',s); arb=re.search(r'@arbol (\S+)',s)
     s=re.sub(r'@arbol (.*?)\n(.*?)\n@fin',arbolito,s,flags=re.S)
     s=re.sub(r'@ramaje\n(.*?)\n@fin',lambda m:ramaje(m[1].split('\n')),s,flags=re.S); s=re.sub(r'@regla\n(.*?)\n@fin',regla,s,flags=re.S)
-    s=re.sub(r'@quien (\w+)',lambda m:quien(m[1]),s)
     s=re.sub(r'\[\[(.+?)\]\]',marca,s,flags=re.S)
     if cap:
-        s=s.replace(cap[0],f'<section class="cap" id="{cap[1]}">'+barra(ab,cap[2],arb[1] if arb else ''),1)
+        s=s.replace(cap[0],f'<section class="cap" id="{cap[1]}">'+barra(rama,cap[2],arb[1] if arb else ''),1)
         s=re.sub(r'<(/?)h([234])\b',lambda m:f'<{m[1]}h{int(m[2])+1}',s)
     return s
 def partes():
     o=''
-    for ab,suyo,caps in PARTES:
-        o+=f'<section class="parte" id="{F.P[ab]["his"]}">\n'+lee(suyo,ab)+'\n'.join(lee(c,ab) for c in caps)+'</section>\n'
+    for rama,suyo,caps in PARTES:
+        o+=f'<section class="parte" id="{rama[0]}">\n'+lee(suyo)+'\n'.join(lee(c,rama) for c in caps)+'</section>\n'
     return o
 def familias():
-    """De quién es cada apellido: las familias de cada abuelo."""
+    """El índice: las familias de cada rama, con sus años."""
     o=''
-    for ab,_,caps in PARTES:
+    for rama,_,caps in PARTES:
         l=''
         for c in caps:
-            t=open(AQUI+c+'.html',encoding='utf-8').read(); q=re.search(r'id="([^"]+)" corto="([^"]+)" mapa="([^"]+)"',t)
-            l+=f'<li><a href="#{q[1]}">{q[2]}</a> <span>{q[3]}</span></li>'
-        o+=f'<div><h3><a href="#{F.P[ab]["his"]}">{may(F.P[ab]["corto"])}</a></h3><ul>{l}</ul></div>'
+            t=open(AQUI+c+'.html',encoding='utf-8').read(); q=re.search(r'id="([^"]+)" corto="[^"]+" mapa="([^"]+)"',t); h=re.search(r'<h2>(.*?) \| (.*?)</h2>',t)
+            l+=f'<li><p><a href="#{q[1]}">{h[1]}</a> <span class="anos">{h[2]}</span></p><p>{q[2]}</p></li>'
+        o+=f'<div><h3><a href="#{rama[0]}">La rama de {rama[1]}</a></h3><p class="fam">{rama[2]}</p><ul>{l}</ul></div>'
     return o
 LIC={'CC BY-SA 2.0':'by-sa/2.0','CC BY-SA 3.0':'by-sa/3.0','CC BY-SA 4.0':'by-sa/4.0','CC BY 2.0':'by/2.0','CC BY 4.0':'by/4.0'}
 def creditos():
@@ -360,7 +336,7 @@ def monta():
     d=open(AQUI+'marco.html',encoding='utf-8').read().replace('@@CSS@@',open(AQUI+'estilo.css',encoding='utf-8').read()).replace('@@CUERPO@@',cuerpo)
     d=d.replace('@@ARBOL@@',arbol()).replace('@@FAMILIAS@@',familias()).replace('@@FECHA@@',FECHA).replace('@@CREDITOS@@',creditos())
     d=d.replace('</head>',CABEZA.replace('@@FOTO@@',re.search(r'<img src="(img/[^"]+)"',d)[1]),1)
-    sob=re.findall(r'@@\w+@@|\[\[|\{\{|@arbol|@ramaje|@quien|@regla|@fin',d)
+    sob=re.findall(r'@@\w+@@|\[\[|\{\{|@arbol|@ramaje|@regla|@fin',d)
     if sob: raise SystemExit('quedan marcas: '+str(sob[:5]))
     ids=re.findall(r'\sid="([^"]+)"',d); rep={i for i in ids if ids.count(i)>1}; rotas=set(re.findall(r'href="#([^"]+)"',d))-set(ids)
     if rep or rotas: raise SystemExit(f'nombres repetidos: {rep}; enlaces a sitios que no existen: {rotas}')
