@@ -30,9 +30,9 @@ def arbol():
     o+=card(4,3,1,'ok','Madre del abuelo Juan','Soledad Bares Gay','Murió en Granada con 93 años','soledad',k='soledad_bg')
     o+=card(5,3,1,'sup','Los padres de Soledad','Un Bares y una Gay','Él, quizá Silvestre o Juan, de Torredonjimeno','juanbares')
     o+=card(3,4,2,'ok','Abuela paterna','María Moya Amor',his='jaen',datos=['De Villardompardo (Jaén)','Su hermano es Jesús'])
-    o+=card(4,4,1,'dat','Padre de la abuela María','Francisco Moya Becerra','El de la tienda, nacido hacia 1910','tienda',k='francisco_mb')
-    o+=card(5,4,1,'sup','Los padres de Francisco','Un Moya y una Becerra','Quizá Francisco Moya Fernández y Segunda Becerra Cámara','becerra')
-    o+=card(4,5,1,'dat','Madre de la abuela María','Juana Amor Martos','La de la tienda, nacida hacia 1914','tienda',k='juana_am')
+    o+=card(4,4,1,'ok','Padre de la abuela María','Francisco Moya Becerra','El de la tienda, nacido hacia 1910','tienda',k='francisco_mb')
+    o+=card(5,4,1,'sup','Los padres de Francisco','Un Moya y una Becerra','Quizá Francisco Moya Fernández y María Becerra Cámara','becerra')
+    o+=card(4,5,1,'ok','Madre de la abuela María','Juana Amor Martos','La de la tienda, nacida hacia 1914','tienda',k='juana_am')
     o+=card(5,5,1,'dat','Los padres de Juana','Un Amor y Carmen Martos Vílchez','Él, quizá Francisco o José Amor González','sancristobal')
     o+=card(2,6,4,'ok','Madre','Eva María Navarro López','Nació en Almería')
     o+=card(3,6,2,'ok','Abuelo materno','Federico Navarro Esteban',his='almeria',datos=['De Almería'])
@@ -47,6 +47,6 @@ def arbol():
     o+=card(5,9,1,'ok','Los padres de Basilisa','Antonio Martínez Blázquez y Beatriz Navarro Serrano','Él era carabinero','carabinero')
     # las líneas que los unen, solo en pantalla ancha
     o+=link(2,2,8)+link(4,2,4)+link(4,6,4)
-    for f,c in ((2,''),(4,' dat'),(6,''),(8,'')): o+=link(6,f,2,c)
-    for f in range(2,10): o+=link(8,f,1,' recto '+('ok' if f in (3,6,7,8,9) else 'dat'))
+    for f,c in ((2,''),(4,''),(6,''),(8,'')): o+=link(6,f,2,c)
+    for f in range(2,10): o+=link(8,f,1,' recto '+('ok' if f in (3,4,6,7,8,9) else 'dat'))
     return o+'</div>\n'

@@ -7,6 +7,8 @@ V={'ok':'Probado','dat':'Con algún dato','sup':'Suposición','gap':'Falta'}
 def ico(e): return f'<svg class="icon" aria-hidden="true"><use href="#{e}"/></svg><span class="vh">{V[e]}: </span>'
 def y(n): return n[:1].lower()+n[1:] if n.startswith(('Un ','Una ')) else n
 total=set()
+# En los árboles de cada familia el signo mira hacia arriba, al padre. Aquí es entre hermanos, y a veces se sabe más de eso.
+HERMANOS={'Segunda Becerra Cámara':'dat'}
 def cuenta(n):
     """Una línea puede juntar a varios hermanos: «Luisa y Carmen Bares Torres»."""
     if n.startswith(('Un ','Una ','Otra ','Su ','Los ')): return
@@ -43,7 +45,7 @@ def lado(x):
         cuenta(p.split(',')[0]); t+=f' <i>y</i> <b>{y(p.split(",")[0])}</b>'+fe(G.anos(f))
     m=re.search(r'(primer|segundo) matrimonio',' '.join(x['tx']))
     if m: t+=f' <span>del {m[0]}</span>'
-    return f'<li>{ico(x["e"])}<div><p>{t}</p>'+('<ul>'+''.join(map(lado,x['h']))+'</ul>' if x['h'] else '')+'</div></li>'
+    return f'<li>{ico(HERMANOS.get(n,x["e"]))}<div><p>{t}</p>'+('<ul>'+''.join(map(lado,x['h']))+'</ul>' if x['h'] else '')+'</div></li>'
 GRADO={1:('Padre','Madre'),2:('Abuelo','Abuela'),3:('Bisabuelo','Bisabuela'),4:('Tatarabuelo','Tatarabuela')}
 def rotulo(k,n):
     """Lo que en el móvil dice de quién es padre o madre."""
@@ -71,7 +73,7 @@ def persona(k,n=0):
     else: sub='<ul class="pad">'+''.join(persona(x,n+1) for x in pa)+'</ul>' if pa else ''
     v=f' v-{F.P[pa[1]]["g"]}' if len(pa)>1 else ''
     return f'<li class="n {p["g"]}{" con" if pa else ""}{"" if p["pila"] else " sin"}{v}"><div class="yo" id="t-{k}" data-n="{p["pila"] or p["corto"].split(",")[0]}"><div class="t">{t}</div>{h}</div>{sub}</li>'
-IR=[('Gutiérrez','rafael_gb'),('Bares','soledad_bg'),('Moya','francisco_mb'),('Becerra','segunda_bc'),('Amor','juana_am'),('Navarro','federico_nc'),('Saavedra','juana_sm'),('Coromina','victoria_cl'),('Estevan','maria_ee'),
+IR=[('Gutiérrez','rafael_gb'),('Bares','soledad_bg'),('Moya','francisco_mb'),('Becerra','maria_bc'),('Amor','juana_am'),('Navarro','federico_nc'),('Saavedra','juana_sm'),('Coromina','victoria_cl'),('Estevan','maria_ee'),
  ('Echeverría','maria_er'),('Patrullo','gabriela_pm'),('Gaintza','micaela_zm'),('Roncal','pilar_rb'),('López','nicolas_lv'),('Martínez','basilisa_m')]
 def dibuja():
     t=persona('juan'); g=['Juan','Padres','Abuelos','Bisabuelos','Tatarabuelos']+[f'{i} generaciones atrás' for i in range(5,hondo[0]+1)]

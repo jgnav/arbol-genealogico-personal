@@ -42,14 +42,14 @@ cristina_r | Cristina María Ruiz | Cristina María | f | diego_b | ok | |
 fmartin_b | Francisco Martín de Bares | Francisco Martín | m | fsimon_b | ok | |
 isabel_o | Isabel de Ortega | Isabel | f | fsimon_b | ok | |
 
-francisco_mb | Francisco Moya Becerra | Francisco | m | maria_ma | dat | tienda | el de la tienda
-juana_am | Juana Amor Martos | Juana | f | maria_ma | dat | tienda | la de la tienda
+francisco_mb | Francisco Moya Becerra | Francisco | m | maria_ma | ok | tienda | el de la tienda
+juana_am | Juana Amor Martos | Juana | f | maria_ma | ok | tienda | la de la tienda
 moya0 | un Moya, quizá Francisco | | m | francisco_mb | ok | moya |
 tomas_mg | Tomás Moya García | Tomás | m | moya0 | sup | moya |
 fernandez0 | una Fernández | | f | moya0 | sup | moya |
-segunda_bc | Segunda Becerra Cámara | Segunda | f | francisco_mb | sup | becerra |
-pedro_bg | Pedro Becerra Gay | Pedro | m | segunda_bc | sup | becerra | estanquero
-camara0 | una Cámara | | f | segunda_bc | ok | camara |
+maria_bc | María Becerra Cámara | María | f | francisco_mb | dat | becerra |
+pedro_bg | Pedro Becerra Gay | Pedro | m | maria_bc | sup | becerra | estanquero
+camara0 | una Cámara | | f | maria_bc | ok | camara |
 pedro_bm | Pedro Becerra Murcia | Pedro | m | pedro_bg | dat | becerra | alcalde en 1846
 sebastiana_g | Sebastiana, una Gay | Sebastiana | f | pedro_bg | dat | becerra |
 julian_b | ¿Pedro Becerra, o Julián? | | m | pedro_bm | sup | becerra |
@@ -176,7 +176,7 @@ fsimon_b | nacido hacia 1650-1670
 fmartin_b | nacido hacia 1620-1645
 francisco_mb | hacia 1910 – después de 1955
 juana_am | hacia 1914 – después de 1955
-segunda_bc | hacia 1867 – después de 1946
+maria_bc | hacia 1872 – después de 1935
 tomas_mg | elector en 1882
 pedro_bg | hacia 1838 – después de 1887
 pedro_bm | regidor en 1839, vivo en 1868
