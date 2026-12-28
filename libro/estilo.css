@@ -210,12 +210,18 @@ b,strong{font-weight:700}
 .album.recs.n2{grid-template-columns:repeat(2,minmax(0,480px))}
 .album.recs>div{display:grid;gap:24px}
 .album.recs img{aspect-ratio:auto}
+/* El plano y la foto del pueblo, con las calles numeradas */
+.album.planos{grid-template-columns:912fr 662fr;gap:24px;align-items:start}
+.album.planos img{aspect-ratio:auto}
+.his>.calles{columns:2;column-gap:48px;max-width:none;margin:0 0 1.4em;padding:0;list-style:none}
+.calles li{display:grid;grid-template-columns:27px minmax(0,1fr);gap:12px;padding-bottom:13px;break-inside:avoid}
+.calles i{width:27px;height:27px;border-radius:50%;background:var(--enlace);color:#fff;font:700 14px/27px var(--sans);text-align:center}
 @media (min-width:1061px){
   .trozo{float:right;clear:right;width:var(--lado);margin:4px calc(-1*(var(--lado) + var(--sep))) 28px var(--sep)}
   .cab{max-width:var(--txt)}
   .his{padding-right:calc(var(--lado) + var(--sep))}
   .junto>.fig{float:right;clear:right;width:var(--lado);margin:4px calc(-1*(var(--lado) + var(--sep))) 28px var(--sep)}
-  .his>.lamina,.his>.ancho,.his>.tiras,.his>.album{margin-right:calc(-1*(var(--lado) + var(--sep)))}
+  .his>.lamina,.his>.ancho,.his>.tiras,.his>.album,.his>.calles{margin-right:calc(-1*(var(--lado) + var(--sep)))}
 }
 
 /* Listas con fechas */
@@ -576,6 +582,8 @@ b,strong{font-weight:700}
   /* Las fotos seguidas se pasan con el dedo */
   .album{display:flex;gap:12px;margin:0 -18px;padding:0 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px}
   .album .fig{flex:0 0 78%;scroll-snap-align:start}
+  .album.planos{display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0}
+  .his>.calles{columns:1}
 }
 @media (max-width:430px){.aqui .ab{display:none}}
 @media print{.aqui{position:static}.menu,.seguir{display:none}.his{break-inside:auto}.fig,.card,.dia .caja{break-inside:avoid}}
