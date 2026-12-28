@@ -184,7 +184,7 @@ julian_b | en el Ayuntamiento hacia 1800
 francisco_b | viudo en 1751
 antonio_mu | alcalde en 1776, vivo en 1800
 isabel_go | viuda en 1801
-pedro_mu | alcalde en 1732 y en 1751
+pedro_mu | hacia 1697 – después de 1751
 pedro_mv | alcalde en 1682
 jose_do | vecino en 1801, vivo en 1850
 carmen_mv | hacia 1880 – después de 1946
