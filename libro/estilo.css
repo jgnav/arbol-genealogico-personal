@@ -202,6 +202,7 @@ b,strong{font-weight:700}
 .par .fig img{aspect-ratio:4/5;object-fit:cover;max-width:none}
 .lamina,.ancho.rec,.his>.album{clear:both;margin:28px 0 32px}
 .lamina{max-width:1000px}
+.lamina.plano{max-width:860px}
 .ancho.rec{max-width:900px}
 .album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .album .fig{margin:0}
