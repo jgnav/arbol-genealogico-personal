@@ -24,11 +24,11 @@ def arbol():
     o+='<hr class="split" style="grid-area:6/3/auto/span 7">\n'
     o+=card(1,2,8,'ok','','Juan Gutiérrez Navarro','Nació en Jaén')
     o+=card(2,2,4,'ok','Padre','Rafael José Gutiérrez Moya',datos=['De Jaén','Su hermana es María Soledad'])
-    o+=card(3,2,2,'ok','Abuelo paterno','Juan Gutiérrez Bares',his='jaen',datos=['De Villardompardo (Jaén)','Su hermano es Antonio'])
+    o+=card(3,2,2,'ok','Abuelo paterno','Juan Gutiérrez Bares',his='jaen',datos=['De Villardompardo (Jaén)','Sus hermanos: Antonio y Francisco'])
     o+=card(4,2,1,'ok','Padre del abuelo Juan','Rafael Gutiérrez Blanca','Del campo, nacido hacia 1907','gutierrez',k='rafael_gb')
     o+=card(5,2,1,'dat','Los padres de Rafael','Antonio Gutiérrez Escribano y Dulcenombre Blanca Anguita','Vivían en la calle José García','antonio')
     o+=card(4,3,1,'ok','Madre del abuelo Juan','Soledad Bares Gay','Nacida hacia 1911','soledad',k='soledad_bg')
-    o+=card(5,3,1,'gap','Los padres de Soledad','Un Bares y una Gay','Él, quizá Juan, de Torredonjimeno','juanbares')
+    o+=card(5,3,1,'gap','Los padres de Soledad','Un Bares y una Gay','Él, quizá Silvestre o Juan, de Torredonjimeno','juanbares')
     o+=card(3,4,2,'ok','Abuela paterna','María Moya Amor',his='jaen',datos=['De Villardompardo (Jaén)','Su hermano es Jesús'])
     o+=card(4,4,1,'dat','Padre de la abuela María','Francisco Moya Becerra','El de la tienda, nacido hacia 1910','tienda',k='francisco_mb')
     o+=card(5,4,1,'dat','Los padres de Francisco','Un Moya y una Becerra','Quizá Francisco Moya Fernández y Segunda Becerra Cámara','becerra')

@@ -21,7 +21,7 @@ gutierrez0 | un Gutiérrez | | m | antonio_ge | ok | |
 escribano0 | una Escribano | | f | antonio_ge | ok | |
 blanca0 | un Blanca | | m | dulce_ba | ok | |
 anguita0 | una Anguita | | f | dulce_ba | ok | |
-bares0 | un Bares, quizá Juan | | m | soledad_bg | ok | soledad |
+bares0 | un Bares, quizá Silvestre o Juan | | m | soledad_bg | ok | soledad |
 gay0 | una Gay | | f | soledad_bg | ok | soledad |
 juan_bt | Juan Bares Trujillo | Juan | m | bares0 | sup | juanbares | con negocio en la calle Navas
 soledad_tg | Soledad Torres González | Soledad | f | bares0 | sup | juanbares |
