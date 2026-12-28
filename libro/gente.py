@@ -40,14 +40,19 @@ def ramas(lineas):
     return raiz['h']
 
 NODOS=[]; DE={}   # todos, y el de cada persona de la línea directa
+CASA={}; CLAVE={} # el árbol donde están los padres de cada uno, y la clave de cada nombre
 def carga():
     for f in sorted(glob.glob(AQUI+'c*_*.html')):
-        for m in re.finditer(r'^@arbol [^\n]*\n[^\n]*\n(.*?)\n@fin',open(f,encoding='utf-8').read(),re.S|re.M):
-            def mete(x):
+        for m in re.finditer(r'^@arbol (\S+)[^\n]*\n[^\n]*\n(.*?)\n@fin',open(f,encoding='utf-8').read(),re.S|re.M):
+            def mete(x,i):
                 NODOS.append(x)
-                if x['ks'] and (x['ancla'] or x['ks'][0] not in DE): DE[x['ks'][0]]=x
-                for y in x['h']: mete(y)
-            for x in ramas(m[1].split('\n')): mete(x)
+                if x['ks']:
+                    k=x['ks'][0]
+                    if x['ancla'] or k not in DE: DE[k]=x
+                    CLAVE[x['n']]=k
+                    if x['pa']['pa'] is not None and (x['ancla'] or k not in CASA): CASA[k]=(m[1],i)
+                for y in x['h']: mete(y,i)
+            for i,x in enumerate(ramas(m[2].split('\n'))): mete(x,i)
 carga()
 def hermanos(k):
     """Los otros hijos de los mismos padres que salen en el árbol de su familia."""
@@ -61,11 +66,15 @@ def cuantos(n):
     """Una línea puede juntar a varios hermanos: «Luisa y Carmen Bares Torres»."""
     m=re.match(r'^(.+?) (?:y|e) (\S+ \S+ .+)$',n)
     return m[1].count(', ')+2 if m and m[2]!='Miguel de Medina' and not n.startswith(('Un ','Una ','Los ')) else 1
-MUJER={'Carmen','Pilar','Concepción','Purificación','Araceli','Isabel','Dolores','Mercedes','Rosario','Soledad','Inés','Práxedes','Piedad','Milagros','Asunción'}
+MUJER={'Carmen','Pilar','Concepción','Purificación','Araceli','Isabel','Dolores','Mercedes','Rosario','Soledad','Inés','Práxedes','Piedad','Milagros','Asunción','Angustias','Sacramento','Luz','Consuelo','Amparo'}
+def mujeres(n):
+    """Si es una mujer o si lo son todos los de «Manuela y Aurora Bares Serrano»."""
+    m=re.match(r'^(.+?) (?:y|e) (\S+)',n) if cuantos(n)>1 else None
+    return all(p.split()[0][-1]=='a' or p.split()[0] in MUJER for p in (m[1].split(', ')+[m[2]] if m else [n]))
 def hijos(l,mas):
-    """«7 hijos más», «1 hija»: lo que se lee en el móvil antes de abrirlos."""
-    n=sum(cuantos(x['n']) for x in l); p=l[0]['n'].split()[0]
-    return (f'{n} hijos' if n>1 else '1 hij'+('a' if p[-1]=='a' or p in MUJER else 'o'))+(' más' if mas else '')
+    """«7 hijos más», «1 hija»: lo que pone el botón que los abre."""
+    n=sum(cuantos(x['n']) for x in l); a='a' if all(mujeres(x['n']) for x in l) else 'o'
+    return f'{n} hij{a}{"s" if n>1 else ""}'+(' más' if mas else '')
 def anos(fe):
     """Las fechas en corto, sin días ni lugares: «Almería, 9 de julio de 1906 – Cartagena, 1995» → «1906–1995»."""
     fe=limpia(fe)

@@ -30,6 +30,7 @@ Los enlaces internos se escriben siempre como `#sitio`. El programa sabe en qué
 | `familia.py` | Quién es hijo de quién en la línea directa. De aquí salen todos los parentescos |
 | `gente.py` | Lee los árboles de las familias y une a cada persona con sus padres, parejas, hermanos e hijos |
 | `trozo.py` | El trozo de árbol que va al principio de cada historia |
+| `diagrama.py` | El árbol grande de cada familia, con sus cajas y sus líneas |
 | `todos.py` | El árbol completo. Se hace solo, con lo que hay en los árboles de las familias |
 | `arbol.js` | El árbol completo en el móvil, con una persona en el centro, y los enlaces antiguos |
 | `fichas.json` | De qué periódico o archivo es cada recorte, con su enlace |
@@ -76,6 +77,6 @@ Un árbol empieza con `@arbol ancla | Título`, sigue con una línea de explicac
 
     - ok*clave+clave2 Nombre | fechas | × Pareja ; fechas ; boda | texto
 
-El grado es lo segura que está esa persona de ser hija de la de arriba. La clave solo la llevan los de la línea directa; `~` en vez de `*` dice que esa persona ya tiene su sitio en otro árbol. Quien se añade a uno de estos árboles sale también en el árbol completo. En el móvil solo se ve la línea directa, y los demás hijos se abren con un botón.
+El grado es lo segura que está esa persona de ser hija de la de arriba. La clave solo la llevan los de la línea directa; `~` en vez de `*` dice que esa persona ya tiene su sitio en otro árbol. Quien se añade a uno de estos árboles sale también en el árbol completo. `diagrama.py` lo dibuja: de arriba abajo la línea directa, y a la derecha los demás hijos, que en el móvil se abren con un botón.
 
 Los originales de las imágenes no están en este repositorio. Si faltan, el programa usa las que ya hay en `docs/img/`.

@@ -9,7 +9,7 @@ from PIL import Image
 AQUI=os.path.dirname(os.path.abspath(__file__))+'/'; RAIZ=os.path.dirname(AQUI[:-1])+'/'
 sys.path.insert(0,AQUI)
 from arbol import arbol
-import familia as F, gente as G, todos, trozo
+import diagrama, familia as F, gente as G, todos, trozo
 WEB=RAIZ+'docs/'; URL='https://jgnav.github.io/arbol-genealogico-personal/'
 FICHAS=json.load(open(AQUI+'fichas.json',encoding='utf-8')); COM=json.load(open(AQUI+'commons.json',encoding='utf-8'))
 IMG=[RAIZ+'material/fotos/',RAIZ+'material/recortes/']
@@ -63,7 +63,6 @@ def img(src,a,b,alt,estilo='',ya=False):
     return f'<img src="{src}" width="{a}" height="{b}" alt="{alt}"{estilo}{lz}>'
 
 # ---------- marcas ----------
-ICO={'ok':'Probado','dat':'Con algún dato','sup':'Suposición','gap':'Falta'}
 def ico(e): return f'<svg class="icon" aria-hidden="true"><use href="#{e}"/></svg>'
 def may(t): return t[:1].upper()+t[1:]
 def limpia(x): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',x)).strip()
@@ -236,44 +235,12 @@ def historia(m):
     propia=re.search(r'id="([^"]+)"',m[1])[1]; t=coloca(t,trozo.alto(de[1])+32)
     return f'<article {m[1].replace(de[0],"")}>'+re.sub(r'^\s*(<h3\b.*?</h3>\s*(?:<p class="quien">.*?</p>)?)',lambda q:f'<header class="cab">{trozo.dibuja(de[1],propia)}{q[1]}</header>',t,count=1,flags=re.S)+'</article>'
 
-# ---------- árboles hacia los lados ----------
-def corta(ks,nom,de_quien):
-    """El parentesco en una palabra. El primero de cada árbol dice además de quién: «Abuelo del abuelo Federico»."""
-    k=ks[0]; n=F.nivel(k)
-    if n==0: return ''
-    t=F.pal(n,'p' if len(ks)>1 else F.P[k]['sexo']) if n<=4 else f'{F.NUM[n]} generaciones antes'
-    if de_quien: t+=' '+F.de(F.P[F.abuelo(k)]['corto']); de_quien.clear()
-    return t
-botones=[0]
-def ramaje(lineas):
-    """Cada persona, una línea «- ok*clave Nombre | fechas | × Pareja ; fechas ; boda | texto». El sangrado de dos espacios dice
-    de quién es hijo; * o ~ marcan la línea directa (con ~ cuando esa persona ya tiene su sitio en otro árbol). La pareja se
-    pinta igual que la persona; si hubo más de una, van seguidas, cada una con su ×. Un solo hijo va en columna, sin sangrar,
-    cuando los dos son de la línea directa. Las líneas las lee gente.py. En el móvil solo se ve la línea directa, una persona debajo
-    de otra, y los demás hijos se abren con un botón: es la casilla y su rótulo, que en un ordenador no se enseñan."""
-    primero=[1]
-    def uno(n,f): return f'<b>{n}</b>'+(f' <span class="fe">{f}</span>'.replace('† ','†\u00a0') if f else '')
-    def pinta(x):
-        nom=x['nom']; pa=corta(x['ks'],x['n'],primero) if x['ks'] and F.abuelo(x['ks'][0]) else ''; k=''
-        if x['his']: nom=f'<a href="{x["his"]}">{nom}</a>'
-        for n,fe,c in x['par']:
-            p=F.P[c] if c else {'his':'','fechas':''}; fe=fe or ('' if x['boda'] and p['fechas'].startswith('casad') else p['fechas'])
-            k+='<p class="nm"><i>y</i> '+uno(f'<a href="#{p["his"]}">{n}</a>' if p['his'] else n,fe)+'</p>'
-        tx=[re.sub(r' ?<a href="#[^"]+">Su historia</a>\.?','',y).strip() for y in x['tx']]
-        if x['boda']: tx[:1]=[x['boda']+'. '+(tx[0] if tx else '')]
-        t=''.join(f'<p>{y}</p>' for y in tx if y)
-        otros=[y for y in x['h'] if not y['ks']]; sigue=len(otros)<len(x['h']); ver=''
-        d=(' dir' if x['ks'] else '')+(' baja' if x['h'] else '')+(' tr' if sigue else '')
-        if otros: botones[0]+=1; ver=f'<input type="checkbox" class="vh" id="v{botones[0]}"><label for="v{botones[0]}">{G.hijos(otros,sigue)}</label>'
-        i=f' id="a-{x["ks"][0]}"' if x['ancla'] else ''; pa=f'<p class="pa">{may(pa)}</p>' if pa else ''
-        h=('<ul class="uno">' if len(x['h'])==1 and x['ks'] and x['h'][0]['ks'] else '<ul>')+''.join(map(pinta,x['h']))+'</ul>' if x['h'] else ''
-        return f'<li class="{x["e"]}{d}"{i}><div class="yo">{ico(x["e"])}<div>{pa}<p class="nm"><span class="vh">{ICO[x["e"]]}: </span>{uno(nom,x["fe"])}</p>{k}{t}</div></div>{ver}{h}</li>'
-    return '<ul class="ramaje">'+''.join(map(pinta,G.ramas(lineas)))+'</ul>'
+# ---------- los árboles de cada familia ----------
 def arbolito(m):
     """@arbol ancla | Título, una línea de explicación (puede ir vacía) y las personas, hasta @fin."""
     anc,tit=[x.strip() for x in m[1].split('|')]; nota,*l=m[2].split('\n')
     nota=f'<p class="entre">{nota.strip()}</p>' if nota.strip() else ''
-    return f'<section class="arbolito" id="{anc}"><h3>{tit}</h3>{nota}{ramaje(l)}</section>'
+    return f'<section class="arbolito" id="{anc}"><h3>{tit}</h3>{nota}{diagrama.dibuja(l,anc)}</section>'
 
 # ---------- hasta dónde llega cada rama ----------
 def regla(m):
@@ -302,7 +269,7 @@ def lee(n,rama=None):
     s=re.sub(r'\{\{(.+?)\}\}',enlace,s,flags=re.S)
     cap=re.search(r'<section class="cap" id="([^"]+)" corto="([^"]+)" mapa="[^"]+">',s); arb=re.search(r'@arbol (\S+)',s)
     s=re.sub(r'@arbol (.*?)\n(.*?)\n@fin',arbolito,s,flags=re.S)
-    s=re.sub(r'@ramaje\n(.*?)\n@fin',lambda m:ramaje(m[1].split('\n')),s,flags=re.S); s=re.sub(r'@regla\n(.*?)\n@fin',regla,s,flags=re.S)
+    s=re.sub(r'@ramaje\n(.*?)\n@fin',lambda m:diagrama.lista(m[1].split('\n')),s,flags=re.S); s=re.sub(r'@regla\n(.*?)\n@fin',regla,s,flags=re.S)
     s=re.sub(r'\[\[(.+?)\]\]',marca,s,flags=re.S)
     return s.replace(cap[0],f'<section class="cap" id="{cap[1]}">'+barra(rama,cap[2],arb[1] if arb else ''),1) if cap else s
 def lista(caps):
@@ -315,7 +282,7 @@ def lista(caps):
 def familias(): return ''.join(f'<div><h3><a href="{r[0]}.html">La rama de {r[1]}</a></h3><p class="fam">{r[2]}</p>{lista(caps)}</div>' for r,_,caps,_ in PARTES)
 def rama(r,suyo,caps,fin):
     otra=next(x[0] for x in PARTES if x[0]!=r)
-    return f'<section class="parte" id="{r[0]}">\n'+lee(suyo)+f'</section>\n<section class="familias" id="familias">\n<h2>Sus familias</h2>\n<div class="ramas una">{lista(caps)}</div>\n@@LEYENDA@@\n</section>\n'+\
+    return f'<section class="parte" id="{r[0]}">\n'+lee(suyo)+f'</section>\n<section class="familias" id="familias">\n<h2>Sus familias</h2>\n<div class="ramas una">{lista(caps)}</div>\n@@LEYENDA@@\n<p class="guia">En el árbol de cada familia, las cajas grandes son la línea que llega hasta Juan. Los hermanos salen al lado, o se abren con un botón.</p>\n</section>\n'+\
         '\n'.join(lee(c,r) for c in caps)+lee(fin)+f'<nav class="seguir" aria-label="Seguir"><a href="{otra[0]}.html">La rama de {otra[1]}</a><a href="./#todos">El árbol completo</a></nav>\n'
 def menu(pag):
     return '<nav class="menu" aria-label="Páginas"><p>'+''.join(f'<a href="{u}"'+(' aria-current="page"' if u==(pag if pag!='index.html' else './') else '')+f'>{t}</a>' for u,t in MENU)+'</p></nav>'

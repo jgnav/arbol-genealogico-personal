@@ -98,6 +98,7 @@ b,strong{font-weight:700}
 .ramas.una li{break-inside:avoid}
 .ramas.una+.legend{margin:34px 0 0;color:var(--muted)}
 .ramas.una+.legend b{color:var(--ink)}
+.guia{max-width:var(--txt);margin:14px 0 0;font:14.5px/1.45 var(--sans);color:var(--muted)}
 
 .claves ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;margin:22px 0 0;padding:0;list-style:none}
 .claves li{border-top:1px solid var(--hair);padding-top:12px;font-size:16px;line-height:1.55}
@@ -224,39 +225,101 @@ b,strong{font-weight:700}
 .fechas span:first-child{color:var(--muted);font-variant-numeric:tabular-nums}
 .fechas .jaen{font-weight:650}
 
-/* Árbol hacia los lados: cada persona con sus hijos debajo */
+/* El árbol de cada familia, con cajas y líneas: la línea que llega hasta Juan, de arriba abajo, y los demás hijos colgando de ella */
 .arbolito{margin-top:40px}
 .entre{max-width:var(--txt);margin:0;font:15px/1.5 var(--sans);color:var(--muted)}
-.ramaje,.ramaje ul{margin:0;padding:0;list-style:none}
-.ramaje{margin:16px 0 0;font:15px/1.46 var(--sans);max-width:64em}
-.ramaje ul{margin-left:9px}
-.ramaje>li+li{margin-top:16px}
-.ramaje li{position:relative;padding-top:9px}
-.ramaje ul>li{padding-left:27px}
-.ramaje ul>li::before{content:"";position:absolute;left:-.75px;top:0;bottom:0;border-left:1.5px solid var(--line)}
-.ramaje ul>li:last-child::before{bottom:auto;height:19px}
-.ramaje ul>li::after{content:"";position:absolute;left:0;top:18px;width:20px;border-top:1.5px solid var(--line)}
-.ramaje ul.uno{margin-left:0}
-.ramaje ul.uno>li{padding-left:0}
-.ramaje ul.uno>li::before,.ramaje ul.uno>li::after{display:none}
-.ramaje .baja>.yo::before{content:"";position:absolute;left:8.25px;top:21px;bottom:0;border-left:1.5px solid var(--line)}
-.ramaje .baja>ul.uno::before{content:"";position:absolute;height:9px;margin-left:8.25px;border-left:1.5px solid var(--line)}
-.ramaje .yo{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;position:relative}
-.ramaje .yo>.icon{width:18px;height:18px;margin-top:1px;background:#fff;border-radius:50%;position:relative;z-index:1}
-.ramaje p{margin:0}
-.ramaje .nm b{font-weight:600}
-.ramaje .nm a{color:inherit;text-decoration-color:var(--line)}
-.ramaje .nm a:hover{color:var(--enlace)}
-.ramaje .dir>.yo .nm b{font:700 1.08rem/1.3 var(--serif)}
-.ramaje .fe,.ramaje .nm i{color:var(--muted);font-style:normal}
-.ramaje .pa{color:var(--muted);font-size:13px;line-height:1.35}
-.ramaje .fe{margin-left:.35em;font-variant-numeric:tabular-nums}
-.ramaje .dir>.yo>div{border-left:3px solid var(--ok);margin-left:-2px;padding-left:9px}
-.ramaje .dir.dat>.yo>div{border-color:var(--dat-line)}
-.ramaje .dir.sup>.yo>div{border-color:var(--sup-line)}
-.ramaje .dir.gap>.yo>div{border-color:var(--line)}
-
-.ramaje input,.ramaje label{display:none}
+.dia{margin-top:22px;font:14px/1.36 var(--sans)}
+.dia p,.dia ul{margin:0;padding:0;list-style:none}
+.dia h4{margin:44px 0 14px;font-size:1.1rem}
+.dia .caja{position:relative;border:1.5px solid var(--ok);border-radius:8px;background:#fff}
+.dia .caja.dat{border-color:var(--dat-line);background:var(--dat-bg)}
+.dia .caja.sup{border-style:dashed;border-color:var(--sup-line);background:var(--sup-bg)}
+.dia .caja.gap{border-style:dotted;border-color:var(--line)}
+.dia b{font-weight:650}
+.dia .sin{font-weight:400;color:var(--gap)}
+.dia b a{color:inherit;text-decoration-color:var(--line)}
+.dia b a:hover{color:var(--enlace)}
+.dia span,.dia i{color:var(--muted);font-style:normal}
+.dia .tx{margin-top:3px}
+.dia .g{--t:var(--ok);--d:solid}
+.dia .g.dat{--t:var(--dat-line)}
+.dia .g.sup{--t:var(--sup-line);--d:dashed}
+.dia .g.gap{--t:var(--line);--d:dotted}
+/* las parejas de la línea */
+.dia .iz{position:relative}
+.dia .iz>.caja{z-index:1;border-width:2px;padding:7px 12px 9px}
+.dia .iz>.ab{border:3px solid var(--ink)}
+.dia .pa{color:var(--muted);font-size:13px}
+.dia .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:3px}
+.dia .dos>div{display:flex;flex-direction:column;gap:3px}
+.dia .dos>:first-child{display:grid;grid-template-columns:17px minmax(0,1fr);gap:0 6px;padding-right:10px}
+.dia .dos>div+div{padding-left:12px;border-left:1.5px solid var(--line)}
+.dia .g.una .dos{grid-template-columns:minmax(0,1fr)}
+.dia .ver{margin-top:2px;font-size:12.5px}
+.dia .cabo{display:none}
+.dia .dos b,.dia .dos span:not(.vh){display:block}
+.dia .dos b{font-size:15px;line-height:1.26}
+.dia .dos span{font-size:13px}
+.dia .dos+.tx{margin-top:7px;padding-top:6px;border-top:1px solid var(--hair)}
+/* los hermanos */
+.dia li{position:relative}
+.dia li>.caja{display:grid;grid-template-columns:16px minmax(0,1fr);gap:0 7px;padding:6px 9px 7px}
+.dia li .tx{font-size:13px}
+/* un botón abre a los hijos, que cuelgan de una línea a la izquierda */
+.dia label{display:block;position:relative;width:max-content;padding:5px 15px 5px 12px;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--enlace);font-weight:600;cursor:pointer}
+.dia label:hover{border-color:var(--enlace)}
+.dia label::before{content:"+";display:inline-block;width:15px;font-weight:700}
+.dia input:checked+label::before{content:"−"}
+.dia input:focus-visible+label{outline:2px solid var(--enlace);outline-offset:2px}
+.dia li>label{margin:8px 0 0 24px;padding:2px 13px 2px 10px;font-size:13px}
+.dia li>label::after{content:"";position:absolute;left:-15.5px;top:-9.5px;width:14px;height:22px;border:0 solid var(--line);border-width:0 0 1.5px 1.5px}
+.dia li>ul{display:none;padding:9px 0 0 24px}
+.dia li>input:checked~ul{display:block}
+.dia li li{padding-bottom:9px}
+.dia li li:last-child{padding-bottom:0}
+.dia li li::before,.dia li li::after{content:"";position:absolute;left:-14px;border:0 solid var(--line)}
+.dia li li::before{top:16px;width:14px;border-top-width:1.5px}
+.dia li li::after{top:0;bottom:0;border-left-width:1.5px}
+.dia li li:first-child::after{top:-24px}
+.dia li li:last-child::after{bottom:auto;height:17px}
+.dia li li:first-child:last-child::after{height:41px}
+/* las familias sueltas */
+.dia .sue{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px 22px;align-items:start;margin-top:36px}
+.dia .sue.una{grid-template-columns:minmax(0,1fr);margin-top:0}
+@media (min-width:1061px){
+  .dia .cad{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:44px;align-items:start}
+  .dia .g{display:contents}
+  .dia .g>input,.dia .g>label{display:none}
+  .dia .iz{grid-column:1;align-self:stretch;padding-top:32px}
+  .dia .g:first-child>.iz{padding-top:0}
+  .dia .s-ok{--n:var(--ok);--e:solid}
+  .dia .s-dat{--n:var(--dat-line);--e:solid}
+  .dia .s-sup{--n:var(--sup-line);--e:dashed}
+  .dia .s-gap{--n:var(--line);--e:dotted}
+  /* de la pareja baja la línea por el medio y llega al hijo, que es el de la izquierda */
+  .dia .iz[class*=s-]::after{content:"";position:absolute;left:calc(50% - 1px);top:40px;bottom:-17px;border-left:2px var(--e) var(--n)}
+  .dia .g+.g>.iz::before{content:"";position:absolute;left:25%;right:50%;top:15px;height:17px;border:0 var(--d) var(--t);border-width:2px 0 0 2px}
+  .dia .g+.una>.iz::before{left:calc(50% - 1px);border-top:0}
+  /* y sigue hacia la derecha, con un cabo para cada hermano */
+  .dia .her{grid-column:2;position:relative;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:32px 20px;padding-top:32px}
+  .dia .her::before{content:"";position:absolute;left:-243px;width:221px;top:15px;border-top:1.5px solid var(--line)}
+  .dia .her>li::before,.dia .her>li::after,.dia .her>li>.caja::before{content:"";position:absolute;border:0 solid var(--line)}
+  .dia .her>li::before{left:-10px;right:-10px;top:-17px;border-top-width:1.5px}
+  .dia .her>.p::before{left:-22px}
+  .dia .her>.u::before{right:calc(50% - .75px)}
+  .dia .her>li>.caja::before{left:calc(50% - .75px);top:-18.5px;height:17px;border-left-width:1.5px}
+  .dia .her>.sup>.caja::before{border-left-style:dashed}
+  .dia .her>.f::after{left:-22px;top:-17px;bottom:-16.5px;border-left-width:1.5px}
+  /* varias familias en el mismo dibujo */
+  .dia .jun{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));column-gap:40px;align-items:start}
+  .dia .jun>.cad{display:contents}
+  .dia .jun>h4,.dia .jun .rep,.dia .jun .ver a[href^="#fam-"]{display:none}
+  .dia .jun .cad .g:first-child>.iz{padding-top:32px}
+  .dia .jun>.cad:first-child .g:first-child>.iz{padding-top:0}
+  .dia .cabo{display:block;position:absolute;top:15px;left:75%;width:calc(var(--j)*(100% + 40px) - 25%);height:17px;border:2px solid var(--ok);border-width:2px 0 0 2px}
+  .dia .cabo.dat{border-color:var(--dat-line)}
+  .dia .cabo.sup{border-color:var(--sup-line);border-style:dashed}
+}
 
 /* Hasta dónde llega cada rama */
 .regla{position:relative;margin:26px 0 20px;font:15px/1.45 var(--sans)}
@@ -455,24 +518,27 @@ b,strong{font-weight:700}
   .g2 .card::before,.g3 .card::before{content:"";position:absolute;left:calc(50% - .75px);height:calc(var(--gap)/2);border-left:1.5px solid var(--line)}
   .pa .card::before{bottom:100%}.ma .card::before{top:100%}
 }
+@media (max-width:1060px){
+  .dia .cad{max-width:480px}
+  .dia .g+.g>.iz{margin-top:26px}
+  .dia .g+.g>.iz::after{content:"";position:absolute;left:calc(50% - 1px);top:-26px;height:14px;border-left:2px var(--d) var(--t)}
+  .dia .g+.g>.iz::before{content:"";position:absolute;left:25%;right:calc(50% - 1px);top:-13px;height:13px;border:0 var(--d) var(--t);border-width:2px 0 0 2px}
+  .dia .g+.una>.iz::before{left:calc(50% - 1px);border-top:0}
+  /* el botón de los hermanos va en la línea */
+  .dia .g>label{margin:14px auto 0}
+  .dia .g>label::after{content:"";position:absolute;left:calc(50% - 1px);bottom:calc(100% + 1.5px);height:14px;border-left:2px var(--d) var(--t)}
+  /* al abrirlo, la línea da un rodeo por la izquierda para recogerlos */
+  .dia .her{display:none;position:relative;margin:13px 0 0 10px;padding:16px 0 18px 16px;border-left:2px var(--d) var(--t)}
+  .dia .g>input:checked~.her{display:block}
+  .dia .her::before{content:"";position:absolute;left:-2px;right:calc(50% + 4px);top:0;border-top:2px var(--d) var(--t)}
+  .dia .her::after{content:"";position:absolute;right:calc(50% + 4px);top:-13px;height:14px;border-left:2px var(--d) var(--t)}
+  .dia .her>li+li{margin-top:10px}
+  .dia .her>li::before{content:"";position:absolute;left:-16px;top:16px;width:16px;border-top:1.5px solid var(--line)}
+  .dia .her>.sup::before{border-top-style:dashed}
+  .dia .g>input:checked~.iz{margin-top:0}
+  .dia .g>input:checked~.iz::before,.dia .g>input:checked~.iz::after{display:none}
+}
 @media (max-width:760px){
-  .ramaje label{display:grid;grid-template-columns:18px minmax(0,1fr);gap:0 8px;align-items:center;position:relative;padding:9px 0 3px;color:var(--enlace);font-weight:600;cursor:pointer}
-  .ramaje label::before{content:"+";position:relative;z-index:1;width:18px;height:18px;border:1.5px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font:600 15px/14px var(--sans);text-align:center}
-  .ramaje label::after{content:"";position:absolute;left:8.25px;top:0;height:12px;border-left:1.5px solid var(--line)}
-  .ramaje .tr>label::after,.ramaje input:checked+label::after{height:auto;bottom:0}
-  .ramaje input{display:block}
-  .ramaje input:checked+label::before{content:"−"}
-  .ramaje input:focus-visible+label{outline:2px solid var(--enlace);outline-offset:2px;border-radius:4px}
-  .ramaje input:not(:checked)~ul>li:not(.dir){display:none}
-  .ramaje ul>li{padding-left:18px}
-  .ramaje ul>li::after{width:12px}
-  .ramaje .dir>ul{display:flex;flex-direction:column;margin-left:0}
-  .ramaje .dir>ul>li{padding-left:27px}
-  .ramaje .dir>ul>li::before,.ramaje .dir>ul>li::after{left:8.25px}
-  .ramaje .tr>ul>li:not(.dir):last-child::before{bottom:0;height:auto}
-  .ramaje .dir>ul>li.dir{order:1;padding-left:0}
-  .ramaje .dir>ul:not(.uno)>li.dir::before{bottom:auto;height:9px}
-  .ramaje .dir>ul>li.dir::after{display:none}
   .regla .eje{display:none}
   .regla li{grid-template-columns:minmax(0,1fr);gap:2px 0}
 }
@@ -497,7 +563,6 @@ b,strong{font-weight:700}
   .creditos{columns:1}
   .caras{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fechas li{grid-template-columns:5.4em minmax(0,1fr)}
-  .ramaje .fe{margin-left:0}
   .ancho.rec>a{display:block;overflow-x:auto;border:1px solid var(--hair)}
   .ancho.rec>a img{width:600px;border:0}
   .tiras>div{display:block;position:relative;padding:14px;max-height:600px;overflow:hidden}
@@ -513,4 +578,4 @@ b,strong{font-weight:700}
   .album .fig{flex:0 0 78%;scroll-snap-align:start}
 }
 @media (max-width:430px){.aqui .ab{display:none}}
-@media print{.aqui{position:static}.menu,.seguir{display:none}.his{break-inside:auto}.fig,.card,.ramaje .yo{break-inside:avoid}}
+@media print{.aqui{position:static}.menu,.seguir{display:none}.his{break-inside:auto}.fig,.card,.dia .caja{break-inside:avoid}}
