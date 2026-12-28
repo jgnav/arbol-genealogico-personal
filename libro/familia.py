@@ -33,8 +33,8 @@ antoniojose_ba | Antonio José de Bares Acebes | Antonio José | m | diego_bg | 
 isabel_gp | Isabel María García Pariente | Isabel María | f | diego_bg | ok | |
 diegoa_b | Diego A. de Bares | Diego | m | antoniojose_ba | ok | |
 mariaantonia_al | María Antonia de Acebes León | María Antonia | f | antoniojose_ba | ok | |
-antonio_b | Antonio de Bares | Antonio | m | diegoa_b | ok | |
-juana_ra | Juana R. Ruiz Aguilar | Juana | f | diegoa_b | ok | |
+antonio_b | Antonio de Bares | Antonio | m | diegoa_b | ok | baeza1753 |
+juana_ra | Juana R. Ruiz Aguilar | Juana | f | diegoa_b | ok | baeza1753 |
 diego_b | Diego de Bares | Diego | m | antonio_b | ok | |
 juana_pp | Juana Prados Perales | Juana | f | antonio_b | ok | |
 fsimon_b | Francisco Simón de Bares | Francisco Simón | m | diego_b | ok | |
