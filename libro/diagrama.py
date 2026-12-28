@@ -69,7 +69,8 @@ def cadena(L,H,aqui,sitio=lambda i:f'grid-row:{i+1}',cabo=lambda i:'',rep=False)
         sig=f' s-{L[i+1]["e"]}' if i+1<len(L) else ''; cl=' rep' if rep and i+1==len(L) else ''
         o+=f'<div class="g {x["e"]}{"" if x["par"] else " una"}{cl}">{h}<div class="iz{sig}" style="{sitio(i)}">{matrimonio(x,not i,aqui)}{cabo(i)}</div></div>'
     return f'<div class="cad">{o}</div>'
-def titulo(L): return f'<h4 id="fam-{L[-1]["ks"][0]}">La familia de {L[-1]["n"].strip("¿?")}</h4>'
+def titulo(L):
+    n=L[-1]['n'].strip('¿?'); n=n[0].lower()+n[1:] if sin(n) else n; return f'<h4 id="fam-{L[-1]["ks"][0]}">La familia de {n}</h4>'
 def dibuja(lineas,ancla):
     R=G.ramas(lineas); unidos=set(); otros=[x for x in R if not x['ks']]; C=[(i,*camino(x,unidos)) for i,x in enumerate(R) if x['ks']]
     if len(C)>1 and not any(h for _,_,H in C for h in H): o=juntas(C,ancla)

@@ -49,11 +49,15 @@ tomas_mg | Tomás Moya García | Tomás | m | moya0 | sup | moya |
 fernandez0 | una Fernández | | f | moya0 | sup | moya |
 segunda_bc | Segunda Becerra Cámara | Segunda | f | francisco_mb | dat | becerra |
 pedro_bg | Pedro Becerra Gay | Pedro | m | segunda_bc | sup | becerra | estanquero
-camara0 | una Cámara | | f | segunda_bc | ok | |
+camara0 | una Cámara | | f | segunda_bc | ok | camara |
 pedro_bm | Pedro Becerra Murcia | Pedro | m | pedro_bg | dat | becerra | alcalde en 1846
 sebastiana_g | Sebastiana, una Gay | Sebastiana | f | pedro_bg | dat | becerra |
 julian_b | ¿Pedro Becerra, o Julián? | | m | pedro_bm | sup | becerra |
-murcia0 | una Murcia | | f | pedro_bm | ok | |
+murcia0 | una Murcia | | f | pedro_bm | ok | murcia |
+antonio_mu | Antonio de Murcia | Antonio | m | murcia0 | sup | murcia | alcalde en 1776
+isabel_go | Isabel Gómez | Isabel | f | murcia0 | sup | murcia |
+pedro_mu | Pedro de Murcia | Pedro | m | antonio_mu | sup | murcia | alcalde en 1751
+pedro_mv | Pedro de Murcia | Pedro | m | pedro_mu | sup | murcia | alcalde en 1682
 francisco_b | Francisco Becerra | Francisco | m | julian_b | sup | becerra | panadero en 1751
 amor0 | un Amor, quizá Francisco o José | | m | juana_am | ok | sancristobal |
 carmen_mv | Carmen Martos Vílchez | Carmen | f | juana_am | dat | sancristobal |
@@ -62,7 +66,8 @@ vilchez0 | una Vílchez | | f | carmen_mv | ok | dolores |
 jose_ad | José Amor Domínguez | José | m | amor0 | dat | hierro | tendero
 benita_ge | Benita González Espartal | Benita | f | amor0 | dat | hierro |
 amor00 | un Amor | | m | jose_ad | ok | |
-dominguez0 | una Domínguez | | f | jose_ad | ok | |
+dominguez0 | una Domínguez | | f | jose_ad | ok | dominguez |
+jose_do | José Domínguez | José | m | dominguez0 | sup | dominguez | el de los mojones
 bonoso | Bonoso de Amor | Bonoso | m | amor00 | sup | bonoso | alcalde en 1818
 
 federico_nc | Federico Navarro Coromina | Federico | m | federico_ne | ok | farmaceutico | farmacéutico
@@ -177,6 +182,11 @@ pedro_bg | hacia 1838 – después de 1887
 pedro_bm | regidor en 1839, vivo en 1868
 julian_b | en el Ayuntamiento hacia 1800
 francisco_b | viudo en 1751
+antonio_mu | alcalde en 1776, vivo en 1800
+isabel_go | viuda en 1801
+pedro_mu | alcalde en 1732 y en 1751
+pedro_mv | alcalde en 1682
+jose_do | vecino en 1801, vivo en 1850
 carmen_mv | hacia 1880 – después de 1946
 jose_ad | vivo en 1902
 bonoso | citado de 1800 a 1824
