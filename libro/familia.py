@@ -242,7 +242,7 @@ nicolas_lv | hacia 1903 – después de 1985
 basilisa_m | hacia 1911 – 1995
 antonio_mb | muerto en 1943
 beatriz_ns | muerta en 1983
-navarro_b0 | en Cuevas hacia 1890
+navarro_b0 | tuvo un hijo en 1890
 '''
 for _l in FECHAS.strip().split('\n'):
     _k,_f=[x.strip() for x in _l.split('|')]; P[_k]['fechas']=_f
