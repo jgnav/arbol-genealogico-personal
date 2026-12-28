@@ -52,7 +52,7 @@ pedro_bg | Pedro Becerra Gay | Pedro | m | segunda_bc | sup | becerra | estanque
 camara0 | una Cámara | | f | segunda_bc | ok | |
 pedro_bm | Pedro Becerra Murcia | Pedro | m | pedro_bg | dat | becerra | alcalde en 1846
 sebastiana_g | Sebastiana, una Gay | Sebastiana | f | pedro_bg | dat | becerra |
-julian_b | ¿Julián Becerra, o Pedro? | | m | pedro_bm | sup | becerra |
+julian_b | ¿Pedro Becerra, o Julián? | | m | pedro_bm | sup | becerra |
 murcia0 | una Murcia | | f | pedro_bm | ok | |
 francisco_b | Francisco Becerra | Francisco | m | julian_b | sup | becerra | panadero en 1751
 amor0 | un Amor, quizá Francisco o José | | m | juana_am | ok | sancristobal |
