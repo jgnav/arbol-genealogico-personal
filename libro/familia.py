@@ -47,7 +47,7 @@ juana_am | Juana Amor Martos | Juana | f | maria_ma | dat | tienda | la de la ti
 moya0 | un Moya, quizá Francisco | | m | francisco_mb | ok | moya |
 tomas_mg | Tomás Moya García | Tomás | m | moya0 | sup | moya |
 fernandez0 | una Fernández | | f | moya0 | sup | moya |
-segunda_bc | Segunda Becerra Cámara | Segunda | f | francisco_mb | dat | becerra |
+segunda_bc | Segunda Becerra Cámara | Segunda | f | francisco_mb | sup | becerra |
 pedro_bg | Pedro Becerra Gay | Pedro | m | segunda_bc | sup | becerra | estanquero
 camara0 | una Cámara | | f | segunda_bc | ok | camara |
 pedro_bm | Pedro Becerra Murcia | Pedro | m | pedro_bg | dat | becerra | alcalde en 1846
