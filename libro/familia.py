@@ -145,8 +145,8 @@ antonio_mb | Antonio Martínez Blázquez | Antonio | m | basilisa_m | ok | carab
 beatriz_ns | Beatriz Navarro Serrano | Beatriz | f | basilisa_m | ok | carabinero |
 martinez0 | un Martínez | | m | antonio_mb | ok | carabinero |
 blazquez0 | una Blázquez | | f | antonio_mb | ok | carabinero |
-navarro_b0 | un Navarro | | m | beatriz_ns | ok | carabinero |
-serrano0 | una Serrano | | f | beatriz_ns | ok | carabinero |
+navarro_b0 | Juan Navarro | Juan | m | beatriz_ns | sup | navarro-serrano | padre de un quinto de 1911
+serrano0 | Antonia Serrano | Antonia | f | beatriz_ns | sup | navarro-serrano |
 '''
 P={}
 for _l in LISTA.strip().split('\n'):
@@ -242,6 +242,7 @@ nicolas_lv | hacia 1903 – después de 1985
 basilisa_m | hacia 1911 – 1995
 antonio_mb | muerto en 1943
 beatriz_ns | muerta en 1983
+navarro_b0 | en Cuevas hacia 1890
 '''
 for _l in FECHAS.strip().split('\n'):
     _k,_f=[x.strip() for x in _l.split('|')]; P[_k]['fechas']=_f
