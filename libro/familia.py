@@ -158,8 +158,8 @@ for _p in P.values():
     if _p['hijo'] and _p['hijo'] not in P: raise SystemExit('familia.py, no existe '+_p['hijo'])
 # Las fechas que se saben de cada uno. Salen en los títulos y en los trozos de árbol.
 FECHAS='''
-rafael_gb | hacia 1907 – después de 1955
-soledad_bg | hacia 1911 – después de 1955
+rafael_gb | hacia 1907 – antes de 2005
+soledad_bg | hacia 1911 – 2005
 antonio_ge | hacia 1881 – después de 1955
 dulce_ba | hacia 1882 – después de 1956
 gutierrez0 | casados hacia 1875
