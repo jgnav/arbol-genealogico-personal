@@ -73,7 +73,7 @@ def persona(k,n=0):
     else: sub='<ul class="pad">'+''.join(persona(x,n+1) for x in pa)+'</ul>' if pa else ''
     v=f' v-{F.P[pa[1]]["g"]}' if len(pa)>1 else ''
     return f'<li class="n {p["g"]}{" con" if pa else ""}{"" if p["pila"] else " sin"}{v}"><div class="yo" id="t-{k}" data-n="{p["pila"] or p["corto"].split(",")[0]}"><div class="t">{t}</div>{h}</div>{sub}</li>'
-IR=[('Gutiérrez','rafael_gb'),('Bares','soledad_bg'),('Moya','francisco_mb'),('Becerra','maria_bc'),('Amor','juana_am'),('Navarro','federico_nc'),('Saavedra','juana_sm'),('Coromina','victoria_cl'),('Estevan','maria_ee'),
+IR=[('Gutiérrez','rafael_gb'),('Bares','soledad_bg'),('Moya','francisco_mb'),('Becerra','maria_bc'),('Amor','juana_am'),('Navarro','federico_nc'),('Saavedra','juana_sm'),('Medina','dolores_mm'),('Coromina','victoria_cl'),('Estevan','maria_ee'),
  ('Echeverría','maria_er'),('Patrullo','gabriela_pm'),('Gaintza','micaela_zm'),('Roncal','pilar_rb'),('López','nicolas_lv'),('Martínez','basilisa_m')]
 def dibuja():
     t=persona('juan'); g=['Juan','Padres','Abuelos','Bisabuelos','Tatarabuelos']+[f'{i} generaciones atrás' for i in range(5,hondo[0]+1)]

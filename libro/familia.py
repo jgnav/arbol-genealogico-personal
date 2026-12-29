@@ -80,6 +80,13 @@ navarro0 | un Navarro | | m | joaquin_serna | ok | |
 serna0 | una Serna | | f | joaquin_serna | ok | |
 alejo_sr | Alejo Saavedra y Ramírez | Alejo | m | juana_sm | dat | alejo | propietario y alcalde de Purchena
 dolores_mm | Dolores Miguel de Medina | Dolores | f | juana_sm | dat | medina |
+antonio_mg | Antonio Miguel de Medina y García | Antonio Miguel | m | dolores_mm | sup | medina | hidalgo en 1806
+antonio_ms | Antonio Miguel de Medina Sánchez | Antonio Miguel | m | antonio_mg | ok | medina | hidalgo en 1775
+casilda_g | Francisca Casilda García | Francisca Casilda | f | antonio_mg | ok | medina |
+antonio_mr | Antonio Miguel de Medina Ruiz de las Canales | Antonio Miguel | m | antonio_ms | ok | medina | hidalgo en 1721
+leonor_s | Leonor Sánchez | Leonor | f | antonio_ms | ok | medina |
+antonio_m1 | Antonio Miguel de Medina | Antonio Miguel | m | antonio_mr | ok | medina | hidalgo en 1701
+maria_rc | María Ruiz de las Canales | María | f | antonio_mr | ok | medina |
 saavedra0 | un Saavedra | | m | alejo_sr | ok | |
 ramirez0 | una Ramírez | | f | alejo_sr | ok | |
 federico_cp | Federico Coromina Pujol | Federico | m | victoria_cl | ok | ayudante | ayudante de Obras Públicas
@@ -197,6 +204,11 @@ victoria_cl | muerta en 1938
 joaquin_serna | 1840–1930
 juana_sm | muerta en 1910
 alejo_sr | citado desde 1835, muerto hacia 1885
+antonio_mg | menor de edad en 1806
+antonio_ms | hidalgo en 1775, muerto antes de 1800
+casilda_g | viva en 1806
+antonio_mr | hidalgo en 1721
+antonio_m1 | hidalgo en 1701
 federico_cp | hacia 1840 – 1894
 aquilina_ll | muerta en 1889
 antonia_p | viva en 1899
