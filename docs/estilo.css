@@ -105,7 +105,7 @@ b,strong{font-weight:700}
 .claves b{display:block;font-size:1.1rem;line-height:1.3;margin-bottom:4px}
 
 /* Rostros */
-.caras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 22px;margin:24px 0 0;padding:0;list-style:none;font:14px/1.42 var(--sans)}
+.caras{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px 20px;margin:24px 0 0;padding:0;list-style:none;font:14px/1.42 var(--sans)}
 .caras img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
 .caras b{display:block;margin-top:10px;font:700 1.02rem/1.25 var(--serif)}
 .caras .tag{margin:5px 0 3px;font-size:13.5px;gap:6px}
