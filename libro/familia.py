@@ -15,8 +15,8 @@ mariajesus_lm | la abuela María Jesús | María Jesús | f | evamaria | ok | al
 
 rafael_gb | Rafael Gutiérrez Blanca | Rafael | m | juan_gb | ok | gutierrez | del campo
 soledad_bg | Soledad Bares Gay | Soledad | f | juan_gb | ok | gutierrez |
-antonio_ge | Antonio Gutiérrez Escribano | Antonio | m | rafael_gb | dat | antonio | labrador
-dulce_ba | Dulcenombre Blanca Anguita | Dulcenombre | f | rafael_gb | dat | antonio |
+antonio_ge | Antonio Gutiérrez Escribano | Antonio | m | rafael_gb | ok | antonio | labrador
+dulce_ba | Dulcenombre Blanca Anguita | Dulcenombre | f | rafael_gb | ok | antonio |
 gutierrez0 | un Gutiérrez | | m | antonio_ge | ok | |
 escribano0 | una Escribano | | f | antonio_ge | ok | |
 blanca0 | un Blanca | | m | dulce_ba | ok | |

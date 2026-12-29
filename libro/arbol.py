@@ -26,7 +26,7 @@ def arbol():
     o+=card(2,2,4,'ok','Padre','Rafael José Gutiérrez Moya',datos=['De Jaén','Su hermana es María Soledad'])
     o+=card(3,2,2,'ok','Abuelo paterno','Juan Gutiérrez Bares',his='jaen',datos=['De Villardompardo (Jaén)','Sus hermanos: Antonio y Francisco'])
     o+=card(4,2,1,'ok','Padre del abuelo Juan','Rafael Gutiérrez Blanca','Del campo, nacido hacia 1907','gutierrez',k='rafael_gb')
-    o+=card(5,2,1,'dat','Los padres de Rafael','Antonio Gutiérrez Escribano y Dulcenombre Blanca Anguita','Vivían en la calle José García','antonio')
+    o+=card(5,2,1,'ok','Los padres de Rafael','Antonio Gutiérrez Escribano y Dulcenombre Blanca Anguita','Vivían en la calle José García','antonio')
     o+=card(4,3,1,'ok','Madre del abuelo Juan','Soledad Bares Gay','Murió en Granada con 93 años','soledad',k='soledad_bg')
     o+=card(5,3,1,'sup','Los padres de Soledad','Un Bares y una Gay','Él, quizá Silvestre o Juan, de Torredonjimeno','juanbares')
     o+=card(3,4,2,'ok','Abuela paterna','María Moya Amor',his='jaen',datos=['De Villardompardo (Jaén)','Su hermano es Jesús'])
@@ -48,5 +48,5 @@ def arbol():
     # las líneas que los unen, solo en pantalla ancha
     o+=link(2,2,8)+link(4,2,4)+link(4,6,4)
     for f,c in ((2,''),(4,''),(6,''),(8,'')): o+=link(6,f,2,c)
-    for f in range(2,10): o+=link(8,f,1,' recto '+('ok' if f in (3,4,6,7,8,9) else 'dat'))
+    for f in range(2,10): o+=link(8,f,1,' recto '+('dat' if f==5 else 'ok'))
     return o+'</div>\n'
