@@ -587,5 +587,5 @@ b,strong{font-weight:700}
   .album.planos{display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0}
   .his>.calles{columns:1}
 }
-@media (max-width:430px){.aqui .ab{display:none}}
+@media (max-width:430px){.aqui .ab{display:none}.aqui{gap:10px}.aqui i{margin:0 .3em}.aqui a+a{margin-left:10px}}
 @media print{.aqui{position:static}.menu,.seguir{display:none}.his{break-inside:auto}.fig,.card,.dia .caja{break-inside:avoid}}
