@@ -158,8 +158,10 @@ tomas_pe | Tomás Pérez | Tomás | m | vicenta_pm | ok | vivancos |
 maria_me | María Meca | María | f | vicenta_pm | ok | vivancos |
 antonio_mb | Antonio Martínez Blázquez | Antonio | m | basilisa_m | ok | carabinero | carabinero
 beatriz_ns | Beatriz Navarro Serrano | Beatriz | f | basilisa_m | ok | carabinero |
-martinez0 | un Martínez | | m | antonio_mb | ok | carabinero |
-blazquez0 | una Blázquez | | f | antonio_mb | ok | carabinero |
+antonio_mro | Antonio Martínez Rodríguez | Antonio | m | antonio_mb | dat | carrero | carrero
+catalina_bp | Catalina Blázquez Ponce | Catalina | f | antonio_mb | dat | carrero |
+blazquez_p0 | un Blázquez | | m | catalina_bp | ok | carrero |
+magdalena_pm | Magdalena Ponce Murcia | Magdalena | f | catalina_bp | dat | carrero |
 navarro_b0 | Juan Navarro | Juan | m | beatriz_ns | sup | navarro-serrano | padre de un quinto de 1911
 serrano0 | Antonia Serrano | Antonia | f | beatriz_ns | sup | navarro-serrano |
 '''
@@ -266,7 +268,11 @@ ana_ll | hacia 1844 – después de 1899
 juanjose_va | pescador en 1871
 vicenta_pm | casada antes de 1871
 basilisa_m | hacia 1911 – 1995
-antonio_mb | muerto en 1943
+antonio_mb | hacia 1890 – 1943
+antonio_mro | hacia 1857 – después de 1909
+catalina_bp | hacia 1859 – después de 1909
+blazquez_p0 | muerto antes de 1905
+magdalena_pm | hacia 1834 – después de 1908
 beatriz_ns | muerta en 1983
 navarro_b0 | tuvo un hijo en 1890
 '''
