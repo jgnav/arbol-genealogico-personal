@@ -146,8 +146,16 @@ echeverria0 | una Echeverría | | f | dolores_be | ok | |
 
 nicolas_lv | Nicolás López Vivancos | Nicolás | m | mariajesus_lm | ok | nicolas | mecánico
 basilisa_m | Basilisa Martínez Navarro | Basilisa | f | mariajesus_lm | ok | basilisa |
-lopez0 | un López | | m | nicolas_lv | ok | vivancos |
-vivancos0 | una Vivancos | | f | nicolas_lv | ok | vivancos |
+guillermo_ll | Guillermo López López | Guillermo | m | nicolas_lv | ok | mazarron | jornalero
+soledad_vp | María de la Soledad Vivancos Pérez | María de la Soledad | f | nicolas_lv | ok | mazarron |
+nicolas_lp | Nicolás López Picón | Nicolás | m | guillermo_ll | ok | linares1881 | minero
+ana_ll | Ana López López | Ana | f | guillermo_ll | ok | linares1881 |
+juanjose_va | Juan José Vivancos Álvarez | Juan José | m | soledad_vp | ok | vivancos | pescador
+vicenta_pm | Vicenta Pérez Meca | Vicenta | f | soledad_vp | ok | vivancos |
+pedro_vi | Pedro Vivancos | Pedro | m | juanjose_va | ok | vivancos |
+isabel_al | Isabel Álvarez | Isabel | f | juanjose_va | ok | vivancos |
+tomas_pe | Tomás Pérez | Tomás | m | vicenta_pm | ok | vivancos |
+maria_me | María Meca | María | f | vicenta_pm | ok | vivancos |
 antonio_mb | Antonio Martínez Blázquez | Antonio | m | basilisa_m | ok | carabinero | carabinero
 beatriz_ns | Beatriz Navarro Serrano | Beatriz | f | basilisa_m | ok | carabinero |
 martinez0 | un Martínez | | m | antonio_mb | ok | carabinero |
@@ -250,7 +258,13 @@ pedro_b | con hijos en 1675 y 1684
 fermin_rr | muerto en 1902
 dolores_be | hacia 1826 – 1910
 riezu0 | hacia 1800 – 1884
-nicolas_lv | hacia 1900 – 1988
+nicolas_lv | 1900–1988
+guillermo_ll | hacia 1873 – después de 1909
+soledad_vp | hacia 1872 – después de 1909
+nicolas_lp | hacia 1841 – después de 1899
+ana_ll | hacia 1844 – después de 1899
+juanjose_va | pescador en 1871
+vicenta_pm | casada antes de 1871
 basilisa_m | hacia 1911 – 1995
 antonio_mb | muerto en 1943
 beatriz_ns | muerta en 1983

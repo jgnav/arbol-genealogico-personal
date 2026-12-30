@@ -41,8 +41,8 @@ def arbol():
     o+=card(4,7,1,'ok','Madre del abuelo Federico','María Estevan Echeverría','Nacida hacia 1913','maria-estevan',k='maria_ee')
     o+=card(5,7,1,'ok','Los padres de María','David Estevan Gómez y María Echeverría Roncal','Él era poeta y ella, pianista','david')
     o+=card(3,8,2,'ok','Abuela materna','María Jesús López Martínez',his='almeria',datos=['De Rodalquilar (Almería)','Sus hermanos: Soledad, Guillermo, Daniel y Basilisa'])
-    o+=card(4,8,1,'ok','Padre de la abuela María Jesús','Nicolás López Vivancos','Mecánico, murió en 1988 con 88 años','nicolas',k='nicolas_lv')
-    o+=card(5,8,1,'gap','Los padres de Nicolás','Un López y una Vivancos','Faltan los nombres','vivancos')
+    o+=card(4,8,1,'ok','Padre de la abuela María Jesús','Nicolás López Vivancos','Mecánico, nacido en Mazarrón en 1900','nicolas',k='nicolas_lv')
+    o+=card(5,8,1,'ok','Los padres de Nicolás','Guillermo López López y María de la Soledad Vivancos Pérez','Se casaron en Mazarrón en 1899','mazarron')
     o+=card(4,9,1,'ok','Madre de la abuela María Jesús','Basilisa Martínez Navarro','Una de sus hijas llevó su nombre','basilisa',k='basilisa_m')
     o+=card(5,9,1,'ok','Los padres de Basilisa','Antonio Martínez Blázquez y Beatriz Navarro Serrano','Él era carabinero','carabinero')
     # las líneas que los unen, solo en pantalla ancha
