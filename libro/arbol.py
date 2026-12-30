@@ -28,7 +28,7 @@ def arbol():
     o+=card(4,2,1,'ok','Padre del abuelo Juan','Rafael Gutiérrez Blanca','Del campo, nacido hacia 1907','gutierrez',k='rafael_gb')
     o+=card(5,2,1,'ok','Los padres de Rafael','Antonio Gutiérrez Escribano y Dulcenombre Blanca Anguita','Vivían en la calle José García','antonio')
     o+=card(4,3,1,'ok','Madre del abuelo Juan','Soledad Bares Gay','Murió en Granada con 93 años','soledad',k='soledad_bg')
-    o+=card(5,3,1,'sup','Los padres de Soledad','Un Bares y una Gay','Él, quizá Silvestre o Juan, de Torredonjimeno','juanbares')
+    o+=card(5,3,1,'ok','Los padres de Soledad','Silvestre Bares y una Gay','Él sería de Torredonjimeno','soledad')
     o+=card(3,4,2,'ok','Abuela paterna','María Moya Amor',his='jaen',datos=['De Villardompardo (Jaén)','Su hermano es Jesús'])
     o+=card(4,4,1,'ok','Padre de la abuela María','Francisco Moya Becerra','El de la tienda, nacido hacia 1910','tienda',k='francisco_mb')
     o+=card(5,4,1,'sup','Los padres de Francisco','Un Moya y una Becerra','Quizá Francisco Moya Fernández y María Becerra Cámara','becerra')
