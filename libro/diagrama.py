@@ -77,13 +77,18 @@ def dibuja(lineas,ancla):
     else: o=''.join((titulo(L) if i else '')+cadena(L,H,(ancla,i)) for i,L,H in C)
     return f'<div class="dia">{o}'+('<ul class="sue">'+''.join(map(rama,otros))+'</ul>' if otros else '')+'</div>'
 def juntas(C,ancla):
-    """Si nadie tiene hermanos, en un ordenador van todos en el mismo dibujo: cada familia en su columna, a la altura de su generación, y la
-    línea de los padres de ella llega hasta su caja. En el móvil, una debajo de otra, y al final de cada una se repite la boda que las une («rep»)."""
-    alto=max(F.nivel(L[0]['ks'][0]) for _,L,_ in C); une={L[-1]['ks'][0]:(j,L[-1]['e']) for j,(_,L,_) in enumerate(C) if j}; o=''
+    """Si nadie tiene hermanos, en un ordenador van todos en el mismo dibujo: cada familia a la altura de su generación, en la primera columna que
+    tenga sitio, y la línea de los padres de ella llega hasta su caja. En el móvil, una debajo de otra, y al final de cada una se repite la boda
+    que las une («rep»)."""
+    alto=max(F.nivel(L[0]['ks'][0]) for _,L,_ in C); une={L[-1]['ks'][0]:(j,L[-1]['e']) for j,(_,L,_) in enumerate(C) if j}; o=''; col=[]; llenas={}
+    for j,(_,L,_) in enumerate(C):
+        a=alto-F.nivel(L[0]['ks'][0]); filas=set(range(a,a+len(L)-(j>0))); c=min(j,1)
+        while llenas.get(c,set())&filas: c+=1
+        llenas.setdefault(c,set()).update(filas); col.append(c)
     for j,(i,L,H) in enumerate(C):
-        def cabo(n): return ''.join(f'<i class="cabo {une[c][1]}" style="--j:{une[c][0]-j}"></i>' for *_,c in L[n]['par'] if c in une and L[-1] is not L[n])
-        o+=(titulo(L) if j else '')+cadena(L,H,(ancla,i),lambda n:f'grid-area:{alto-F.nivel(L[n]["ks"][0])+1}/{j+1}',cabo,j>0)
-    return f'<div class="jun" style="--c:{len(C)}">{o}</div>'
+        def cabo(n): return ''.join(f'<i class="cabo {une[c][1]}" style="--j:{col[une[c][0]]-col[j]}"></i>' for *_,c in L[n]['par'] if c in une and L[-1] is not L[n])
+        o+=(titulo(L) if j else '')+cadena(L,H,(ancla,i),lambda n:f'grid-area:{alto-F.nivel(L[n]["ks"][0])+1}/{col[j]+1}',cabo,j>0)
+    return f'<div class="jun" style="--c:{max(col)+1}">{o}</div>'
 def lista(lineas):
     """Una familia suelta, dentro de una historia: se ven todos desde el principio."""
     return '<div class="dia"><ul class="sue una">'+''.join(rama(x,abierto=True) for x in G.ramas(lineas))+'</ul></div>'

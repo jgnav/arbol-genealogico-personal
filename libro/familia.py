@@ -150,12 +150,28 @@ guillermo_ll | Guillermo López López | Guillermo | m | nicolas_lv | ok | mazar
 soledad_vp | María de la Soledad Vivancos Pérez | María de la Soledad | f | nicolas_lv | ok | mazarron |
 nicolas_lp | Nicolás López Picón | Nicolás | m | guillermo_ll | ok | linares1881 | minero
 ana_ll | Ana López López | Ana | f | guillermo_ll | ok | linares1881 |
+francisco_lo | Francisco López | Francisco | m | nicolas_lp | ok | linares1881 |
+antonia_pi | Antonia Picón | Antonia | f | nicolas_lp | ok | linares1881 |
+antonio_lo | Antonio López | Antonio | m | ana_ll | ok | linares1881 |
+maria_lo | María López | María | f | ana_ll | ok | linares1881 |
 juanjose_va | Juan José Vivancos Álvarez | Juan José | m | soledad_vp | ok | vivancos | pescador
 vicenta_pm | Vicenta Pérez Meca | Vicenta | f | soledad_vp | ok | vivancos |
-pedro_vi | Pedro Vivancos | Pedro | m | juanjose_va | ok | vivancos |
-isabel_al | Isabel Álvarez | Isabel | f | juanjose_va | ok | vivancos |
-tomas_pe | Tomás Pérez | Tomás | m | vicenta_pm | ok | vivancos |
-maria_me | María Meca | María | f | vicenta_pm | ok | vivancos |
+pedro_vi | Pedro Vivancos Vera | Pedro | m | juanjose_va | ok | sesenta |
+isabel_al | Isabel Álvarez López | Isabel | f | juanjose_va | ok | sesenta |
+tomas_pe | Tomás Pérez García | Tomás | m | vicenta_pm | ok | sesenta |
+maria_me | Marina de Meca García | Marina | f | vicenta_pm | ok | sesenta |
+gines_vi | Ginés Vivancos | Ginés | m | pedro_vi | ok | sesenta |
+maria_ve | María de Vera | María | f | pedro_vi | ok | sesenta |
+jose_al | José Álvarez | José | m | isabel_al | ok | sesenta |
+maria_lz | María López | María | f | isabel_al | ok | sesenta |
+pedro_pe | Pedro Pérez | Pedro | m | tomas_pe | ok | sesenta |
+antonia_ga | Antonia García | Antonia | f | tomas_pe | ok | sesenta |
+alfonso_me | Alfonso de Meca | Alfonso | m | maria_me | ok | sesenta |
+lucia_ga | Lucía García | Lucía | f | maria_me | ok | sesenta |
+jose_vi | José Vivancos | José | m | gines_vi | dat | sesenta |
+ana_vi | Ana Vivancos | Ana | f | gines_vi | dat | sesenta |
+pedro_ve | Pedro de Vera | Pedro | m | maria_ve | dat | sesenta |
+ana_gz | Ana González | Ana | f | maria_ve | dat | sesenta |
 antonio_mb | Antonio Martínez Blázquez | Antonio | m | basilisa_m | ok | carabinero | carabinero
 beatriz_ns | Beatriz Navarro Serrano | Beatriz | f | basilisa_m | ok | carabinero |
 antonio_mro | Antonio Martínez Rodríguez | Antonio | m | antonio_mb | dat | carrero | carrero
@@ -261,12 +277,17 @@ fermin_rr | muerto en 1902
 dolores_be | hacia 1826 – 1910
 riezu0 | hacia 1800 – 1884
 nicolas_lv | 1900–1988
-guillermo_ll | hacia 1873 – después de 1909
-soledad_vp | hacia 1872 – después de 1909
+guillermo_ll | 1873 – después de 1911
+soledad_vp | 1871 – después de 1911
 nicolas_lp | hacia 1841 – después de 1899
 ana_ll | hacia 1844 – después de 1899
-juanjose_va | pescador en 1871
-vicenta_pm | casada antes de 1871
+juanjose_va | hacia 1830 – 1883
+vicenta_pm | hacia 1835 – después de 1892
+pedro_vi | hacia 1805 – 1891
+isabel_al | hacia 1809 – 1893
+tomas_pe | casado en 1813
+maria_me | casada en 1813
+gines_vi | con hijos entre 1805 y 1810
 basilisa_m | hacia 1911 – 1995
 antonio_mb | hacia 1890 – 1943
 antonio_mro | hacia 1857 – después de 1909
