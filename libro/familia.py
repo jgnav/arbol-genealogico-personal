@@ -27,10 +27,10 @@ juan_bt | Juan Bares Trujillo | Juan | m | bares0 | sup | juanbares | con negoci
 soledad_tg | Soledad Torres González | Soledad | f | bares0 | sup | juanbares |
 serafin_bv | Serafín de Bares Varela | Serafín | m | juan_bt | ok | carniceros |
 juana_ct | Juana de la Cruz Trujillo | Juana | f | juan_bt | ok | |
-diego_bg | Diego de Bares García | Diego | m | serafin_bv | ok | |
+diego_bg | Diego de Bares García | Diego | m | serafin_bv | ok | cortador |
 ana_vb | Ana Varela Bailén | Ana | f | serafin_bv | ok | |
-antoniojose_ba | Antonio José de Bares Acebes | Antonio José | m | diego_bg | ok | jaen1808 |
-isabel_gp | Isabel María García Pariente | Isabel María | f | diego_bg | ok | |
+antoniojose_ba | Antonio José de Bares Acebes | Antonio José | m | diego_bg | ok | cortador | cortador de carne
+isabel_gp | Isabel María García Pariente | Isabel María | f | diego_bg | ok | cortador |
 diegoa_b | Diego A. de Bares | Diego | m | antoniojose_ba | ok | |
 mariaantonia_al | María Antonia de Acebes León | María Antonia | f | antoniojose_ba | ok | |
 antonio_b | Antonio de Bares | Antonio | m | diegoa_b | ok | baeza1753 |
@@ -47,6 +47,10 @@ juana_am | Juana Amor Martos | Juana | f | maria_ma | ok | tienda | la de la tie
 moya0 | un Moya, quizá Francisco | | m | francisco_mb | ok | moya |
 tomas_mg | Tomás Moya García | Tomás | m | moya0 | sup | moya |
 fernandez0 | una Fernández | | f | moya0 | sup | moya |
+moya00 | un Moya | | m | tomas_mg | ok | josemoya |
+garcia00 | una García | | f | tomas_mg | ok | |
+manuel_my | Manuel de Moya | Manuel | m | moya00 | sup | josemoya |
+petronila_md | Petronila Medina | Petronila | f | moya00 | sup | josemoya |
 maria_bc | María Becerra Cámara | María | f | francisco_mb | dat | becerra |
 pedro_bg | Pedro Becerra Gay | Pedro | m | maria_bc | sup | becerra | estanquero
 camara0 | una Cámara | | f | maria_bc | ok | camara |
@@ -197,8 +201,8 @@ antonio_ge | hacia 1881 – después de 1955
 dulce_ba | hacia 1882 – después de 1956
 gutierrez0 | casados hacia 1875
 juan_bt | vivo en 1890
-serafin_bv | vivo en 1887
-diego_bg | nacido en 1793
+serafin_bv | hacia 1815 – después de 1887
+diego_bg | 1793 – después de 1847
 antoniojose_ba | 1771–1846
 isabel_gp | 1773–1810
 diegoa_b | nacido hacia 1743-1750
@@ -210,9 +214,10 @@ fmartin_b | nacido hacia 1620-1645
 francisco_mb | hacia 1910 – después de 1955
 juana_am | hacia 1914 – después de 1955
 maria_bc | hacia 1872 – después de 1935
-tomas_mg | elector en 1882
+tomas_mg | hacia 1836 – después de 1888
+manuel_my | casado hacia 1797
 pedro_bg | hacia 1838 – después de 1887
-pedro_bm | regidor en 1839, vivo en 1868
+pedro_bm | regidor en 1839, muerto antes de 1875
 julian_b | en el Ayuntamiento hacia 1800
 francisco_b | viudo en 1751
 antonio_mu | alcalde en 1776, vivo en 1800
